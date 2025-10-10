@@ -9,40 +9,38 @@ const Hero: React.FC = () => {
   };
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center py-20">
+    <section id="home" className="min-h-screen flex items-center justify-center text-center py-20 section-animate">
       <div className="container mx-auto px-6">
-        <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-12">
-           <div className="md:w-3/5 text-center md:text-start">
-            <p className="text-xl md:text-2xl text-slate-400 mb-2 animate-fade-in-down">{t.HERO.greeting}</p>
-            <h1 className="text-5xl md:text-7xl font-extrabold text-slate-50 mb-3 animate-fade-in-down delay-200">
-              <span className="text-sky-400">{t.HERO.name}</span>
+        <div className="max-w-4xl mx-auto flex flex-col items-center">
+            <div className="relative group mb-8">
+              <div className="absolute -inset-1.5 bg-gradient-to-r from-sky-500 to-purple-600 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+              <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-slate-800 shadow-2xl bg-slate-900">
+                  <img src="https://res.cloudinary.com/da7it6zox/image/upload/v1760084773/About_rfbodp.jpg" alt="Izzedeen Alfarra Profile" className="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <p className="text-xl md:text-2xl text-slate-300 mb-2">{t.HERO.greeting}</p>
+            <h1 className="text-5xl md:text-7xl font-extrabold text-slate-50 mb-3">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-purple-500">{t.HERO.name}</span>
             </h1>
-            <h2 className="text-2xl md:text-3xl font-semibold text-slate-300 mb-8 animate-fade-in-down delay-400">
+            <h2 className="text-xl md:text-2xl font-semibold text-slate-300 mb-8 max-w-2xl">
               {t.HERO.title}
             </h2>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start animate-fade-in-up delay-600">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
                 onClick={() => scrollToSection('about')}
-                className="bg-sky-500 text-white font-bold py-3 px-8 rounded-full hover:bg-sky-600 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-sky-500/20"
+                className="bg-gradient-to-r from-sky-500 to-purple-600 text-white font-bold py-3 px-8 rounded-full hover:from-sky-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-purple-500/20"
               >
                 {t.HERO.aboutButton}
               </button>
               <button
                 onClick={() => scrollToSection('contact')}
-                className="bg-transparent text-sky-500 font-bold py-3 px-8 rounded-full border-2 border-sky-500 hover:bg-sky-500 hover:text-white transition-all duration-300 transform hover:scale-105"
+                className="bg-white/5 text-slate-100 font-bold py-3 px-8 rounded-full border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:scale-105"
               >
                 {t.HERO.contactButton}
               </button>
             </div>
           </div>
-          <div className="md:w-2/5 flex justify-cesnter animate-fade-in delay-500">
-             <div className="relative group">
-              <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-slate-700 shadow-2xl">
-                  <img src="https://res.cloudinary.com/da7it6zox/image/upload/v1760084773/About_rfbodp.jpg" alt="Izzedeen Alfarra Profile" className="w-full h-full object-cover" />
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

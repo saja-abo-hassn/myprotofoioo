@@ -62,13 +62,14 @@
     </script>
     <style>
       :root {
-        --bg-primary: #0f172a;    /* slate-900 */
-        --bg-secondary: #1e293b;   /* slate-800 */
+        --bg-primary: #020617;     /* slate-950 */
+        --bg-secondary: #0f172a;   /* slate-900 */
         --text-primary: #f8fafc;   /* slate-50 */
-        --text-secondary: #94a3b8; /* slate-400 */
-        --accent: #0ea5e9;         /* sky-500 */
-        --accent-hover: #0284c7;   /* sky-600 */
-        --border-color: #334155;   /* slate-700 */
+        --text-secondary: #cbd5e1; /* slate-300 */
+        --accent-1: #0ea5e9;       /* sky-500 */
+        --accent-2: #a855f7;       /* purple-500 */
+        --border-color: rgba(255, 255, 255, 0.1);
+        --glass-bg: rgba(15, 23, 42, 0.6); /* slate-900 with opacity */
       }
       html {
         scroll-behavior: smooth;
@@ -77,32 +78,88 @@
         background-color: var(--bg-primary);
         color: var(--text-primary);
         font-family: 'Poppins', sans-serif;
-        transition: background-color 0.3s ease, color 0.3s ease;
+        overflow-x: hidden;
       }
-      .scrollbar-thin::-webkit-scrollbar {
-        width: 8px;
+      .scrollbar-thin::-webkit-scrollbar { width: 8px; }
+      .scrollbar-thin::-webkit-scrollbar-track { background: var(--bg-secondary); }
+      .scrollbar-thin::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, var(--accent-1), var(--accent-2)); border-radius: 6px; }
+      
+      .glass-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--border-color);
+        border-radius: 1rem;
+        transition: all 0.3s ease;
       }
-      .scrollbar-thin::-webkit-scrollbar-track {
-        background: var(--border-color);
+
+      .animated-background {
+        width: 100vw;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        overflow: hidden;
+        filter: blur(100px);
       }
-      .scrollbar-thin::-webkit-scrollbar-thumb {
-        background-color: var(--accent);
-        border-radius: 6px;
+
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.4;
+        animation: move 25s infinite alternate;
       }
-      .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-        background-color: var(--accent-hover);
+
+      .blob1 {
+        width: 400px;
+        height: 400px;
+        background: var(--accent-1);
+        top: -50px;
+        left: -100px;
+        animation-duration: 20s;
       }
+
+      .blob2 {
+        width: 300px;
+        height: 300px;
+        background: var(--accent-2);
+        bottom: -50px;
+        right: -100px;
+        animation-duration: 30s;
+      }
+      
+      @keyframes move {
+        from {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        to {
+          transform: translate(200px, 100px) rotate(360deg);
+        }
+      }
+
       .markdown-content p { margin-bottom: 0.75rem; line-height: 1.6; }
-      .markdown-content a { color: var(--accent); text-decoration: underline; }
-      .markdown-content a:hover { color: var(--accent-hover); }
+      .markdown-content a { color: var(--accent-1); text-decoration: underline; }
+      .markdown-content a:hover { color: #38bdf8; }
       .markdown-content ul, .markdown-content ol { padding-left: 1.5rem; margin-bottom: 0.75rem; }
       .markdown-content ul { list-style-type: disc; }
       .markdown-content ol { list-style-type: decimal; }
       .markdown-content li { margin-bottom: 0.25rem; }
-      .markdown-content pre { background-color: #020617; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin: 1rem 0; font-size: 0.875rem; }
-      .markdown-content code:not(pre > code) { background-color: var(--bg-secondary); color: #e2e8f0; /* slate-200 */ padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-size: 0.875rem; }
+      .markdown-content pre { background-color: #020617; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin: 1rem 0; font-size: 0.875rem; border: 1px solid var(--border-color); }
+      .markdown-content code:not(pre > code) { background-color: var(--bg-secondary); color: #e2e8f0; padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-size: 0.875rem; }
       .markdown-content img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
       .markdown-content strong { font-weight: 600; color: var(--text-primary); }
+
+      /* Scroll-reveal Animation */
+      .section-animate {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+      .section-animate.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
     </style>
   <script type="importmap">
 {

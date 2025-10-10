@@ -1,5 +1,7 @@
 {
   "name": "Izzedeen Alfarra - AI-Powered Portfolio",
   "description": "A futuristic, AI-enhanced portfolio for Izzedeen Alfarra, a backend developer. This portfolio features an interactive AI assistant built with the Gemini API to answer questions about his skills and experience.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [
+    "microphone"
+  ]
 }
