@@ -1,57 +1,58 @@
 import React from 'react';
+import { useLocalization } from '../hooks/useLocalization';
 
-const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
-  <h2 className="text-4xl font-bold text-white mb-12 text-center relative">
-    {title}
-    <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-24 h-1 bg-[#30a8f2]"></span>
-  </h2>
+const ContactInfoItem: React.FC<{icon: string, title: string, value: string, href?: string}> = ({icon, title, value, href}) => (
+    <div className="bg-slate-700/50 p-6 rounded-lg flex flex-col items-center text-center gap-3 flex-1 min-w-[220px] transition-transform transform hover:-translate-y-1">
+        <div className="w-16 h-16 rounded-full bg-slate-700 flex items-center justify-center mb-2 border-2 border-slate-600">
+            <i className={`fas ${icon} text-sky-400 text-3xl`}></i>
+        </div>
+        <div>
+            <h4 className="font-semibold text-slate-100 text-lg">{title}</h4>
+            {href ? (
+                <a href={href} className="text-slate-300 hover:text-sky-400 transition-colors break-all">{value}</a>
+            ) : (
+                <p className="text-slate-300 break-all">{value}</p>
+            )}
+        </div>
+    </div>
 );
 
+const SocialLink: React.FC<{href: string, icon: string, label: string}> = ({href, icon, label}) => (
+     <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-20 h-20 flex items-center justify-center bg-slate-700 rounded-xl text-slate-400 hover:bg-sky-500 hover:text-white transition-all duration-300 transform hover:scale-110 hover:shadow-lg hover:shadow-sky-500/20">
+        <i className={`fab ${icon} text-3xl`}></i>
+    </a>
+)
+
 const Contact: React.FC = () => {
+  const { t } = useLocalization();
+
   return (
     <section id="contact" className="py-24">
       <div className="container mx-auto px-6">
-        <SectionTitle title="Contact Me" />
-        <div className="max-w-3xl mx-auto text-center bg-[#161b22] p-8 sm:p-12 rounded-lg border border-[#21262d] shadow-2xl shadow-[#0d1117]/50">
-          <h3 className="text-3xl font-bold text-white mb-4">Get In Touch</h3>
-          <p className="text-[#8b949e] mb-10 max-w-xl mx-auto">
-            I'm currently available for new opportunities and collaborations. Whether you have a question or just want to say hi, feel free to reach out.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-12 mb-10 text-left">
-            <div className="flex items-center gap-4">
-                <i className="fas fa-envelope text-[#30a8f2] text-2xl w-8 text-center"></i>
-                <div>
-                    <h4 className="font-semibold text-white">Email</h4>
-                    <a href="mailto:izzedeenalfarra123@gmail.com" className="text-[#8b949e] hover:text-[#30a8f2] transition-colors">izzedeenalfarra123@gmail.com</a>
+        <div className="bg-slate-800 border border-slate-700 rounded-2xl p-8 lg:p-12 shadow-lg">
+           <div className="max-w-3xl mx-auto text-center">
+                <h3 className="text-3xl font-bold text-slate-100 mb-4">{t.CONTACT.getInTouch}</h3>
+                <p className="text-slate-300 mb-10">
+                    {t.CONTACT.description}
+                </p>
+                <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-6 mb-12">
+                    <ContactInfoItem icon="fa-envelope" title={t.CONTACT.email} value="izzedeenalfarra123@gmail.com" href="mailto:izzedeenalfarra123@gmail.com" />
+                    <ContactInfoItem icon="fa-phone" title={t.CONTACT.phone} value="+20 1018055912" />
+                    <ContactInfoItem icon="fa-map-marker-alt" title={t.CONTACT.location} value="Cairo, Egypt" />
                 </div>
-            </div>
-             <div className="flex items-center gap-4">
-                <i className="fas fa-phone text-[#30a8f2] text-2xl w-8 text-center"></i>
-                <div>
-                    <h4 className="font-semibold text-white">Phone</h4>
-                    <p className="text-[#8b949e]">+20 1018055912</p>
+                  <h3 className="text-xl font-bold text-slate-100 mt-12 mb-4">{t.CONTACT.followMe}</h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-md mx-auto">
+                    <SocialLink href="https://github.com/z4dev" icon="fa-github" label="GitHub Profile" />
+                    <SocialLink href="https://www.linkedin.com/in/z4dev" icon="fa-linkedin" label="LinkedIn Profile" />
+                    <SocialLink href="https://discordapp.com/users/993778906010226749" icon="fa-discord" label="Discord Profile" />
+                    <SocialLink href="https://www.instagram.com/z4dev" icon="fa-instagram" label="Instagram Profile" />
                 </div>
-            </div>
-            <div className="flex items-center gap-4">
-                <i className="fas fa-map-marker-alt text-[#30a8f2] text-2xl w-8 text-center"></i>
-                <div>
-                    <h4 className="font-semibold text-white">Location</h4>
-                    <p className="text-[#8b949e]">Cairo, Egypt</p>
+                <div className="mt-12">
+                  <a href="https://drive.google.com/file/d/1Q62e1fiW8rlIoHNzHuB-pK2Dw2OwMaZm/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="inline-block bg-transparent text-sky-400 font-bold py-3 px-8 rounded-full border-2 border-sky-400 hover:bg-sky-400 hover:text-slate-900 transition-all duration-300 transform hover:scale-105">
+                    {t.CONTACT.viewCV}
+                  </a>
                 </div>
-            </div>
-          </div>
-          
-          <h3 className="text-2xl font-bold text-white mt-12 mb-4">Follow Me</h3>
-          <div className="flex justify-center gap-6 mb-10">
-            <a href="https://github.com/z4dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="text-[#8b949e] hover:text-[#30a8f2] text-2xl transition-transform transform hover:scale-125"><i className="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/z4dev" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className="text-[#8b949e] hover:text-[#30a8f2] text-2xl transition-transform transform hover:scale-125"><i className="fab fa-linkedin"></i></a>
-            <a href="https://discordapp.com/users/993778906010226749" target="_blank" rel="noopener noreferrer" aria-label="Discord Profile" className="text-[#8b949e] hover:text-[#30a8f2] text-2xl transition-transform transform hover:scale-125"><i className="fab fa-discord"></i></a>
-            <a href="https://www.instagram.com/z4dev" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile" className="text-[#8b949e] hover:text-[#30a8f2] text-2xl transition-transform transform hover:scale-125"><i className="fab fa-instagram"></i></a>
-          </div>
-          
-          <a href="https://drive.google.com/file/d/1Q62e1fiW8rlIoHNzHuB-pK2Dw2OwMaZm/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="inline-block bg-[#30a8f2] text-white font-bold py-3 px-8 rounded-full hover:bg-opacity-80 transition-all duration-300 transform hover:scale-105">
-            View My CV
-          </a>
+           </div>
         </div>
       </div>
     </section>

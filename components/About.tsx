@@ -1,91 +1,92 @@
-
 import React, { useState } from 'react';
-import { SKILLS_DATA, EXPERIENCE_DATA, EDUCATION_DATA, PROJECTS_DATA } from '../constants';
-import type { Experience, Education, Project } from '../types';
+import type { Experience, Education } from '../types';
+import { useLocalization } from '../hooks/useLocalization';
 
 const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
-  <h2 className="text-4xl font-bold text-white mb-12 text-center relative">
+  <h2 className="text-4xl font-bold text-slate-100 mb-12 text-center relative">
     {title}
-    <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-24 h-1 bg-[#30a8f2]"></span>
+    <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-sky-500 rounded-full"></span>
   </h2>
 );
 
 const TimelineItem: React.FC<{ item: Experience | Education }> = ({ item }) => (
-  <div className="mb-8 pl-8 relative border-l-2 border-[#21262d] before:content-[''] before:absolute before:w-4 before:h-4 before:bg-[#30a8f2] before:rounded-full before:left-[-9px] before:top-1 before:border-2 before:border-[#0d1117]">
-    <span className="block text-sm font-semibold text-[#8b949e] mb-2">{item.date}</span>
-    <h4 className="text-xl font-bold text-white mb-1">
-      {'title' in item ? item.title : item.degree} 
-      <span className="text-base font-normal text-[#8b949e]"> - {'company' in item ? item.company : item.institution}</span>
-    </h4>
-    {Array.isArray(item.description) ? (
-      <ul className="list-disc list-inside text-[#c9d1d9] space-y-1">
-        {item.description.map((d, i) => <li key={i}>{d}</li>)}
-      </ul>
-    ) : (
-      <p className="text-[#c9d1d9]">{item.description}</p>
-    )}
-  </div>
-);
-
-const ProjectItem: React.FC<{ project: Project }> = ({ project }) => (
-  <div className="mb-8 pl-8 relative border-l-2 border-[#21262d] before:content-[''] before:absolute before:w-4 before:h-4 before:bg-[#30a8f2] before:rounded-full before:left-[-9px] before:top-1 before:border-2 before:border-[#0d1117]">
-    <h4 className="text-xl font-bold text-white mb-2">{project.title}</h4>
-    <p className="text-[#c9d1d9] mb-3">{project.description}</p>
-    {project.link && (
-      <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-[#30a8f2] font-semibold hover:underline">
-        View on GitHub <i className="fas fa-arrow-up-right-from-square text-xs ml-1"></i>
-      </a>
-    )}
+  <div className="mb-8 ps-8 relative border-s-2 border-slate-700 before:content-[''] before:absolute before:w-4 before:h-4 before:bg-sky-500 before:rounded-full before:start-[-9px] before:top-1 before:border-4 before:border-slate-800">
+     <div className="p-4 bg-slate-800 rounded-lg border border-slate-700/80 shadow-sm">
+        <span className="block text-sm font-semibold text-slate-400 mb-2">{item.date}</span>
+        <h4 className="text-xl font-bold text-slate-100 mb-1">
+          {'title' in item ? item.title : item.degree} 
+          <span className="text-base font-normal text-slate-400"> - {'company' in item ? item.company : item.institution}</span>
+        </h4>
+        {Array.isArray(item.description) ? (
+          <ul className="list-disc list-inside text-slate-300 space-y-1 text-sm">
+            {item.description.map((d, i) => <li key={i}>{d}</li>)}
+          </ul>
+        ) : (
+          <p className="text-slate-300 text-sm">{item.description}</p>
+        )}
+     </div>
   </div>
 );
 
 const About: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'experience' | 'education' | 'projects'>('experience');
+  const [activeTab, setActiveTab] = useState<'experience' | 'education'>('experience');
+  const { t } = useLocalization();
 
   const renderTabContent = () => {
     switch (activeTab) {
       case 'experience':
-        return <div className="animate-fade-in">{EXPERIENCE_DATA.map((item, index) => <TimelineItem key={index} item={item} />)}</div>;
+        return <div className="animate-fade-in">{t.EXPERIENCE_DATA.map((item, index) => <TimelineItem key={index} item={item} />)}</div>;
       case 'education':
-        return <div className="animate-fade-in">{EDUCATION_DATA.map((item, index) => <TimelineItem key={index} item={item} />)}</div>;
-      case 'projects':
-        return <div className="animate-fade-in">{PROJECTS_DATA.map((item, index) => <ProjectItem key={index} project={item} />)}</div>;
+        return <div className="animate-fade-in">{t.EDUCATION_DATA.map((item, index) => <TimelineItem key={index} item={item} />)}</div>;
       default:
         return null;
     }
   };
+  
+  const tabs = [
+      { id: 'experience', label: t.ABOUT.experienceTab },
+      { id: 'education', label: t.ABOUT.educationTab },
+  ]
 
   return (
     <section id="about" className="py-24">
       <div className="container mx-auto px-6">
-        <SectionTitle title="About Me" />
-        <div className="flex flex-col lg:flex-row gap-12">
+        <SectionTitle title={t.ABOUT.title} />
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           <div className="lg:w-1/3 flex justify-center">
-            <div className="w-64 h-64 md:w-80 md:h-80 rounded-lg overflow-hidden border-4 border-[#30a8f2]/20 shadow-lg">
-                <img src="https://picsum.photos/seed/about/400/400" alt="About Izzedeen" className="w-full h-full object-cover" />
+            <div className="w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border-2 p-2 border-slate-700/50 shadow-lg">
+                <img src="../images/izze.jpg" alt="About Izzedeen" className="w-full h-full object-cover rounded-lg" />
             </div>
           </div>
           <div className="lg:w-2/3">
-            <p className="text-[#c9d1d9] text-lg mb-8 text-justify">
-              Results-driven Backend Developer with hands-on experience and strong expertise in JavaScript, TypeScript, Node.js, and Nest.js frameworks. I have a demonstrated ability to design, develop, and implement scalable server-side applications and RESTful APIs from concept to production. Passionate about creating innovative and efficient software solutions with a focus on performance optimization, code quality, and best practices.
+            <p className="text-slate-300 text-lg mb-8 text-justify">
+              {t.ABOUT.bio}
             </p>
-            <h3 className="text-2xl font-bold text-white mb-6">My Skills</h3>
-            <div className="flex flex-wrap gap-3 mb-10">
-              {SKILLS_DATA.flatMap(cat => cat.items).map(skill => (
-                <span key={skill} className="bg-[#161b22] border border-[#21262d] text-[#c9d1d9] text-sm font-medium px-4 py-2 rounded-full transition-all duration-300 hover:bg-[#30a8f2] hover:text-white cursor-default">
-                  {skill}
-                </span>
+            <h3 className="text-2xl font-bold text-slate-100 mb-6">{t.ABOUT.skillsTitle}</h3>
+            <div className="space-y-6 mb-10">
+              {t.SKILLS_DATA.skills.map(({ category, items }) => (
+                <div key={category} className="p-4 bg-slate-800 border border-slate-700 rounded-lg shadow-sm">
+                  <h4 className="text-lg font-semibold text-sky-400 mb-3">{category}</h4>
+                  <div className="flex flex-wrap gap-3">
+                    {items.map(skill => (
+                      <span key={skill} className="bg-sky-500/10 text-sky-300 text-sm font-medium px-4 py-1.5 rounded-full">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
             
-            <div className="mb-8 flex flex-wrap gap-4 border-b border-[#21262d] pb-4">
-              {['experience', 'education', 'projects'].map((tab) => (
+            <div className="mb-8 flex flex-wrap gap-2 border-b-2 border-slate-700 pb-4">
+              {tabs.map((tab) => (
                 <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab as any)}
-                  className={`capitalize text-lg font-semibold py-2 px-4 rounded-md transition-all duration-300 ${activeTab === tab ? 'bg-[#30a8f2] text-white' : 'text-[#8b949e] hover:bg-[#161b22]'}`}
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id as any)}
+                  className={`capitalize text-lg font-semibold py-2 px-5 rounded-t-md transition-all duration-300 relative ${activeTab === tab.id ? 'text-slate-50' : 'text-slate-400 hover:bg-slate-800'}`}
                 >
-                  {tab}
+                  {tab.label}
+                  {activeTab === tab.id && <span className="absolute bottom-[-2px] left-0 w-full h-0.5 bg-sky-500"></span>}
                 </button>
               ))}
             </div>

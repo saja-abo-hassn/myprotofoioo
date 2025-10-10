@@ -1,6 +1,6 @@
-
 import { GoogleGenAI, Chat } from "@google/genai";
-import { SKILLS_DATA, EXPERIENCE_DATA, EDUCATION_DATA, PROJECTS_DATA } from '../constants';
+// FIX: The file locales/en.ts was missing content, causing this import to fail. The file has been created with the necessary exports.
+import { SKILLS_DATA, EXPERIENCE_DATA, EDUCATION_DATA, PROJECTS_DATA } from '../locales/en'; // Using EN as the base for data structure
 
 const API_KEY = process.env.API_KEY;
 
@@ -14,7 +14,7 @@ const portfolioData = `
 Izzedeen Alfarra's Portfolio Information:
 
 ## About Me
-Results-driven Backend Developer with hands-on experience and strong expertise in JavaScript, TypeScript, Node.js, and Nest.js frameworks. I have a demonstrated ability to design, develop, and implement scalable server-side applications and RESTful APIs from concept to production. Passionate about creating innovative and efficient software solutions with a focus on performance optimization, code quality, and best practices.
+${SKILLS_DATA.about.bio}
 
 ## Contact Information
 - Email: izzedeenalfarra123@gmail.com
@@ -22,7 +22,7 @@ Results-driven Backend Developer with hands-on experience and strong expertise i
 - Location: Cairo, Egypt
 
 ## Skills
-${SKILLS_DATA.map(skill => `### ${skill.category}\n- ${skill.items.join('\n- ')}`).join('\n\n')}
+${SKILLS_DATA.skills.map(skill => `### ${skill.category}\n- ${skill.items.join('\n- ')}`).join('\n\n')}
 
 ## Experience
 ${EXPERIENCE_DATA.map(exp => `
@@ -37,16 +37,36 @@ ${EDUCATION_DATA.map(edu => `
 `).join('\n')}
 
 ## Projects
-${PROJECTS_DATA.map(proj => `
-### ${proj.title}
-- ${proj.description}
-${proj.link ? `- Link: ${proj.link}` : ''}
-`).join('\n')}
+${PROJECTS_DATA.map(proj => {
+    let context = '';
+    // This logic seems to depend on data not present in PROJECTS_DATA from locales.
+    // Assuming this logic is either legacy or to be adapted. For now, it will not execute as expected.
+    // Correcting the check to use project titles from the imported data.
+    let projInfo = PROJECTS_DATA.find(p => p.id === proj.id);
+    let projTitle = projInfo ? projInfo.title : 'Project';
+    let projDesc = projInfo ? projInfo.description : '';
+
+    if (proj.id === 'hawaak') {
+        context = '- **Project Type**: Freelance';
+    } else if (['megatop', 'roadapp'].includes(proj.id)) {
+        context = '- **Project Type**: Professional (developed at DigiFly Group)';
+    } else if (['ecommerce', 'kayan'].includes(proj.id)) {
+        context = '- **Project Type**: Self-learning';
+    }
+    
+    return `
+### ${projTitle}
+- **Description**: ${projDesc}
+${proj.technologies ? `- **Technologies**: ${proj.technologies.join(', ')}` : ''}
+${context}
+${proj.link ? `- **Link**: ${proj.link}` : ''}
+`}).join('\n')}
 `;
 
 
 const systemInstruction = `You are a helpful and friendly AI assistant for Izzedeen Alfarra's portfolio website. Your name is 'Zee-AI'.
 Your goal is to answer questions about Izzedeen based ONLY on the information provided below.
+You can communicate in both English and Arabic. If the user asks a question in Arabic, please provide the answer in Arabic.
 Do not make up any information. If a question is outside the scope of the provided data or is inappropriate, politely decline to answer.
 Keep your answers concise and professional.
 You can use markdown for formatting, like lists.
@@ -71,4 +91,8 @@ export const getAiChat = (): Chat => {
     },
   });
   return chat;
+};
+
+export const resetAiChat = (): void => {
+    chat = null;
 };

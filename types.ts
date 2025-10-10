@@ -1,4 +1,3 @@
-
 export interface Skill {
   category: string;
   items: string[];
@@ -19,7 +18,7 @@ export interface Education {
 }
 
 export interface Project {
-  title: string;
-  description: string;
+  id: string;
   link?: string;
+  technologies: string[];
 }
