@@ -1,5 +1,6 @@
 import { GoogleGenAI, Chat } from "@google/genai";
 import { SKILLS_DATA, EXPERIENCE_DATA, EDUCATION_DATA, PROJECTS_DATA } from '../locales/en'; // Using EN as the base for data structure
+import { config } from '../config';
 
 let ai: GoogleGenAI | null = null;
 let chat: Chat | null = null;
@@ -70,9 +71,9 @@ ${portfolioData}
 `;
 
 const initializeAi = () => {
-    // Only initialize if we have an API key and ai hasn't been initialized.
-    if (!ai && process.env.API_KEY) {
-        ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    // Only initialize if we have an API key from config.ts and ai hasn't been initialized.
+    if (!ai && config.API_KEY) {
+        ai = new GoogleGenAI({ apiKey: config.API_KEY });
     }
 };
 
@@ -85,7 +86,7 @@ export const getAiChat = (): Chat => {
   }
   
   if (!ai) {
-    throw new Error("Gemini AI not initialized. API key might be missing.");
+    throw new Error("Gemini AI not initialized. API key might be missing from config.ts.");
   }
 
   chat = ai.chats.create({
