@@ -3,7 +3,7 @@ import type { Experience, Education } from '../types';
 import { useLocalization } from '../hooks/useLocalization';
 
 const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
-  <h2 className="text-4xl font-bold text-slate-100 mb-12 text-center relative">
+  <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-12 text-center relative">
     {title}
     <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-sky-500 to-purple-500 rounded-full"></span>
   </h2>
@@ -14,9 +14,9 @@ const TimelineItem: React.FC<{ item: Experience | Education }> = ({ item }) => (
       <div className="absolute w-4 h-4 bg-sky-500 rounded-full start-[-9px] top-1 border-4 border-slate-900 ring-4 ring-sky-500/20"></div>
      <div className="glass-card p-6">
         <span className="block text-sm font-semibold text-slate-400 mb-2">{item.date}</span>
-        <h4 className="text-xl font-bold text-slate-100 mb-1">
+        <h4 className="text-lg md:text-xl font-bold text-slate-100 mb-1">
           {'title' in item ? item.title : item.degree} 
-          <span className="text-base font-normal text-slate-400"> - {'company' in item ? item.company : item.institution}</span>
+          <span className="text-sm md:text-base font-normal text-slate-400"> - {'company' in item ? item.company : item.institution}</span>
         </h4>
         {Array.isArray(item.description) ? (
           <ul className="list-disc list-inside text-slate-300 space-y-1 text-sm marker:text-sky-400">

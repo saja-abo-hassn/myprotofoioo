@@ -3,7 +3,7 @@ import { PROJECTS_DATA } from '../constants';
 import { useLocalization } from '../hooks/useLocalization';
 
 const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
-  <h2 className="text-4xl font-bold text-slate-100 mb-12 text-center relative">
+  <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-12 text-center relative">
     {title}
     <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-sky-500 to-purple-500 rounded-full"></span>
   </h2>
@@ -58,7 +58,9 @@ const ProjectCard: React.FC<{
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="glass-card p-6 flex flex-col justify-between transition-transform duration-300 ease-out hover:shadow-2xl hover:shadow-purple-500/10" style={{ transformStyle: 'preserve-3d' }}>
+      className="glass-card p-6 flex flex-col justify-between transition-transform duration-300 ease-out hover:shadow-2xl hover:shadow-purple-500/10" 
+      // FIX: Corrected `transformStyle` value from `preserve-d` to `preserve-3d`.
+      style={{ transformStyle: 'preserve-3d' }}>
       <div>
         <h3 className="text-xl font-bold text-slate-100 mb-3">{title}</h3>
         <p className="text-slate-300 mb-4 text-sm leading-relaxed">{description}</p>

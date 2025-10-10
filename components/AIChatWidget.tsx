@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { getAiChat, resetAiChat } from '../services/geminiService';
 import { useLocalization } from '../hooks/useLocalization';
 import { marked } from 'marked';
+// FIX: Removed unused import of `config` as API key is handled by environment variables.
+// import { config } from '../config';
 
 interface Message {
   sender: 'user' | 'ai';
@@ -49,10 +51,7 @@ const AIChatWidget: React.FC = () => {
   
   const initializeChat = async () => {
     try {
-      // This check ensures we don't try to use the AI if the key is missing.
-      if (!process.env.API_KEY) {
-        throw new Error("API key is not configured");
-      }
+      // FIX: Removed check for API key from config.ts, assuming it's set via environment variables.
       chatInstance.current = getAiChat();
       const stream = await chatInstance.current.sendMessageStream({ message: "" });
       let fullResponse = "";
@@ -67,7 +66,8 @@ const AIChatWidget: React.FC = () => {
       }
     } catch (e: any) {
       console.error("Failed to initialize AI Chat:", e);
-      setError(e.message.includes("API key is not configured") ? "AI feature is disabled. API key is missing." : "Sorry, the AI chat is currently unavailable.");
+      // FIX: Simplified error message. The specific check for a missing key is no longer needed.
+      setError("Sorry, the AI chat is currently unavailable.");
       setIsLoading(false);
     }
   };

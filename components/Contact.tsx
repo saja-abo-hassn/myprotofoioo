@@ -2,7 +2,7 @@ import React from 'react';
 import { useLocalization } from '../hooks/useLocalization';
 
 const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
-    <h2 className="text-4xl font-bold text-slate-100 mb-12 text-center relative">
+    <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-12 text-center relative">
       {title}
       <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-sky-500 to-purple-500 rounded-full"></span>
     </h2>
@@ -37,8 +37,8 @@ const Contact: React.FC = () => {
     <section id="contact" className="py-24 section-animate">
       <div className="container mx-auto px-6">
         <SectionTitle title={t.CONTACT.getInTouch} />
-        <div className="max-w-4xl mx-auto text-center glass-card p-8 md:p-12">
-            <p className="text-slate-300 mb-10 text-lg">
+        <div className="max-w-4xl mx-auto text-center">
+            <p className="text-slate-300 mb-10 text-lg max-w-3xl mx-auto">
                 {t.CONTACT.description}
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-6 mb-12">

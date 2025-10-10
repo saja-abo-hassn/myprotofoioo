@@ -1,16 +1,9 @@
 import { GoogleGenAI, Chat } from "@google/genai";
-// FIX: The file locales/en.ts was missing content, causing this import to fail. The file has been created with the necessary exports.
 import { SKILLS_DATA, EXPERIENCE_DATA, EDUCATION_DATA, PROJECTS_DATA } from '../locales/en'; // Using EN as the base for data structure
 
-let ai: GoogleGenAI | null = null;
-
-// FIX: As per guidelines, the API key must be sourced from process.env.API_KEY.
-// The check for a hardcoded placeholder has been replaced with a check for the environment variable.
-if (process.env.API_KEY) {
-  ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-} else {
-  console.warn("API_KEY environment variable is not set. AI Chat feature will be disabled.");
-}
+// FIX: Initialize GoogleGenAI with API_KEY from environment variables as per guidelines.
+// Assumes `process.env.API_KEY` is available in the environment.
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY! });
 
 const portfolioData = `
 Izzedeen Alfarra's Portfolio Information:
@@ -83,9 +76,7 @@ export const getAiChat = (): Chat => {
   if (chat) {
     return chat;
   }
-  if (!ai) {
-    throw new Error("Gemini API key is not configured.");
-  }
+  // FIX: Removed check for 'ai' instance which is now a non-null constant.
   chat = ai.chats.create({
     model: 'gemini-2.5-flash',
     config: {
