@@ -8,21 +8,12 @@ interface Message {
   text: string;
 }
 
-// Check for Web Speech API
-const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-const recognition = SpeechRecognition ? new SpeechRecognition() : null;
-if (recognition) {
-    recognition.continuous = true;
-    recognition.interimResults = true;
-}
-
 const AIChatWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [isListening, setIsListening] = useState(false);
   const { language } = useLocalization();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatInstance = useRef<any>(null);
@@ -35,8 +26,6 @@ const AIChatWidget: React.FC = () => {
       setIsLoading(true);
       setError(null);
       initializeChat();
-    } else {
-        if(isListening) toggleListening();
     }
   }, [language, isOpen]);
 
@@ -70,7 +59,6 @@ const AIChatWidget: React.FC = () => {
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
-    if(isListening) toggleListening();
 
     const userMessage: Message = { sender: 'user', text: input };
     setMessages(prev => [...prev, userMessage]);
@@ -101,49 +89,6 @@ const AIChatWidget: React.FC = () => {
       setMessages(prev => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  // --- Voice Input Logic ---
-  useEffect(() => {
-    if (!recognition) return;
-    recognition.onresult = (event: any) => {
-        let interimTranscript = '';
-        let finalTranscript = '';
-        for (let i = event.resultIndex; i < event.results.length; ++i) {
-            if (event.results[i].isFinal) {
-                finalTranscript += event.results[i][0].transcript;
-            } else {
-                interimTranscript += event.results[i][0].transcript;
-            }
-        }
-        setInput(finalTranscript + interimTranscript);
-    };
-    recognition.onerror = (event: any) => {
-        console.error('Speech recognition error:', event.error);
-        if (event.error === 'no-speech' || event.error === 'aborted') {
-            // Silently stop, user can try again.
-        } else if (event.error === 'not-allowed') {
-            setError("Microphone access was denied. Please allow it in your browser settings.");
-        } else {
-            setError("Speech recognition failed. Please try again.");
-        }
-        setIsListening(false);
-    };
-  }, []);
-
-  const toggleListening = () => {
-    if (!recognition) {
-        setError("Sorry, your browser doesn't support voice recognition.");
-        return;
-    }
-    if (isListening) {
-        recognition.stop();
-        setIsListening(false);
-    } else {
-        recognition.lang = language === 'ar' ? 'ar-EG' : 'en-US';
-        recognition.start();
-        setIsListening(true);
     }
   };
 
@@ -207,15 +152,10 @@ const AIChatWidget: React.FC = () => {
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder={isListening ? "Listening..." : "Ask me anything..."}
-                    className="w-full bg-slate-900/80 border border-slate-700 rounded-full py-2 ps-4 pe-12 text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    placeholder="Ask me anything..."
+                    className="w-full bg-slate-900/80 border border-slate-700 rounded-full py-2 px-4 text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500"
                     disabled={isLoading || !!error}
                 />
-                {recognition && (
-                    <button type="button" onClick={toggleListening} disabled={isLoading || !!error} className={`absolute end-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full transition-colors ${isListening ? 'bg-red-500 text-white' : 'text-slate-400 hover:text-white'}`}>
-                        <i className={`fas ${isListening ? 'fa-microphone-slash' : 'fa-microphone'}`}></i>
-                    </button>
-                )}
               </div>
               <button
                 type="submit"
