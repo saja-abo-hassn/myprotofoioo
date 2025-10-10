@@ -13,7 +13,7 @@ const Hero: React.FC = () => {
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto flex flex-col items-center">
             <div className="relative group mb-8">
-              <div className="absolute -inset-1.5 bg-gradient-to-r from-sky-500 to-purple-600 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+              <div className="absolute -inset-1.5 bg-gradient-to-r from-sky-500 to-teal-600 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
               <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-slate-800 shadow-2xl bg-slate-900">
                   <img src="https://res.cloudinary.com/da7it6zox/image/upload/v1760084773/About_rfbodp.jpg" alt="Izzedeen Alfarra Profile" className="w-full h-full object-cover" />
               </div>
@@ -21,7 +21,7 @@ const Hero: React.FC = () => {
 
             <p className="text-xl md:text-2xl text-slate-300 mb-2">{t.HERO.greeting}</p>
             <h1 className="text-5xl md:text-7xl font-extrabold text-slate-50 mb-3">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-purple-500">{t.HERO.name}</span>
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-teal-500">{t.HERO.name}</span>
             </h1>
             <h2 className="text-xl md:text-2xl font-semibold text-slate-300 mb-8 max-w-2xl">
               {t.HERO.title}
@@ -29,7 +29,7 @@ const Hero: React.FC = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
                 onClick={() => scrollToSection('about')}
-                className="bg-gradient-to-r from-sky-500 to-purple-600 text-white font-bold py-3 px-8 rounded-full hover:from-sky-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-purple-500/20"
+                className="bg-gradient-to-r from-sky-500 to-teal-600 text-white font-bold py-3 px-8 rounded-full hover:from-sky-600 hover:to-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-500/20"
               >
                 {t.HERO.aboutButton}
               </button>

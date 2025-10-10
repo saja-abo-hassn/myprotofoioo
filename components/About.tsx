@@ -5,7 +5,7 @@ import { useLocalization } from '../hooks/useLocalization';
 const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
   <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-12 text-center relative">
     {title}
-    <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-sky-500 to-purple-500 rounded-full"></span>
+    <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-sky-500 to-teal-500 rounded-full"></span>
   </h2>
 );
 
@@ -109,7 +109,7 @@ const About: React.FC = () => {
                               {activeTab === tab.id && (
                                    <span className="
                                       absolute 
-                                      bg-gradient-to-r from-sky-500 to-purple-500 rounded-full
+                                      bg-gradient-to-r from-sky-500 to-teal-500 rounded-full
                                       /* Mobile styles: underline */
                                       bottom-[-2px] left-0 w-full h-0.5
                                       /* Desktop styles: vertical bar */

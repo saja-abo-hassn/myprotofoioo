@@ -10,14 +10,14 @@ export const NAV_LINKS = {
 export const HERO = {
   greeting: "Hello, I'm",
   name: "Izzedeen Alfarra",
-  title: "A passionate Backend Developer based in Cairo, Egypt.",
+  title: "A passionate Backend Developer based in Cairo, Egypt, specializing in building high-performance, scalable server-side applications with Node.js and Nest.js.",
   aboutButton: "About Me",
   contactButton: "Contact Me",
 };
 
 export const ABOUT = {
   title: "About Me",
-  bio: "As a Backend Developer with 3 years of experience, I specialize in creating robust and scalable server-side applications. My expertise lies in Node.js, Express.js, and working with both SQL (PostgreSQL) and NoSQL (MongoDB) databases. I am passionate about writing clean, efficient code and solving complex problems to build high-quality software solutions.",
+  bio: "With 3 years of dedicated experience as a Backend Developer, I architect and build robust, scalable server-side applications. My core expertise is in the Node.js ecosystem, including Express.js and Nest.js, complemented by a strong command of both SQL (PostgreSQL) and NoSQL (MongoDB) databases. I am driven by a passion for writing clean, high-performance code, tackling complex architectural challenges, and delivering software solutions that excel in both functionality and reliability.",
   skillsTitle: "My Skills",
   experienceTab: "Experience",
   educationTab: "Education",
@@ -148,7 +148,8 @@ export const CONTACT = {
   phone: "Phone",
   location: "Location",
   followMe: "Follow Me",
-  viewCV: "View My CV"
+  viewCV: "View My CV",
+  emailCopied: "Email copied!"
 };
 
 export const FOOTER = {

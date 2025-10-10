@@ -47,7 +47,7 @@ const App: React.FC = () => {
   useScrollAnimate();
 
   return (
-    <div className="bg-slate-950 text-slate-50 leading-relaxed selection:bg-purple-500/30 selection:text-white relative z-10">
+    <div className="bg-slate-950 text-slate-50 leading-relaxed selection:bg-teal-500/30 selection:text-white relative z-10">
       <AnimatedBackground />
       <Header />
       <main className="container mx-auto px-6 relative z-10">

@@ -98,7 +98,7 @@ const AIChatWidget: React.FC = () => {
     <>
       <button
         onClick={toggleChat}
-        className="fixed bottom-6 right-6 z-50 w-16 h-16 bg-gradient-to-br from-sky-500 to-purple-600 text-white rounded-full shadow-lg flex items-center justify-center transition-transform transform hover:scale-110"
+        className="fixed bottom-6 right-6 z-50 w-16 h-16 bg-gradient-to-br from-sky-500 to-teal-600 text-white rounded-full shadow-lg flex items-center justify-center transition-transform transform hover:scale-110"
         aria-label="Toggle AI Chat"
       >
         {isOpen ? <i className="fas fa-times text-2xl"></i> : <i className="fas fa-robot text-2xl"></i>}
@@ -159,7 +159,7 @@ const AIChatWidget: React.FC = () => {
               </div>
               <button
                 type="submit"
-                className="w-10 h-10 bg-gradient-to-br from-sky-500 to-purple-600 text-white rounded-full flex items-center justify-center disabled:from-slate-600 disabled:to-slate-700 disabled:cursor-not-allowed transition-all transform hover:scale-110"
+                className="w-10 h-10 bg-gradient-to-br from-sky-500 to-teal-600 text-white rounded-full flex items-center justify-center disabled:from-slate-600 disabled:to-slate-700 disabled:cursor-not-allowed transition-all transform hover:scale-110"
                 disabled={isLoading || !input.trim() || !!error}
               >
                 <i className="fas fa-paper-plane"></i>

@@ -50,7 +50,7 @@ const Header: React.FC = () => {
     <>
       <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-slate-950/50 backdrop-blur-lg border-b border-slate-800' : 'bg-transparent'}`}>
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-          <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home'); }} className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-purple-500">
+          <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home'); }} className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-teal-500">
             IA
           </a>
 
@@ -63,7 +63,7 @@ const Header: React.FC = () => {
                 className="capitalize text-lg font-medium text-slate-300 hover:text-white transition-colors duration-300 relative group"
               >
                 {item.label}
-                <span className="absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-sky-400 to-purple-500 rounded-full transition-transform duration-300 scale-x-0 group-hover:scale-x-100 origin-center"></span>
+                <span className="absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-sky-400 to-teal-500 rounded-full transition-transform duration-300 scale-x-0 group-hover:scale-x-100 origin-center"></span>
               </a>
             ))}
             <button
@@ -95,7 +95,7 @@ const Header: React.FC = () => {
             key={item.id}
             href={`#${item.id}`}
             onClick={(e) => { e.preventDefault(); scrollToSection(item.id); }}
-            className="capitalize text-3xl font-bold my-6 text-slate-100 hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r from-sky-400 to-purple-500 transition-all duration-300"
+            className="capitalize text-3xl font-bold my-6 text-slate-100 hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r from-sky-400 to-teal-500 transition-all duration-300"
           >
             {item.label}
           </a>

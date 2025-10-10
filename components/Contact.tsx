@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useLocalization } from '../hooks/useLocalization';
 
 const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
     <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-12 text-center relative">
       {title}
-      <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-sky-500 to-purple-500 rounded-full"></span>
+      <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-sky-500 to-teal-500 rounded-full"></span>
     </h2>
   );
 
@@ -13,7 +13,7 @@ const ContactInfoItem: React.FC<{icon: string, title: string, value: string, hre
         <div className="w-16 h-16 rounded-full bg-slate-900/50 flex items-center justify-center mb-2 border-2 border-slate-700">
             <i className={`fas ${icon} text-sky-400 text-3xl`}></i>
         </div>
-        <div>
+        <div className="min-h-16">
             <h4 className="font-semibold text-slate-100 text-lg">{title}</h4>
             {href ? (
                 <a href={href} className="text-slate-300 hover:text-sky-400 transition-colors break-all">{value}</a>
@@ -32,6 +32,17 @@ const SocialLink: React.FC<{href: string, icon: string, label: string}> = ({href
 
 const Contact: React.FC = () => {
   const { t } = useLocalization();
+  const [copySuccess, setCopySuccess] = useState('');
+
+  const handleCopyEmail = () => {
+    const email = 'izzedeenalfarra123@gmail.com';
+    navigator.clipboard.writeText(email).then(() => {
+      setCopySuccess(t.CONTACT.emailCopied);
+      setTimeout(() => setCopySuccess(''), 2000);
+    }, (err) => {
+      console.error('Could not copy email: ', err);
+    });
+  };
 
   return (
     <section id="contact" className="py-24 section-animate">
@@ -42,7 +53,27 @@ const Contact: React.FC = () => {
                 {t.CONTACT.description}
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-6 mb-12">
-                <ContactInfoItem icon="fa-envelope" title={t.CONTACT.email} value="izzedeenalfarra123@gmail.com" href="mailto:izzedeenalfarra123@gmail.com" />
+                <div className="glass-card p-6 rounded-lg flex flex-col items-center text-center gap-3 flex-1 min-w-[220px] transition-transform transform hover:-translate-y-1 hover:shadow-lg hover:shadow-sky-500/10">
+                    <div className="w-16 h-16 rounded-full bg-slate-900/50 flex items-center justify-center mb-2 border-2 border-slate-700">
+                        <i className={`fas fa-envelope text-sky-400 text-3xl`}></i>
+                    </div>
+                    <div className="min-h-16">
+                        <h4 className="font-semibold text-slate-100 text-lg">{t.CONTACT.email}</h4>
+                        <div className="flex items-center justify-center gap-2">
+                            <a href="mailto:izzedeenalfarra123@gmail.com" className="text-slate-300 hover:text-sky-400 transition-colors break-all min-w-0">izzedeenalfarra123@gmail.com</a>
+                            <button
+                                onClick={handleCopyEmail}
+                                className="flex-shrink-0 text-slate-400 hover:text-sky-400 transition-colors text-sm p-1"
+                                aria-label="Copy email"
+                                title="Copy email"
+                            >
+                                <i className="far fa-copy"></i>
+                            </button>
+                        </div>
+                         {copySuccess && <p className="text-sky-300 text-xs mt-2 transition-opacity duration-300 opacity-100">{copySuccess}</p>}
+                    </div>
+                </div>
+
                 <ContactInfoItem icon="fa-phone" title={t.CONTACT.phone} value="+20 1018055912" />
                 <ContactInfoItem icon="fa-map-marker-alt" title={t.CONTACT.location} value="Cairo, Egypt" />
             </div>
