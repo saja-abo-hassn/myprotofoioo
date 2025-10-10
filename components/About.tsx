@@ -90,15 +90,15 @@ const About: React.FC = () => {
             </div>
             
             <div className="mt-16">
-              <div className="flex flex-col md:flex-row gap-8 md:gap-12">
-                  {/* Tabs container */}
-                  <div className="flex flex-row md:flex-col md:items-start border-b-2 md:border-b-0 md:border-r-2 border-slate-700/60 md:pr-8">
+              <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
+                  {/* Tabs container - switches from row on mobile to column on desktop */}
+                  <div className="flex flex-row lg:flex-col lg:items-start border-b-2 lg:border-b-0 lg:border-r-2 border-slate-700/60 lg:pr-8">
                       {tabs.map((tab) => (
                           <button
                               key={tab.id}
                               onClick={() => setActiveTab(tab.id as any)}
                               className={`
-                                  capitalize text-lg font-semibold py-3 px-4 md:px-0 md:py-3 md:text-left 
+                                  flex-1 lg:flex-none capitalize text-lg text-center lg:text-left font-semibold py-3 px-4 lg:px-0 lg:py-3
                                   transition-colors duration-300 relative whitespace-nowrap 
                                   ${activeTab === tab.id 
                                       ? 'text-white' 
@@ -112,10 +112,10 @@ const About: React.FC = () => {
                                    <span className="
                                       absolute 
                                       bg-gradient-to-r from-sky-500 to-purple-500 rounded-full
-                                      /* Mobile styles */
+                                      /* Mobile styles: underline */
                                       bottom-[-2px] left-0 w-full h-0.5
-                                      /* Desktop styles */
-                                      md:bg-gradient-to-b md:top-1/2 md:left-auto md:right-[-34px] md:-translate-y-1/2 md:w-1 md:h-3/4
+                                      /* Desktop styles: vertical bar */
+                                      lg:bg-gradient-to-b lg:top-1/2 lg:left-auto lg:right-[-34px] lg:-translate-y-1/2 lg:w-1 lg:h-3/4
                                    "></span>
                               )}
                           </button>
@@ -123,7 +123,7 @@ const About: React.FC = () => {
                   </div>
 
                   {/* Content container */}
-                  <div className="flex-1 min-h-[300px]">
+                  <div className="flex-1 min-h-[300px] mt-4 lg:mt-0">
                       {renderTabContent()}
                   </div>
               </div>
