@@ -49,6 +49,10 @@ const AIChatWidget: React.FC = () => {
   
   const initializeChat = async () => {
     try {
+      // This check ensures we don't try to use the AI if the key is missing.
+      if (!process.env.API_KEY) {
+        throw new Error("API key is not configured");
+      }
       chatInstance.current = getAiChat();
       const stream = await chatInstance.current.sendMessageStream({ message: "" });
       let fullResponse = "";
@@ -144,8 +148,6 @@ const AIChatWidget: React.FC = () => {
 
   const toggleChat = () => setIsOpen(!isOpen);
   
-  if (!process.env.API_KEY) return null;
-
   return (
     <>
       <button
