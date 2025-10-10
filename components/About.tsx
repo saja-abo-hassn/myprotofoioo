@@ -9,25 +9,32 @@ const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
   </h2>
 );
 
-const TimelineItem: React.FC<{ item: Experience | Education }> = ({ item }) => (
-  <div className="mb-8 ps-10 relative border-s-2 border-slate-700/50">
-      <div className="absolute w-4 h-4 bg-sky-500 rounded-full start-[-9px] top-1 border-4 border-slate-900 ring-4 ring-sky-500/20"></div>
-     <div className="glass-card p-6">
-        <span className="block text-sm font-semibold text-slate-400 mb-2">{item.date}</span>
-        <h4 className="text-lg md:text-xl font-bold text-slate-100 mb-1">
-          {'title' in item ? item.title : item.degree} 
-          <span className="text-sm md:text-base font-normal text-slate-400"> - {'company' in item ? item.company : item.institution}</span>
-        </h4>
+const InfoCard: React.FC<{ item: Experience | Education }> = ({ item }) => (
+    <div className="glass-card p-6 mb-6 transition-transform transform hover:-translate-y-1">
+        <div className="flex items-start justify-between mb-3 flex-wrap gap-2">
+            <div className="flex-1">
+                <h4 className="text-lg md:text-xl font-bold text-slate-100">
+                  {'title' in item ? item.title : item.degree}
+                </h4>
+                <p className="text-base font-normal text-slate-300 mt-1">
+                    {'company' in item ? item.company : item.institution}
+                </p>
+            </div>
+            <span className="text-sm font-semibold text-slate-400 bg-slate-900/50 px-3 py-1.5 rounded-full border border-slate-700 whitespace-nowrap mt-1">
+                {item.date}
+            </span>
+        </div>
+        
         {Array.isArray(item.description) ? (
-          <ul className="list-disc list-inside text-slate-300 space-y-1 text-sm marker:text-sky-400">
+          <ul className="list-disc list-inside text-slate-300 space-y-2 text-sm marker:text-sky-400 pt-2 border-t border-slate-800/50 mt-4">
             {item.description.map((d, i) => <li key={i}>{d}</li>)}
           </ul>
         ) : (
-          <p className="text-slate-300 text-sm">{item.description}</p>
+          <p className="text-slate-300 text-sm pt-2 border-t border-slate-800/50 mt-4">{item.description}</p>
         )}
-     </div>
-  </div>
+    </div>
 );
+
 
 const About: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'experience' | 'education'>('experience');
@@ -36,9 +43,9 @@ const About: React.FC = () => {
   const renderTabContent = () => {
     switch (activeTab) {
       case 'experience':
-        return <div className="animate-fade-in">{t.EXPERIENCE_DATA.map((item, index) => <TimelineItem key={index} item={item} />)}</div>;
+        return <div className="animate-fade-in">{t.EXPERIENCE_DATA.map((item, index) => <InfoCard key={index} item={item} />)}</div>;
       case 'education':
-        return <div className="animate-fade-in">{t.EDUCATION_DATA.map((item, index) => <TimelineItem key={index} item={item} />)}</div>;
+        return <div className="animate-fade-in">{t.EDUCATION_DATA.map((item, index) => <InfoCard key={index} item={item} />)}</div>;
       default:
         return null;
     }

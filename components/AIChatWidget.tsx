@@ -2,8 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { getAiChat, resetAiChat } from '../services/geminiService';
 import { useLocalization } from '../hooks/useLocalization';
 import { marked } from 'marked';
-// FIX: Removed unused import of `config` as API key is handled by environment variables.
-// import { config } from '../config';
 
 interface Message {
   sender: 'user' | 'ai';
@@ -11,7 +9,6 @@ interface Message {
 }
 
 // Check for Web Speech API
-// FIX: Cast `window` to `any` to access non-standard browser APIs `SpeechRecognition` and `webkitSpeechRecognition`.
 const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
 const recognition = SpeechRecognition ? new SpeechRecognition() : null;
 if (recognition) {
@@ -51,7 +48,6 @@ const AIChatWidget: React.FC = () => {
   
   const initializeChat = async () => {
     try {
-      // FIX: Removed check for API key from config.ts, assuming it's set via environment variables.
       chatInstance.current = getAiChat();
       const stream = await chatInstance.current.sendMessageStream({ message: "" });
       let fullResponse = "";
@@ -66,7 +62,6 @@ const AIChatWidget: React.FC = () => {
       }
     } catch (e: any) {
       console.error("Failed to initialize AI Chat:", e);
-      // FIX: Simplified error message. The specific check for a missing key is no longer needed.
       setError("Sorry, the AI chat is currently unavailable.");
       setIsLoading(false);
     }
@@ -126,7 +121,13 @@ const AIChatWidget: React.FC = () => {
     };
     recognition.onerror = (event: any) => {
         console.error('Speech recognition error:', event.error);
-        setError("Speech recognition failed. Please try again.");
+        if (event.error === 'no-speech' || event.error === 'aborted') {
+            // Silently stop, user can try again.
+        } else if (event.error === 'not-allowed') {
+            setError("Microphone access was denied. Please allow it in your browser settings.");
+        } else {
+            setError("Speech recognition failed. Please try again.");
+        }
         setIsListening(false);
     };
   }, []);
