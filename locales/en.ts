@@ -10,7 +10,7 @@ export const NAV_LINKS = {
 export const HERO = {
   greeting: "Hello, I'm",
   name: "Izzedeen Alfarra",
-  title: "A passionate Backend Developer based in Cairo, Egypt, specializing in building high-performance, scalable server-side applications with Node.js and Nest.js.",
+  title: "A passionate Backend Developer specializing in building high-performance, scalable server-side applications with Node.js and Nest.js.",
   aboutButton: "About Me",
   contactButton: "Contact Me",
 };
