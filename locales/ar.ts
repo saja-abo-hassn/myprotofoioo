@@ -85,31 +85,41 @@ export const PROJECTS = {
   viewOnGithub: "عرض على GitHub",
 };
 
+// FIX: Added missing 'technologies' and 'link' properties to ensure type consistency with the English locale file, resolving the TypeScript error in useLocalization.ts.
 export const PROJECTS_DATA = [
   {
     id: "hawaak",
     title: "منصة هواك للتجارة الإلكترونية",
     description: "نظام خلفي متكامل لمتجر أزياء إلكتروني، يشمل إدارة المنتجات، مصادقة المستخدمين، الطلبات، وبوابة دفع متكاملة.",
+    technologies: ["Node.js", "Express.js", "MongoDB", "Payment Gateway", "Linux VPS", "PM2"],
+    link: "https://m-hawaak.com",
   },
   {
     id: "megatop",
     title: "متجر ميجاتوب الإلكتروني",
     description: "قمت بتطوير النظام الخلفي لمتجر إلكترونيات، مع مصادقة آمنة باستخدام JWT وتكامل مع Stripe API للمدفوعات.",
+    technologies: ["Node.js", "Express.js", "MongoDB", "JWT", "Stripe API"],
+    link: "https://megatop.com.eg/",
   },
   {
     id: "roadapp",
     title: "خدمة RoadApp اللوجستية",
     description: "خدمة خلفية لتطبيق لوجستي، باستخدام PostgreSQL لتخزين البيانات و WebSockets لميزات التتبع في الوقت الفعلي.",
+    technologies: ["Node.js", "Express.js",  "PostgreSQL", "WebSockets"],
   },
   {
     id: "ecommerce",
     title: "واجهة برمجة تطبيقات للتجارة الإلكترونية",
     description: "واجهة برمجة تطبيقات عامة وقابلة لإعادة الاستخدام للتجارة الإلكترونية تم بناؤها كمشروع للتعلم الذاتي، وتتميز باستخدام Mongoose للتفاعل مع MongoDB، و Cloudinary لرفع الصور، و Swagger لتوثيق الواجهة.",
+    technologies: ["Node.js", "Express.js", "Mongoose", "Cloudinary", "Swagger"],
+    link: "https://github.com/z4dev/e-commerce-api",
   },
   {
     id: "kayan",
     title: "واجهة برمجة تطبيقات لوسائل التواصل الاجتماعي كيان",
     description: "واجهة برمجة تطبيقات خلفية لتطبيق وسائط اجتماعية مبسط، مصممة للتعامل مع ملفات تعريف المستخدمين والمشاركات والتفاعلات. تم بناؤها باستخدام Node.js و Express.js و MongoDB.",
+    technologies: ["Node.js", "Express.js", "MongoDB"],
+    link: "https://github.com/z4dev/kayan-api",
   }
 ];
 

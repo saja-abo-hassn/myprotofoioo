@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { getAiChat, resetAiChat } from '../services/geminiService';
 import { useLocalization } from '../hooks/useLocalization';
+import { API_KEY } from '../config';
 
 interface Message {
   sender: 'user' | 'ai';
@@ -113,7 +114,7 @@ const AIChatWidget: React.FC = () => {
     setIsOpen(!isOpen);
   };
   
-  if (process.env.API_KEY === undefined) {
+  if (!API_KEY || API_KEY === "YOUR_API_KEY_HERE") {
       return null; // Don't render if API key is not set
   }
 
