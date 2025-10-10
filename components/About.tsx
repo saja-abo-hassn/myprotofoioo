@@ -89,20 +89,44 @@ const About: React.FC = () => {
             </div>
             </div>
             
-            <div className="mt-12">
-                <div className="mb-8 flex flex-wrap gap-2 border-b-2 border-slate-700 pb-4">
-                {tabs.map((tab) => (
-                    <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id as any)}
-                    className={`capitalize text-lg font-semibold py-2 px-5 rounded-t-md transition-all duration-300 relative ${activeTab === tab.id ? 'text-white' : 'text-slate-400 hover:bg-white/5'}`}
-                    >
-                    {tab.label}
-                    {activeTab === tab.id && <span className="absolute bottom-[-2px] left-0 w-full h-0.5 bg-gradient-to-r from-sky-500 to-purple-500"></span>}
-                    </button>
-                ))}
-                </div>
-                <div className="min-h-[300px]">{renderTabContent()}</div>
+            <div className="mt-16">
+              <div className="flex flex-col md:flex-row gap-8 md:gap-12">
+                  {/* Tabs container */}
+                  <div className="flex flex-row md:flex-col md:items-start border-b-2 md:border-b-0 md:border-r-2 border-slate-700/60 md:pr-8">
+                      {tabs.map((tab) => (
+                          <button
+                              key={tab.id}
+                              onClick={() => setActiveTab(tab.id as any)}
+                              className={`
+                                  capitalize text-lg font-semibold py-3 px-4 md:px-0 md:py-3 md:text-left 
+                                  transition-colors duration-300 relative whitespace-nowrap 
+                                  ${activeTab === tab.id 
+                                      ? 'text-white' 
+                                      : 'text-slate-400 hover:text-white'
+                                  }
+                              `}
+                          >
+                              {tab.label}
+                              {/* Active indicator SPAN */}
+                              {activeTab === tab.id && (
+                                   <span className="
+                                      absolute 
+                                      bg-gradient-to-r from-sky-500 to-purple-500 rounded-full
+                                      /* Mobile styles */
+                                      bottom-[-2px] left-0 w-full h-0.5
+                                      /* Desktop styles */
+                                      md:bg-gradient-to-b md:top-1/2 md:left-auto md:right-[-34px] md:-translate-y-1/2 md:w-1 md:h-3/4
+                                   "></span>
+                              )}
+                          </button>
+                      ))}
+                  </div>
+
+                  {/* Content container */}
+                  <div className="flex-1 min-h-[300px]">
+                      {renderTabContent()}
+                  </div>
+              </div>
             </div>
         </div>
       </div>
