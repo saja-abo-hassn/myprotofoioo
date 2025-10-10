@@ -50,33 +50,51 @@ export const SKILLS_DATA = {
 
 export const EXPERIENCE_DATA: Experience[] = [
   {
-    date: "Sep 2021 - Present",
+    date: "May 2024 – Nov 2024",
     title: "Backend Developer",
-    company: "DigiFly Group",
+    company: "DigiFly Group, Cairo, Egypt",
     description: [
-      "Developed and maintained server-side applications for various projects.",
-      "Designed and implemented RESTful APIs for mobile and web clients.",
-      "Collaborated with frontend developers to integrate user-facing elements with server-side logic.",
-      "Managed databases and optimized queries for performance.",
+      "Developed and maintained scalable server-side applications using Node.js and Express.js, supporting 10,000+ daily active users with 99.9% uptime.",
+      "Designed and implemented RESTful APIs, documented with Swagger, reducing developer onboarding time by 30%.",
+      "Integrated secure payment gateways, improving successful transaction rate by 25% for 1,500+ users.",
+      "Optimized API endpoints, cutting average response time from 800ms to 400ms — a 50% performance boost.",
+      "Implemented image uploading with secure cloud storage integration (Cloudinary and AWS S3), handling up to 5,000 media uploads monthly.",
+      "Followed Agile development workflows and delivered all sprint milestones on time across 6+ iterations.",
+      "Applied RESTful best practices and CI/CD principles, decreasing post-deployment bug reports by 35%.",
     ],
   },
   {
-    date: "Jan 2021 - Aug 2021",
-    title: "Freelance Backend Developer",
-    company: "Upwork & Mostaql",
+    date: "May 2023 – Aug 2023",
+    title: "Software Engineering Intern",
+    company: "Gaza Sky Geeks, Gaza, Palestine",
     description: [
-      "Worked on various freelance projects, building backend systems for small to medium-sized businesses.",
-      "Delivered high-quality code on schedule and communicated effectively with clients to meet their requirements.",
+      "Built responsive user interfaces using React.js and Next.js under mentor supervision.",
+      "Enhanced skills in advanced JavaScript, frontend development, and clean code practices.",
+      "Collaborated in code reviews, applied feedback from senior engineers, and improved code quality.",
+      "Used Git and GitHub for version control and team collaboration in real-world projects.",
     ],
   },
 ];
 
+
 export const EDUCATION_DATA: Education[] = [
   {
-    date: "2017 - 2022",
-    degree: "Bachelor of Science in Computer Science",
-    institution: "Ain Shams University",
-    description: "Graduated with a focus on software engineering, algorithms, and database management.",
+    date: "2022 – 2027",
+    degree: "Bachelor’s Degree in Software Engineering",
+    institution: "Al-Azhar University of Gaza, Gaza, Palestine",
+    description: [
+      "Focused on Software Design Patterns, SOLID Principles, and Agile Methodologies.",
+      "Strong foundation in Algorithms, Data Structures, and Database Systems.",
+    ],
+  },
+  {
+    date: "2019 – 2022",
+    degree: "Diploma in STEM (IT Field)",
+    institution: "Mohammed AlNajjar School, Gaza, Palestine",
+    description: [
+      "Specialized in Web Development (Frontend & Backend).",
+      "Graduated with GPA: 4.0 (96%).",
+    ],
   },
 ];
 
