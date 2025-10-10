@@ -55,7 +55,7 @@ const About: React.FC = () => {
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           <div className="lg:w-1/3 flex justify-center">
             <div className="w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border-2 p-2 border-slate-700/50 shadow-lg">
-                <img src="/assets/images/izze.jpg" alt="About Izzedeen" className="w-full h-full object-cover rounded-lg" />
+                <img src= "https://res.cloudinary.com/da7it6zox/image/upload/v1760084789/heroSection_a91vk1.png" alt="About Izzedeen" className="w-full h-full object-cover rounded-lg" />
             </div>
           </div>
           <div className="lg:w-2/3">

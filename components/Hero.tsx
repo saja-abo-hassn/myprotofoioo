@@ -38,7 +38,7 @@ const Hero: React.FC = () => {
           <div className="md:w-2/5 flex justify-cesnter animate-fade-in delay-500">
              <div className="relative group">
               <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-slate-700 shadow-2xl">
-                  <img src="/assets/images/mel.jpeg" alt="Izzedeen Alfarra Profile" className="w-full h-full object-cover" />
+                  <img src="https://res.cloudinary.com/da7it6zox/image/upload/v1760084773/About_rfbodp.jpg" alt="Izzedeen Alfarra Profile" className="w-full h-full object-cover" />
               </div>
             </div>
           </div>
