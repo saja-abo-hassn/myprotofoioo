@@ -1,9 +1,8 @@
 import { GoogleGenAI, Chat } from "@google/genai";
 import { SKILLS_DATA, EXPERIENCE_DATA, EDUCATION_DATA, PROJECTS_DATA } from '../locales/en'; // Using EN as the base for data structure
 
-// FIX: Initialize GoogleGenAI with API_KEY from environment variables as per guidelines.
-// Assumes `process.env.API_KEY` is available in the environment.
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY! });
+let ai: GoogleGenAI | null = null;
+let chat: Chat | null = null;
 
 const portfolioData = `
 Izzedeen Alfarra's Portfolio Information:
@@ -70,13 +69,25 @@ Here is all the information you have about Izzedeen:
 ${portfolioData}
 `;
 
-let chat: Chat | null = null;
+const initializeAi = () => {
+    // Only initialize if we have an API key and ai hasn't been initialized.
+    if (!ai && process.env.API_KEY) {
+        ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    }
+};
+
 
 export const getAiChat = (): Chat => {
+  initializeAi();
+
   if (chat) {
     return chat;
   }
-  // FIX: Removed check for 'ai' instance which is now a non-null constant.
+  
+  if (!ai) {
+    throw new Error("Gemini AI not initialized. API key might be missing.");
+  }
+
   chat = ai.chats.create({
     model: 'gemini-2.5-flash',
     config: {
