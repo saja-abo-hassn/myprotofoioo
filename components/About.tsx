@@ -10,7 +10,7 @@ const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
 );
 
 const InfoCard: React.FC<{ item: Experience | Education }> = ({ item }) => (
-    <div className="glass-card p-6 mb-6 transition-transform transform hover:-translate-y-1">
+    <div className="bg-slate-800/50 rounded-xl p-6 mb-6 lg:bg-transparent lg:p-0 lg:mb-0 lg:rounded-none lg:glass-card lg:hover:-translate-y-1 lg:transition-transform lg:transform">
         <div className="flex items-start justify-between mb-3 flex-wrap gap-2">
             <div className="flex-1">
                 <h4 className="text-lg md:text-xl font-bold text-slate-100">
@@ -43,9 +43,9 @@ const About: React.FC = () => {
   const renderTabContent = () => {
     switch (activeTab) {
       case 'experience':
-        return <div className="animate-fade-in">{t.EXPERIENCE_DATA.map((item, index) => <InfoCard key={index} item={item} />)}</div>;
+        return <div className="animate-fade-in space-y-6 lg:space-y-0">{t.EXPERIENCE_DATA.map((item, index) => <InfoCard key={index} item={item} />)}</div>;
       case 'education':
-        return <div className="animate-fade-in">{t.EDUCATION_DATA.map((item, index) => <InfoCard key={index} item={item} />)}</div>;
+        return <div className="animate-fade-in space-y-6 lg:space-y-0">{t.EDUCATION_DATA.map((item, index) => <InfoCard key={index} item={item} />)}</div>;
       default:
         return null;
     }
@@ -60,21 +60,19 @@ const About: React.FC = () => {
     <section id="about" className="py-24 section-animate">
       <div className="container mx-auto px-6">
         <SectionTitle title={t.ABOUT.title} />
-        <div className="glass-card p-8 md:p-12">
-            <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-            <div className="lg:w-1/3 flex justify-center">
-                <div className="w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border-2 p-2 border-slate-700/50 shadow-lg bg-slate-900">
-                    <img src= "https://res.cloudinary.com/da7it6zox/image/upload/v1760084789/heroSection_a91vk1.png" alt="About Izzedeen" className="w-full h-full object-cover rounded-lg" />
-                </div>
+        <div className="-mx-6 bg-slate-900/70 py-10 sm:mx-0 sm:rounded-2xl lg:bg-transparent lg:p-12 lg:glass-card lg:py-12">
+            <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 px-6 sm:px-8 lg:px-0">
+            <div className="lg:w-1/3 flex-shrink-0">
+                <img src= "https://res.cloudinary.com/da7it6zox/image/upload/v1760084789/heroSection_a91vk1.png" alt="About Izzedeen" className="w-48 h-48 rounded-full object-cover border-4 border-slate-700 shadow-lg mx-auto" />
             </div>
             <div className="lg:w-2/3">
-                <p className="text-slate-300 text-lg mb-8 text-justify leading-relaxed">
+                <p className="text-slate-300 text-lg mb-8 text-center lg:text-justify leading-relaxed">
                 {t.ABOUT.bio}
                 </p>
-                <h3 className="text-2xl font-bold text-slate-100 mb-6">{t.ABOUT.skillsTitle}</h3>
+                <h3 className="text-2xl font-bold text-slate-100 mb-6 text-center lg:text-left">{t.ABOUT.skillsTitle}</h3>
                 <div className="space-y-6 mb-10">
                 {t.SKILLS_DATA.skills.map(({ category, items }) => (
-                    <div key={category} className="glass-card p-4">
+                    <div key={category} className="bg-slate-800/50 p-4 rounded-xl lg:bg-transparent lg:glass-card">
                     <h4 className="text-lg font-semibold text-sky-400 mb-3">{category}</h4>
                     <div className="flex flex-wrap gap-3">
                         {items.map(skill => (
@@ -89,7 +87,7 @@ const About: React.FC = () => {
             </div>
             </div>
             
-            <div className="mt-16">
+            <div className="mt-16 px-6 sm:px-8 lg:px-0">
               <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
                   {/* Tabs container - switches from row on mobile to column on desktop */}
                   <div className="flex flex-row lg:flex-col lg:items-start border-b-2 lg:border-b-0 lg:border-r-2 border-slate-700/60 lg:pr-8">
