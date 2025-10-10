@@ -14,7 +14,8 @@ export interface Education {
   date: string;
   degree: string;
   institution: string;
-  description: string;
+  // FIX: Changed type from `string` to `string[]` to match the data structure in locale files.
+  description: string[];
 }
 
 export interface Project {

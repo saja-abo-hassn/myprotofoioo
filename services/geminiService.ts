@@ -1,14 +1,15 @@
 import { GoogleGenAI, Chat } from "@google/genai";
-import { API_KEY } from "../config";
 // FIX: The file locales/en.ts was missing content, causing this import to fail. The file has been created with the necessary exports.
 import { SKILLS_DATA, EXPERIENCE_DATA, EDUCATION_DATA, PROJECTS_DATA } from '../locales/en'; // Using EN as the base for data structure
 
 let ai: GoogleGenAI | null = null;
 
-if (API_KEY && API_KEY !== "YOUR_API_KEY_HERE") {
-  ai = new GoogleGenAI({ apiKey: API_KEY });
+// FIX: As per guidelines, the API key must be sourced from process.env.API_KEY.
+// The check for a hardcoded placeholder has been replaced with a check for the environment variable.
+if (process.env.API_KEY) {
+  ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 } else {
-  console.warn("API_KEY is not set in config.ts. AI Chat feature will be disabled.");
+  console.warn("API_KEY environment variable is not set. AI Chat feature will be disabled.");
 }
 
 const portfolioData = `
@@ -34,7 +35,7 @@ ${exp.description.map(d => `- ${d}`).join('\n')}
 ## Education
 ${EDUCATION_DATA.map(edu => `
 ### ${edu.degree} from ${edu.institution} (${edu.date})
-- ${edu.description}
+- ${edu.description.join('\n- ')}
 `).join('\n')}
 
 ## Projects

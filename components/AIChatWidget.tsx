@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { getAiChat, resetAiChat } from '../services/geminiService';
 import { useLocalization } from '../hooks/useLocalization';
-import { API_KEY } from '../config';
 
 interface Message {
   sender: 'user' | 'ai';
@@ -114,7 +113,9 @@ const AIChatWidget: React.FC = () => {
     setIsOpen(!isOpen);
   };
   
-  if (!API_KEY || API_KEY === "YOUR_API_KEY_HERE") {
+  // FIX: As per guidelines, the API key must be sourced from process.env.API_KEY.
+  // The widget will not render if the environment variable is not set.
+  if (!process.env.API_KEY) {
       return null; // Don't render if API key is not set
   }
 
@@ -129,7 +130,7 @@ const AIChatWidget: React.FC = () => {
       </button>
 
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-50 w-[calc(100%-3rem)] max-w-sm h-[60vh] bg-slate-800/80 backdrop-blur-xl border border-slate-700 rounded-2xl shadow-2xl flex flex-col animate-fade-in-up">
+        <div className="fixed bottom-24 z-50 w-[calc(100%-3rem)] max-w-sm h-[60vh] bg-slate-800/80 backdrop-blur-xl border border-slate-700 rounded-2xl shadow-2xl flex flex-col animate-fade-in-up left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6">
           <header className="flex items-center justify-between p-4 border-b border-slate-700">
             <h3 className="text-lg font-bold text-slate-100">Zee-AI Assistant</h3>
             <button onClick={toggleChat} className="text-slate-400 hover:text-white">
@@ -137,11 +138,11 @@ const AIChatWidget: React.FC = () => {
             </button>
           </header>
 
-          <div className="flex-1 p-4 overflow-y-auto">
+          <div className="flex-1 p-4 overflow-y-auto scrollbar-thin">
             {messages.map((msg, index) => (
               <div key={index} className={`flex mb-4 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[80%] p-3 rounded-lg ${msg.sender === 'user' ? 'bg-sky-600 text-white rounded-br-none' : 'bg-slate-700 text-slate-200 rounded-bl-none'}`}>
-                   <div className="whitespace-pre-wrap">{msg.text}</div>
+                   <div className="whitespace-pre-wrap break-words">{msg.text}</div>
                 </div>
               </div>
             ))}
