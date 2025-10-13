@@ -1,7 +1,7 @@
 import { GoogleGenAI, Chat } from "@google/genai";
 import * as en from '../locales/en';
 import * as ar from '../locales/ar';
-import { config } from '../config';
+// FIX: Removed import from config file to use environment variables for API key.
 
 let ai: GoogleGenAI | null = null;
 let chat: Chat | null = null;
@@ -95,9 +95,10 @@ ${portfolioData}
 
 
 const initializeAi = () => {
-    // Only initialize if we have an API key from config.ts and ai hasn't been initialized.
-    if (!ai && config.API_KEY) {
-        ai = new GoogleGenAI({ apiKey: config.API_KEY });
+    // FIX: API key must be retrieved from environment variables.
+    // Only initialize if we have an API key from environment variables and ai hasn't been initialized.
+    if (!ai && process.env.API_KEY) {
+        ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
     }
 };
 
@@ -106,7 +107,8 @@ export const getAiChat = (language: 'en' | 'ar'): Chat => {
   initializeAi();
 
   if (!ai) {
-    throw new Error("Gemini AI not initialized. API key might be missing from config.ts.");
+    // FIX: Updated error message to reflect the use of environment variables.
+    throw new Error("Gemini AI not initialized. API_KEY environment variable might be missing.");
   }
   
   const systemInstruction = getSystemInstruction(language);

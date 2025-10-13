@@ -1,5 +1,4 @@
-import type { Skill, Experience, Education } from '../types';
-
+// FIX: Removed conflicting self-import.
 export interface Skill {
   category: string;
   items: string[];

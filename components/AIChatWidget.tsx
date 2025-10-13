@@ -107,7 +107,7 @@ const AIChatWidget: React.FC = () => {
       </button>
 
       {isOpen && (
-        <div className="fixed bottom-24 z-50 w-[calc(100%-3rem)] max-w-sm h-[70vh] glass-card flex flex-col animate-fade-in-up left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6">
+        <div className="fixed bottom-24 z-50 w-[calc(100%-3rem)] max-w-sm max-h-[70vh] glass-card flex flex-col animate-fade-in-up right-6">
           <header className="flex items-center justify-between p-4 border-b border-white/10">
             <h3 className="text-lg font-bold text-slate-100">{t.AI_CHAT.title}</h3>
             <button onClick={toggleChat} className="text-slate-400 hover:text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
