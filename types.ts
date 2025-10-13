@@ -1,3 +1,5 @@
+import type { Skill, Experience, Education } from '../types';
+
 export interface Skill {
   category: string;
   items: string[];
@@ -14,7 +16,6 @@ export interface Education {
   date: string;
   degree: string;
   institution: string;
-  // FIX: Changed type from `string` to `string[]` to match the data structure in locale files.
   description: string[];
 }
 

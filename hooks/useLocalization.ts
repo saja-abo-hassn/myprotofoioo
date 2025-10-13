@@ -1,5 +1,4 @@
 import React, { createContext, useState, useContext, useEffect, useMemo } from 'react';
-// FIX: The files locales/en.ts and locales/ar.ts were placeholders. They have been created with content, fixing these import errors.
 import * as en from '../locales/en';
 import * as ar from '../locales/ar';
 
@@ -29,8 +28,8 @@ export const LocalizationProvider: React.FC<{ children: React.ReactNode }> = ({ 
     t: translations[language],
   }), [language]);
 
-  // FIX: Replaced JSX with React.createElement to prevent parsing errors in a .ts file.
   // JSX syntax is not supported in files with a .ts extension, causing TypeScript to misinterpret it as operators.
+  // Replaced JSX with React.createElement to prevent parsing errors.
   return React.createElement(LocalizationContext.Provider, { value: value }, children);
 };
 

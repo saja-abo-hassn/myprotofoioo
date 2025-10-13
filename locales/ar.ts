@@ -103,7 +103,6 @@ export const PROJECTS = {
   viewOnGithub: "عرض على GitHub",
 };
 
-// FIX: Added missing 'technologies' and 'link' properties to ensure type consistency with the English locale file, resolving the TypeScript error in useLocalization.ts.
 export const PROJECTS_DATA = [
   {
     id: "hawaak",
