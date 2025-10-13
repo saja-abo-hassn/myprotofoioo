@@ -58,7 +58,7 @@ const ProjectCard: React.FC<{
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="glass-card p-6 flex flex-col justify-between transition-transform duration-300 ease-out hover:shadow-2xl hover:shadow-teal-500/10" 
+      className="glass-card p-6 flex flex-col justify-between transition-all duration-300 ease-out hover:shadow-2xl hover:shadow-teal-500/10 hover:border-sky-500/50" 
       // FIX: Corrected `transformStyle` value from `preserve-d` to `preserve-3d`.
       style={{ transformStyle: 'preserve-3d' }}>
       <div>

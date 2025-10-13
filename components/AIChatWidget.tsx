@@ -12,35 +12,17 @@ const AIChatWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { language, t } = useLocalization();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatInstance = useRef<any>(null);
 
-  useEffect(() => {
-    if (isOpen) {
-      resetAiChat();
-      chatInstance.current = null;
-      setMessages([]);
-      setIsLoading(true);
-      setError(null);
-      initializeChat();
-    }
-  }, [language, isOpen]);
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  useEffect(scrollToBottom, [messages]);
-  
   const initializeChat = async () => {
     try {
       chatInstance.current = getAiChat(language);
       const stream = await chatInstance.current.sendMessageStream({ message: "" });
       let fullResponse = "";
-      setIsLoading(false);
       setMessages([{ sender: 'ai', text: '' }]);
 
       for await (const chunk of stream) {
@@ -52,9 +34,26 @@ const AIChatWidget: React.FC = () => {
     } catch (e: any) {
       console.error("Failed to initialize AI Chat:", e);
       setError(t.AI_CHAT.errorUnavailable);
+    } finally {
       setIsLoading(false);
     }
   };
+  
+  // Pre-initialize the chat on component mount and when language changes.
+  useEffect(() => {
+    resetAiChat();
+    chatInstance.current = null;
+    setMessages([]);
+    setIsLoading(true);
+    setError(null);
+    initializeChat();
+  }, [language]);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(scrollToBottom, [messages]);
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,7 +66,10 @@ const AIChatWidget: React.FC = () => {
     setIsLoading(true);
 
     try {
-      if (!chatInstance.current) chatInstance.current = getAiChat(language);
+      if (!chatInstance.current) {
+         // Failsafe in case initialization was interrupted.
+        chatInstance.current = getAiChat(language);
+      }
       const stream = await chatInstance.current.sendMessageStream({ message: currentInput });
       
       let fullResponse = "";
@@ -115,7 +117,7 @@ const AIChatWidget: React.FC = () => {
 
           <div className="flex-1 p-4 overflow-y-auto scrollbar-thin">
             {messages.map((msg, index) => (
-              <div key={index} className={`flex mb-4 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+              <div key={index} className={`flex mb-4 animate-message-in ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[85%] p-3 rounded-2xl ${msg.sender === 'user' ? 'bg-sky-600 text-white ltr:rounded-br-lg rtl:rounded-bl-lg' : 'bg-slate-700 text-slate-200 ltr:rounded-bl-lg rtl:rounded-br-lg'}`}>
                    {msg.sender === 'ai' ? (
                        <div className="markdown-content" dir="auto" dangerouslySetInnerHTML={{ __html: marked.parse(msg.text) }}/>
@@ -126,8 +128,8 @@ const AIChatWidget: React.FC = () => {
               </div>
             ))}
             {isLoading && messages.length > 0 && messages[messages.length - 1].sender === 'user' && (
-              <div className="flex justify-start mb-4">
-                <div className="max-w-[80%] p-3 rounded-lg bg-slate-700 text-slate-200 rounded-bl-none">
+              <div className="flex justify-start mb-4 animate-message-in">
+                <div className="max-w-[85%] p-3 rounded-2xl bg-slate-700 text-slate-200 ltr:rounded-bl-lg rtl:rounded-br-lg">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 bg-sky-400 rounded-full animate-pulse"></span>
                     <span className="w-2 h-2 bg-sky-400 rounded-full animate-pulse [animation-delay:0.2s]"></span>
