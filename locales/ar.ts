@@ -107,7 +107,7 @@ export const PROJECTS = {
 export const PROJECTS_DATA = [
   {
     id: "hawaak",
-    title: "منصة هواك للتجارة الإلكترونية",
+    title: "هواك",
     description: "نظام خلفي متكامل لمتجر أزياء إلكتروني، يشمل إدارة المنتجات، مصادقة المستخدمين، الطلبات، وبوابة دفع متكاملة.",
     technologies: ["Node.js", "Express.js", "MongoDB", "Payment Gateway", "Linux VPS", "PM2"],
     link: "https://m-hawaak.com",
@@ -134,8 +134,8 @@ export const PROJECTS_DATA = [
   },
   {
     id: "kayan",
-    title: "واجهة برمجة تطبيقات لوسائل التواصل الاجتماعي كيان",
-    description: "واجهة برمجة تطبيقات خلفية لتطبيق وسائط اجتماعية مبسط، مصممة للتعامل مع ملفات تعريف المستخدمين والمشاركات والتفاعلات. تم بناؤها باستخدام Node.js و Express.js و MongoDB.",
+    title: "واجهة برمجة تطبيقات كيان للرعاية الصحية",
+    description: "واجهة برمجة تطبيقات خلفية لحل رعاية صحية، مصممة لإدارة بيانات المرضى والمواعيد والسجلات الطبية بشكل آمن. تم بناؤها باستخدام Node.js و Express.js و MongoDB.",
     technologies: ["Node.js", "Express.js", "MongoDB"],
     link: "https://github.com/z4dev/kayan-api",
   }
@@ -154,4 +154,12 @@ export const CONTACT = {
 
 export const FOOTER = {
   copyright: "© 2024 عز الدين الفرا. جميع الحقوق محفوظة.",
+};
+
+export const AI_CHAT = {
+  title: "مساعد Zee-AI",
+  placeholder: "اسألني أي شيء...",
+  errorUnavailable: "عذراً، الدردشة مع الذكاء الاصطناعي غير متاحة حالياً.",
+  errorResponse: "عذراً، لقد واجهت خطأ. يرجى المحاولة مرة أخرى.",
+  initializing: "جاري تهيئة مساعد الذكاء الاصطناعي...",
 };

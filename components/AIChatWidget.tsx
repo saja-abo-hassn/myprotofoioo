@@ -14,7 +14,7 @@ const AIChatWidget: React.FC = () => {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { language } = useLocalization();
+  const { language, t } = useLocalization();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatInstance = useRef<any>(null);
 
@@ -37,7 +37,7 @@ const AIChatWidget: React.FC = () => {
   
   const initializeChat = async () => {
     try {
-      chatInstance.current = getAiChat();
+      chatInstance.current = getAiChat(language);
       const stream = await chatInstance.current.sendMessageStream({ message: "" });
       let fullResponse = "";
       setIsLoading(false);
@@ -51,7 +51,7 @@ const AIChatWidget: React.FC = () => {
       }
     } catch (e: any) {
       console.error("Failed to initialize AI Chat:", e);
-      setError("Sorry, the AI chat is currently unavailable.");
+      setError(t.AI_CHAT.errorUnavailable);
       setIsLoading(false);
     }
   };
@@ -67,7 +67,7 @@ const AIChatWidget: React.FC = () => {
     setIsLoading(true);
 
     try {
-      if (!chatInstance.current) chatInstance.current = getAiChat();
+      if (!chatInstance.current) chatInstance.current = getAiChat(language);
       const stream = await chatInstance.current.sendMessageStream({ message: currentInput });
       
       let fullResponse = "";
@@ -85,7 +85,7 @@ const AIChatWidget: React.FC = () => {
       }
     } catch (e: any) {
       console.error("AI chat error:", e);
-      const errorMessage = { sender: 'ai', text: "Sorry, I encountered an error. Please try again." } as Message;
+      const errorMessage = { sender: 'ai', text: t.AI_CHAT.errorResponse } as Message;
       setMessages(prev => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
@@ -107,7 +107,7 @@ const AIChatWidget: React.FC = () => {
       {isOpen && (
         <div className="fixed bottom-24 z-50 w-[calc(100%-3rem)] max-w-sm h-[70vh] glass-card flex flex-col animate-fade-in-up left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6">
           <header className="flex items-center justify-between p-4 border-b border-white/10">
-            <h3 className="text-lg font-bold text-slate-100">Zee-AI Assistant</h3>
+            <h3 className="text-lg font-bold text-slate-100">{t.AI_CHAT.title}</h3>
             <button onClick={toggleChat} className="text-slate-400 hover:text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
               <i className="fas fa-times"></i>
             </button>
@@ -116,11 +116,11 @@ const AIChatWidget: React.FC = () => {
           <div className="flex-1 p-4 overflow-y-auto scrollbar-thin">
             {messages.map((msg, index) => (
               <div key={index} className={`flex mb-4 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[85%] p-3 rounded-2xl ${msg.sender === 'user' ? 'bg-sky-600 text-white rounded-br-lg' : 'bg-slate-700 text-slate-200 rounded-bl-lg'}`}>
+                <div className={`max-w-[85%] p-3 rounded-2xl ${msg.sender === 'user' ? 'bg-sky-600 text-white ltr:rounded-br-lg rtl:rounded-bl-lg' : 'bg-slate-700 text-slate-200 ltr:rounded-bl-lg rtl:rounded-br-lg'}`}>
                    {msg.sender === 'ai' ? (
-                       <div className="markdown-content" dangerouslySetInnerHTML={{ __html: marked.parse(msg.text) }}/>
+                       <div className="markdown-content" dir="auto" dangerouslySetInnerHTML={{ __html: marked.parse(msg.text) }}/>
                    ) : (
-                       <div className="whitespace-pre-wrap break-words">{msg.text}</div>
+                       <div className="whitespace-pre-wrap break-words" dir="auto">{msg.text}</div>
                    )}
                 </div>
               </div>
@@ -138,7 +138,7 @@ const AIChatWidget: React.FC = () => {
             )}
              {isLoading && messages.length === 0 && !error && (
                <div className="flex justify-center items-center h-full">
-                 <p className="text-slate-400">Initializing AI assistant...</p>
+                 <p className="text-slate-400">{t.AI_CHAT.initializing}</p>
                </div>
             )}
             {error && <div className="text-red-400 text-sm bg-red-500/10 p-2 rounded-md text-center my-2">{error}</div>}
@@ -152,7 +152,7 @@ const AIChatWidget: React.FC = () => {
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask me anything..."
+                    placeholder={t.AI_CHAT.placeholder}
                     className="w-full bg-slate-900/80 border border-slate-700 rounded-full py-2 px-4 text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500"
                     disabled={isLoading || !!error}
                 />

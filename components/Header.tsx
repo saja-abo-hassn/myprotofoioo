@@ -54,7 +54,7 @@ const Header: React.FC = () => {
             IA
           </a>
 
-          <nav className="hidden md:flex items-center space-x-6">
+          <nav className="hidden md:flex items-center gap-6">
             {navItems.map((item) => (
               <a
                 key={item.id}
@@ -63,16 +63,16 @@ const Header: React.FC = () => {
                 className="capitalize text-lg font-medium text-slate-300 hover:text-white transition-colors duration-300 relative group"
               >
                 {item.label}
-                <span className="absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-sky-400 to-teal-500 rounded-full transition-transform duration-300 scale-x-0 group-hover:scale-x-100 origin-center"></span>
+                <span className="absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r rtl:bg-gradient-to-l from-sky-400 to-teal-500 rounded-full transition-transform duration-300 scale-x-0 group-hover:scale-x-100 origin-center"></span>
               </a>
             ))}
             <button
               onClick={toggleLanguage}
-              className="text-lg font-medium text-slate-300 hover:text-white transition-all duration-300 bg-white/5 w-10 h-10 flex items-center justify-center rounded-full border border-white/10 hover:border-white/30"
+              className="text-xl font-medium text-slate-300 hover:text-white transition-all duration-300 bg-white/5 w-10 h-10 flex items-center justify-center rounded-full border border-white/10 hover:border-white/30"
               aria-label="Toggle Language"
               title="Toggle Language"
             >
-              <i className="fas fa-globe"></i>
+              <span>{language === 'ar' ? '🇵🇸' : '🇬🇧'}</span>
             </button>
           </nav>
 
@@ -95,7 +95,7 @@ const Header: React.FC = () => {
             key={item.id}
             href={`#${item.id}`}
             onClick={(e) => { e.preventDefault(); scrollToSection(item.id); }}
-            className="capitalize text-3xl font-bold my-6 text-slate-100 hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r from-sky-400 to-teal-500 transition-all duration-300"
+            className="capitalize text-3xl font-bold my-6 text-slate-100 hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r rtl:hover:bg-gradient-to-l from-sky-400 to-teal-500 transition-all duration-300"
           >
             {item.label}
           </a>
@@ -103,11 +103,11 @@ const Header: React.FC = () => {
         <div className="flex items-center gap-6 mt-6">
             <button
             onClick={toggleLanguage}
-            className="text-2xl text-slate-100 hover:text-sky-400 transition-colors duration-300 bg-white/5 w-16 h-16 flex items-center justify-center rounded-full border border-white/10"
+            className="text-4xl text-slate-100 hover:text-sky-400 transition-colors duration-300 bg-white/5 w-16 h-16 flex items-center justify-center rounded-full border border-white/10"
             aria-label="Toggle Language"
             title="Toggle Language"
             >
-              <i className="fas fa-globe"></i>
+              <span>{language === 'ar' ? '🇵🇸' : '🇬🇧'}</span>
             </button>
         </div>
       </div>

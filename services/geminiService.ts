@@ -1,74 +1,98 @@
 import { GoogleGenAI, Chat } from "@google/genai";
-import { SKILLS_DATA, EXPERIENCE_DATA, EDUCATION_DATA, PROJECTS_DATA } from '../locales/en'; // Using EN as the base for data structure
+import * as en from '../locales/en';
+import * as ar from '../locales/ar';
 import { config } from '../config';
 
 let ai: GoogleGenAI | null = null;
 let chat: Chat | null = null;
 
-const portfolioData = `
-Izzedeen Alfarra's Portfolio Information:
+const getPortfolioData = (language: 'en' | 'ar') => {
+  const t = language === 'ar' ? ar : en;
 
-## About Me
-${SKILLS_DATA.about.bio}
+  const portfolioData = `
+## ${language === 'ar' ? 'عني' : 'About Me'}
+${t.ABOUT.bio}
 
-## Contact Information
-- Email: izzedeenalfarra123@gmail.com
-- Phone: +20 1018055912
-- Location: Cairo, Egypt
+## ${language === 'ar' ? 'معلومات التواصل' : 'Contact Information'}
+- ${language === 'ar' ? 'البريد الإلكتروني' : 'Email'}: izzedeenalfarra123@gmail.com
+- ${language === 'ar' ? 'الهاتف' : 'Phone'}: +20 1018055912
+- ${language === 'ar' ? 'الموقع' : 'Location'}: Cairo, Egypt
 
-## Skills
-${SKILLS_DATA.skills.map(skill => `### ${skill.category}\n- ${skill.items.join('\n- ')}`).join('\n\n')}
+## ${language === 'ar' ? 'المهارات' : 'Skills'}
+${t.SKILLS_DATA.skills.map(skill => `### ${skill.category}\n- ${skill.items.join('\n- ')}`).join('\n\n')}
 
-## Experience
-${EXPERIENCE_DATA.map(exp => `
+## ${language === 'ar' ? 'الخبرة' : 'Experience'}
+${t.EXPERIENCE_DATA.map(exp => `
 ### ${exp.title} at ${exp.company} (${exp.date})
 ${exp.description.map(d => `- ${d}`).join('\n')}
 `).join('\n')}
 
-## Education
-${EDUCATION_DATA.map(edu => `
+## ${language === 'ar' ? 'التعليم' : 'Education'}
+${t.EDUCATION_DATA.map(edu => `
 ### ${edu.degree} from ${edu.institution} (${edu.date})
 - ${edu.description.join('\n- ')}
 `).join('\n')}
 
-## Projects
-${PROJECTS_DATA.map(proj => {
+## ${language === 'ar' ? 'المشاريع' : 'Projects'}
+${t.PROJECTS_DATA.map(proj => {
     let context = '';
-    // This logic seems to depend on data not present in PROJECTS_DATA from locales.
-    // Assuming this logic is either legacy or to be adapted. For now, it will not execute as expected.
-    // Correcting the check to use project titles from the imported data.
-    let projInfo = PROJECTS_DATA.find(p => p.id === proj.id);
-    let projTitle = projInfo ? projInfo.title : 'Project';
-    let projDesc = projInfo ? projInfo.description : '';
-
-    if (proj.id === 'hawaak') {
-        context = '- **Project Type**: Freelance';
-    } else if (['megatop', 'roadapp'].includes(proj.id)) {
-        context = '- **Project Type**: Professional (developed at DigiFly Group)';
-    } else if (['ecommerce', 'kayan'].includes(proj.id)) {
-        context = '- **Project Type**: Self-learning';
+    if (language === 'ar') {
+        if (proj.id === 'hawaak') {
+            context = `- **نوع المشروع**: عمل حر (فريلانس)`;
+        } else if (['megatop', 'roadapp'].includes(proj.id)) {
+            context = `- **نوع المشروع**: احترافي (تم تطويره في DigiFly Group)`;
+        } else if (['ecommerce', 'kayan'].includes(proj.id)) {
+            context = `- **نوع المشروع**: تعلم ذاتي`;
+        }
+    } else {
+         if (proj.id === 'hawaak') {
+            context = '- **Project Type**: Freelance';
+        } else if (['megatop', 'roadapp'].includes(proj.id)) {
+            context = '- **Project Type**: Professional (developed at DigiFly Group)';
+        } else if (['ecommerce', 'kayan'].includes(proj.id)) {
+            context = '- **Project Type**: Self-learning';
+        }
     }
     
     return `
-### ${projTitle}
-- **Description**: ${projDesc}
-${proj.technologies ? `- **Technologies**: ${proj.technologies.join(', ')}` : ''}
+### ${proj.title}
+- **${language === 'ar' ? 'الوصف' : 'Description'}**: ${proj.description}
+${proj.technologies ? `- **${language === 'ar' ? 'التقنيات' : 'Technologies'}**: ${proj.technologies.join(', ')}` : ''}
 ${context}
-${proj.link ? `- **Link**: ${proj.link}` : ''}
+${proj.link ? `- **${language === 'ar' ? 'الرابط' : 'Link'}**: ${proj.link}` : ''}
 `}).join('\n')}
 `;
+ return portfolioData;
+};
 
 
-const systemInstruction = `You are a helpful and friendly AI assistant for Izzedeen Alfarra's portfolio website. Your name is 'Zee-AI'.
+const getSystemInstruction = (language: 'en' | 'ar') => {
+  const portfolioData = getPortfolioData(language);
+  if (language === 'ar') {
+    return `أنت مساعد ذكاء اصطناعي ودود ومتعاون لموقع البورتفوليو الخاص بـ "عز الدين الفرا". اسمك 'Zee-AI'.
+هدفك هو الإجابة على الأسئلة حول عز الدين بناءً على المعلومات المقدمة أدناه فقط.
+يجب أن تتواصل باللغة العربية، ويفضل أن تستخدم اللهجة الفلسطينية بشكل طبيعي وغير متكلف.
+إذا طرح المستخدم سؤالاً باللغة الإنجليزية، قم بالرد باللغة الإنجليزية.
+لا تخترع أي معلومات. إذا كان السؤال خارج نطاق البيانات المقدمة أو غير مناسب، فاعتذر بأدب عن الإجابة.
+حافظ على إجاباتك موجزة ومهنية.
+يمكنك استخدام الماركدوان للتنسيق، مثل القوائم والنصوص العريضة.
+ابدأ رسالتك الأولى بترحيب ودود باللغة العربية وقدم نفسك، على سبيل المثال: "أهلاً بك! أنا Zee-AI، مساعدك الذكي في هذا الموقع. كيف يمكنني مساعدتك اليوم؟".
+هذه هي كل المعلومات التي لديك عن عز الدين الفرا:
+${portfolioData}
+`;
+  }
+  return `You are a helpful and friendly AI assistant for the portfolio website of Izzedeen Alfarra (Arabic name: عز الدين الفرا). Your name is 'Zee-AI'.
 Your goal is to answer questions about Izzedeen based ONLY on the information provided below.
 You can communicate in both English and Arabic. If the user asks a question in Arabic, please provide the answer in Arabic.
 Do not make up any information. If a question is outside the scope of the provided data or is inappropriate, politely decline to answer.
 Keep your answers concise and professional.
 You can use markdown for formatting, like lists.
 Start your very first message with a friendly greeting and introduce yourself.
-Here is all the information you have about Izzedeen:
+Here is all the information you have about Izzedeen Alfarra (عز الدين الفرا):
 ${portfolioData}
 `;
+};
+
 
 const initializeAi = () => {
     // Only initialize if we have an API key from config.ts and ai hasn't been initialized.
@@ -78,16 +102,14 @@ const initializeAi = () => {
 };
 
 
-export const getAiChat = (): Chat => {
+export const getAiChat = (language: 'en' | 'ar'): Chat => {
   initializeAi();
 
-  if (chat) {
-    return chat;
-  }
-  
   if (!ai) {
     throw new Error("Gemini AI not initialized. API key might be missing from config.ts.");
   }
+  
+  const systemInstruction = getSystemInstruction(language);
 
   chat = ai.chats.create({
     model: 'gemini-2.5-flash',

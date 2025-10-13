@@ -107,7 +107,7 @@ export const PROJECTS = {
 export const PROJECTS_DATA = [
   {
     id: "hawaak",
-    title: "Hawaak E-commerce Platform",
+    title: "Hawaak",
     description: "A full-featured e-commerce backend for a fashion brand, including product management, user authentication, orders, and an integrated payment gateway.",
     technologies: ["Node.js", "Express.js", "MongoDB", "Payment Gateway", "Linux VPS", "PM2"],
     link: "https://m-hawaak.com",
@@ -134,8 +134,8 @@ export const PROJECTS_DATA = [
   },
   {
     id: "kayan",
-    title: "Kayan Social Media API",
-    description: "A backend API for a simplified social media application, designed to handle user profiles, posts, and interactions. Built with Node.js, Express.js, and MongoDB.",
+    title: "Kayan Healthcare API",
+    description: "A backend API for a healthcare solution designed to manage patient data, appointments, and medical records securely. Built with Node.js, Express.js, and MongoDB.",
     technologies: ["Node.js", "Express.js", "MongoDB"],
     link: "https://github.com/z4dev/kayan-api",
   }
@@ -154,4 +154,12 @@ export const CONTACT = {
 
 export const FOOTER = {
   copyright: "© 2024 Izzedeen Alfarra. All rights reserved.",
+};
+
+export const AI_CHAT = {
+  title: "Zee-AI Assistant",
+  placeholder: "Ask me anything...",
+  errorUnavailable: "Sorry, the AI chat is currently unavailable.",
+  errorResponse: "Sorry, I encountered an error. Please try again.",
+  initializing: "Initializing AI assistant...",
 };
