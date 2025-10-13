@@ -1,4 +1,4 @@
-import React, { useRef, MouseEvent } from 'react';
+import React, { useRef, MouseEvent, useState, useEffect } from 'react';
 import { PROJECTS_DATA } from '../constants';
 import { useLocalization } from '../hooks/useLocalization';
 
@@ -38,9 +38,16 @@ const ProjectCard: React.FC<{
   const { t } = useLocalization();
   const isGitHubLink = link && link.includes('github.com');
   const cardRef = useRef<HTMLDivElement>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    // Check if the primary input mechanism is a fine pointer (like a mouse).
+    // This is a more reliable way to detect non-touch devices.
+    setIsDesktop(window.matchMedia('(pointer: fine)').matches);
+  }, []);
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (!isDesktop || !cardRef.current) return;
     const { left, top, width, height } = cardRef.current.getBoundingClientRect();
     const x = (e.clientX - left - width / 2) / (width/2);
     const y = (e.clientY - top - height / 2) / (height/2);
@@ -48,9 +55,8 @@ const ProjectCard: React.FC<{
   };
 
   const handleMouseLeave = () => {
-    if (cardRef.current) {
-      cardRef.current.style.transform = 'perspective(1000px) rotateY(0) rotateX(0) scale3d(1, 1, 1)';
-    }
+    if (!isDesktop || !cardRef.current) return;
+    cardRef.current.style.transform = 'perspective(1000px) rotateY(0) rotateX(0) scale3d(1, 1, 1)';
   };
   
   return (
