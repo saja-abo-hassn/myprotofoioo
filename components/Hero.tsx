@@ -21,7 +21,17 @@ const Hero: React.FC = () => {
             <div className="relative group mb-8">
               <div className="absolute -inset-1.5 bg-gradient-to-r from-sky-500 to-teal-600 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
               <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-slate-800 shadow-2xl bg-slate-900">
-                  <img src="https://res.cloudinary.com/da7it6zox/image/upload/v1760084789/heroSection_a91vk1.png" alt="Izzedeen Alfarra Profile" className="w-full h-full object-cover" />
+                  <img 
+                    src="https://res.cloudinary.com/da7it6zox/image/upload/w_448,h_448,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png"
+                    srcSet="https://res.cloudinary.com/da7it6zox/image/upload/w_384,h_384,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png 384w, https://res.cloudinary.com/da7it6zox/image/upload/w_448,h_448,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png 448w"
+                    sizes="(max-width: 767px) 192px, 224px"
+                    alt="Izzedeen Alfarra Profile" 
+                    className="w-full h-full object-cover" 
+                    width="224"
+                    height="224"
+                    loading="eager"
+                    fetchPriority="high"
+                  />
               </div>
             </div>
 

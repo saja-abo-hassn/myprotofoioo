@@ -63,7 +63,16 @@ const About: React.FC = () => {
         <div className="-mx-6 bg-slate-900/70 py-10 sm:mx-0 sm:rounded-2xl lg:bg-transparent lg:p-12 lg:glass-card lg:py-12">
             <div className="flex flex-col lg:flex-row lg:rtl:flex-row-reverse items-center gap-12 lg:gap-16 px-6 sm:px-8 lg:px-0">
             <div className="lg:w-1/3 flex-shrink-0">
-                <img src="https://res.cloudinary.com/da7it6zox/image/upload/v1760084773/About_rfbodp.jpg" alt="About Izzedeen" className="w-48 h-48 rounded-full object-cover border-4 border-slate-700 shadow-lg mx-auto" />
+                <img 
+                  src="https://res.cloudinary.com/da7it6zox/image/upload/w_384,h_384,c_fill,g_face,f_auto,q_auto/v1760084773/About_rfbodp.jpg"
+                  srcSet="https://res.cloudinary.com/da7it6zox/image/upload/w_192,h_192,c_fill,g_face,f_auto,q_auto/v1760084773/About_rfbodp.jpg 1x, https://res.cloudinary.com/da7it6zox/image/upload/w_384,h_384,c_fill,g_face,f_auto,q_auto/v1760084773/About_rfbodp.jpg 2x"
+                  alt="About Izzedeen" 
+                  className="w-48 h-48 rounded-full object-cover border-4 border-slate-700 shadow-lg mx-auto"
+                  width="192"
+                  height="192"
+                  loading="lazy"
+                  decoding="async"
+                />
             </div>
             <div className="lg:w-2/3">
                 <p className="text-slate-300 text-lg mb-8 text-center lg:text-start leading-relaxed">
