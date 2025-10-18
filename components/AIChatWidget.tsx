@@ -10,6 +10,7 @@ interface Message {
 
 const AIChatWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMagicMenuOpen, setIsMagicMenuOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -17,6 +18,7 @@ const AIChatWidget: React.FC = () => {
   const { language, t } = useLocalization();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatInstance = useRef<any>(null);
+  const magicMenuRef = useRef<HTMLDivElement>(null);
 
   const initializeChat = async () => {
     try {
@@ -39,7 +41,6 @@ const AIChatWidget: React.FC = () => {
     }
   };
   
-  // Pre-initialize the chat on component mount and when language changes.
   useEffect(() => {
     resetAiChat();
     chatInstance.current = null;
@@ -54,23 +55,30 @@ const AIChatWidget: React.FC = () => {
   };
 
   useEffect(scrollToBottom, [messages]);
+  
+  // Close magic menu on outside click
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (magicMenuRef.current && !magicMenuRef.current.contains(event.target as Node)) {
+        setIsMagicMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
-  const handleSendMessage = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim() || isLoading) return;
+  const submitMessage = async (message: string) => {
+    if (!message.trim() || isLoading) return;
 
-    const userMessage: Message = { sender: 'user', text: input };
+    const userMessage: Message = { sender: 'user', text: message };
     setMessages(prev => [...prev, userMessage]);
-    const currentInput = input;
-    setInput('');
     setIsLoading(true);
 
     try {
       if (!chatInstance.current) {
-         // Failsafe in case initialization was interrupted.
         chatInstance.current = getAiChat(language);
       }
-      const stream = await chatInstance.current.sendMessageStream({ message: currentInput });
+      const stream = await chatInstance.current.sendMessageStream({ message });
       
       let fullResponse = "";
       setMessages(prev => [...prev, { sender: 'ai', text: "" }]);
@@ -93,9 +101,45 @@ const AIChatWidget: React.FC = () => {
       setIsLoading(false);
     }
   };
+  
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    submitMessage(input);
+    setInput('');
+  }
+
+  const handleMagicToolSelect = (type: 'haiku' | 'joke' | 'explain') => {
+    setIsMagicMenuOpen(false);
+    let prompt = '';
+    switch (type) {
+      case 'joke':
+        prompt = t.AI_CHAT.magicTools.jokePrompt;
+        break;
+      case 'haiku': {
+        const allSkills = t.SKILLS_DATA.skills.flatMap(s => s.items);
+        const randomSkill = allSkills[Math.floor(Math.random() * allSkills.length)];
+        prompt = t.AI_CHAT.magicTools.haikuPrompt.replace('{tech}', randomSkill);
+        break;
+      }
+      case 'explain': {
+        const explainableSkills = ["Nest.js", "GraphQL", "Docker", "WebSockets", "Prisma", "REST APIs", "Microservices"];
+        const randomSkill = explainableSkills[Math.floor(Math.random() * explainableSkills.length)];
+        prompt = t.AI_CHAT.magicTools.explainPrompt.replace('{tech}', randomSkill);
+        break;
+      }
+    }
+    submitMessage(prompt);
+  };
 
   const toggleChat = () => setIsOpen(!isOpen);
   
+  const MagicToolButton: React.FC<{icon: string, label: string, onClick: () => void}> = ({icon, label, onClick}) => (
+    <button onClick={onClick} className="w-full flex items-center gap-3 text-left p-2.5 rounded-lg text-slate-200 hover:bg-white/10 transition-colors">
+        <i className={`fas ${icon} w-5 text-center text-sky-400`}></i>
+        <span>{label}</span>
+    </button>
+  );
+
   return (
     <>
       <button
@@ -152,20 +196,40 @@ const AIChatWidget: React.FC = () => {
           </div>
 
           <footer className="p-4 border-t border-white/10">
-            <form onSubmit={handleSendMessage} className="flex items-center gap-2">
+            <form onSubmit={handleFormSubmit} className="flex items-center gap-2">
               <div className="relative flex-1">
                 <input
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder={t.AI_CHAT.placeholder}
-                    className="w-full bg-slate-900/80 border border-slate-700 rounded-full py-2 px-4 text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full bg-slate-900/50 backdrop-blur-sm border border-slate-600 rounded-full py-2 pl-4 pr-10 text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all duration-300"
                     disabled={isLoading || !!error}
                 />
+                 <div className="absolute right-1 top-1/2 -translate-y-1/2">
+                    {isMagicMenuOpen && (
+                       <div ref={magicMenuRef} className="absolute bottom-full right-0 mb-2 w-60 glass-card p-2 origin-bottom-right animate-fade-in-up" style={{animationDuration: '200ms'}}>
+                          <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider px-2.5 pb-2">{t.AI_CHAT.magicTools.title}</h4>
+                           <MagicToolButton icon="fa-feather-alt" label={t.AI_CHAT.magicTools.haiku} onClick={() => handleMagicToolSelect('haiku')} />
+                           <MagicToolButton icon="fa-lightbulb" label={t.AI_CHAT.magicTools.explain} onClick={() => handleMagicToolSelect('explain')} />
+                           <MagicToolButton icon="fa-smile-beam" label={t.AI_CHAT.magicTools.joke} onClick={() => handleMagicToolSelect('joke')} />
+                       </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setIsMagicMenuOpen(prev => !prev)}
+                      className="w-8 h-8 text-slate-400 hover:text-sky-400 transition-colors flex items-center justify-center rounded-full hover:bg-white/10"
+                      aria-label="Open AI Magic Tools"
+                      title="AI Magic Tools"
+                      disabled={isLoading || !!error}
+                    >
+                      <i className="fas fa-wand-magic-sparkles"></i>
+                    </button>
+                 </div>
               </div>
               <button
                 type="submit"
-                className="w-10 h-10 bg-gradient-to-br from-sky-500 to-teal-600 text-white rounded-full flex items-center justify-center disabled:from-slate-600 disabled:to-slate-700 disabled:cursor-not-allowed transition-all transform hover:scale-110"
+                className="w-10 h-10 bg-gradient-to-br from-sky-500 to-teal-600 text-white rounded-full flex-shrink-0 flex items-center justify-center disabled:from-slate-600 disabled:to-slate-700 disabled:cursor-not-allowed transition-all transform hover:scale-110"
                 disabled={isLoading || !input.trim() || !!error}
               >
                 <i className="fas fa-paper-plane"></i>

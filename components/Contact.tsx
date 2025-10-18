@@ -9,7 +9,7 @@ const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
   );
 
 const ContactInfoItem: React.FC<{icon: string, title: string, value: string, href?: string}> = ({icon, title, value, href}) => (
-    <div className="glass-card p-6 rounded-lg flex flex-col items-center text-center gap-3 flex-1 min-w-[220px] transition-transform transform hover:-translate-y-1 hover:shadow-lg hover:shadow-sky-500/10">
+    <div className="glass-card p-6 rounded-lg flex flex-col items-center text-center gap-3 flex-1 min-w-[220px] transition-transform transform hover:-translate-y-1">
         <div className="w-16 h-16 rounded-full bg-slate-900/50 flex items-center justify-center mb-2 border-2 border-slate-700">
             <i className={`fas ${icon} text-sky-400 text-3xl`}></i>
         </div>
@@ -25,7 +25,7 @@ const ContactInfoItem: React.FC<{icon: string, title: string, value: string, hre
 );
 
 const SocialLink: React.FC<{href: string, icon: string, label: string}> = ({href, icon, label}) => (
-     <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-20 h-20 flex items-center justify-center glass-card text-slate-400 hover:bg-white/5 hover:text-white hover:border-sky-500/50 transition-all duration-300 transform hover:scale-110 hover:shadow-lg hover:shadow-sky-500/20">
+     <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-20 h-20 flex items-center justify-center glass-card text-slate-400 hover:text-white transition-all duration-300 transform hover:scale-110">
         <i className={`fab ${icon} text-3xl`}></i>
     </a>
 )
@@ -53,7 +53,7 @@ const Contact: React.FC = () => {
                 {t.CONTACT.description}
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-6 mb-12">
-                <div className="glass-card p-6 rounded-lg flex flex-col items-center text-center gap-3 flex-1 min-w-[220px] transition-transform transform hover:-translate-y-1 hover:shadow-lg hover:shadow-sky-500/10">
+                <div className="glass-card p-6 rounded-lg flex flex-col items-center text-center gap-3 flex-1 min-w-[220px] transition-transform transform hover:-translate-y-1">
                     <div className="w-16 h-16 rounded-full bg-slate-900/50 flex items-center justify-center mb-2 border-2 border-slate-700">
                         <i className={`fas fa-envelope text-sky-400 text-3xl`}></i>
                     </div>

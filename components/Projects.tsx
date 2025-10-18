@@ -28,7 +28,6 @@ const TechIcon: React.FC<{ tech: string }> = ({ tech }) => {
     return <i className={`${iconClass} text-sky-400`} title={tech}></i>;
 };
 
-
 const ProjectCard: React.FC<{
     title: string;
     description:string;
@@ -41,8 +40,6 @@ const ProjectCard: React.FC<{
   const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
-    // Check if the primary input mechanism is a fine pointer (like a mouse).
-    // This is a more reliable way to detect non-touch devices.
     setIsDesktop(window.matchMedia('(pointer: fine)').matches);
   }, []);
 
@@ -64,7 +61,7 @@ const ProjectCard: React.FC<{
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="glass-card p-6 flex flex-col justify-between transition-all duration-300 ease-out hover:shadow-2xl hover:shadow-teal-500/10 hover:border-sky-500/50" 
+      className="glass-card p-6 flex flex-col justify-between transition-all duration-300 ease-out h-full" 
       style={{ transformStyle: 'preserve-3d' }}>
       <div>
         <h3 className="text-xl font-bold text-slate-100 mb-3">{title}</h3>
@@ -107,10 +104,10 @@ const Projects: React.FC = () => {
     <section id="projects" className="py-24 section-animate">
       <div className="container mx-auto px-6">
         <SectionTitle title={t.PROJECTS.title} />
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {localizedProjects.map((project) => (
             <ProjectCard 
-              key={project.id} 
+              key={project.id}
               title={project.title}
               description={project.description}
               technologies={project.technologies}

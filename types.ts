@@ -23,3 +23,10 @@ export interface Project {
   link?: string;
   technologies: string[];
 }
+
+export interface Article {
+  id: string;
+  link: string;
+  image: string;
+  date: string;
+}

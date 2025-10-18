@@ -4,6 +4,7 @@ export const NAV_LINKS = {
   home: "Home",
   about: "About",
   projects: "Projects",
+  articles: "Articles",
   contact: "Contact",
 };
 
@@ -141,6 +142,39 @@ export const PROJECTS_DATA = [
   }
 ];
 
+export const ARTICLES = {
+  title: "My Articles",
+  readMore: "Read on LinkedIn",
+};
+
+export const ARTICLES_DATA = [
+  {
+    id: "career-motivation",
+    title: "How to Keep Your Career Motivation Alive?",
+    summary: "A discussion on maintaining career motivation, remembering the 'why' behind our goals, and a call to share experiences to inspire each other through tough times.",
+  },
+  {
+    id: "backend-not-just-apis",
+    title: "Being a Backend Developer is More Than Just Writing APIs",
+    summary: "A real-world story emphasizing the importance of architectural thinking in backend development, focusing on security, scalability, and performance, not just writing code.",
+  },
+  {
+    id: "api-types-comparison",
+    title: "A Guide to API Architectures: REST, GraphQL, WebSockets & gRPC",
+    summary: "A breakdown of different API types—REST, GraphQL, WebSocket, and gRPC. Learn about their use cases and how to choose the right one for your project's needs.",
+  },
+  {
+    id: "structured-clone-deep-cloning",
+    title: "Goodbye JSON.parse()! Meet structuredClone()",
+    summary: "Discover the modern, built-in JavaScript function for deep cloning objects. See how structuredClone() handles Dates, Maps, Sets, and circular references with ease.",
+  },
+  {
+    id: "typescript-pick-omit",
+    title: "TypeScript Tip: Selectively Choosing Properties with Pick & Omit",
+    summary: "A quick look at TypeScript's useful 'Pick' and 'Omit' utility types. Learn how to easily create new types by including or excluding properties from an existing one.",
+  },
+];
+
 export const CONTACT = {
   getInTouch: "Get In Touch",
   description: "I'm currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, feel free to reach out. I'll do my best to get back to you!",
@@ -162,4 +196,13 @@ export const AI_CHAT = {
   errorUnavailable: "Sorry, the AI chat is currently unavailable.",
   errorResponse: "Sorry, I encountered an error. Please try again.",
   initializing: "Initializing AI assistant...",
+  magicTools: {
+    title: "Magic Tools",
+    haiku: "Generate Tech Haiku",
+    explain: "Explain a Skill",
+    joke: "Tell a Developer Joke",
+    haikuPrompt: "Write a creative haiku about {tech}.",
+    explainPrompt: "In simple and friendly terms, briefly explain what {tech} is.",
+    jokePrompt: "Tell me a short, clever developer joke.",
+  },
 };

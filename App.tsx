@@ -7,6 +7,9 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import AIChatWidget from './components/AIChatWidget';
 import ScrollToTopButton from './components/ScrollToTopButton';
+import { useOfflineStatus } from './hooks/useOfflineStatus';
+import OfflineGame from './components/OfflineGame';
+import Articles from './components/Articles';
 
 const AnimatedBackground: React.FC = () => (
   <div className="animated-background" aria-hidden="true">
@@ -16,34 +19,41 @@ const AnimatedBackground: React.FC = () => (
 );
 
 // Custom hook for scroll animations
-const useScrollAnimate = () => {
-  const sectionsRef = useRef<HTMLElement[]>([]);
-
+const useScrollAnimate = (isOffline: boolean) => {
   useEffect(() => {
-    sectionsRef.current = Array.from(document.querySelectorAll('.section-animate'));
+    // If the app is offline, there are no sections to animate, so we exit early.
+    if (isOffline) {
+      return;
+    }
+
+    // Select all elements that need a scroll-triggered animation.
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('.section-animate'));
     
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
+        // When a section enters the viewport, add the 'visible' class to trigger the animation.
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
+          // For performance, once the animation is triggered, we don't need to observe it anymore.
+          observer.unobserve(entry.target);
         }
       });
     }, {
-      threshold: 0.1
+      threshold: 0.1 // Trigger when at least 10% of the element is visible.
     });
 
-    sectionsRef.current.forEach(section => {
-      if(section) observer.observe(section);
+    sections.forEach(section => {
+      observer.observe(section);
     });
 
+    // Cleanup function: This runs when the component unmounts or when the `isOffline` dependency changes.
+    // It's crucial for preventing memory leaks by stopping the observer.
     return () => {
-      // FIX: Corrected variable name from 'sections' to 'sectionsRef'.
-      sectionsRef.current.forEach(section => {
-        if(section) observer.unobserve(section);
-      });
+      observer.disconnect();
     };
-  }, []);
+  }, [isOffline]); // Re-run this effect whenever the offline status changes.
 };
+
 
 const ScrollProgressBar: React.FC = () => {
   const [scrollPercentage, setScrollPercentage] = useState(0);
@@ -74,22 +84,30 @@ const ScrollProgressBar: React.FC = () => {
 
 
 const App: React.FC = () => {
-  useScrollAnimate();
+  const isOffline = useOfflineStatus();
+  useScrollAnimate(isOffline);
 
   return (
-    <div className="bg-slate-950 text-slate-50 leading-relaxed selection:bg-teal-500/30 selection:text-white relative z-10">
-      <ScrollProgressBar />
+    <div className="bg-slate-950 text-slate-50 leading-relaxed selection:bg-teal-500/30 selection:text-white">
       <AnimatedBackground />
-      <Header />
-      <main className="container mx-auto px-6 relative z-10">
-        <Hero />
-        <About />
-        <Projects />
-        <Contact />
-      </main>
-      <Footer />
-      <AIChatWidget />
-      <ScrollToTopButton />
+      {isOffline ? (
+        <OfflineGame />
+      ) : (
+        <>
+          <ScrollProgressBar />
+          <Header />
+          <main className="container mx-auto px-6 relative z-10">
+            <Hero />
+            <About />
+            <Projects />
+            <Articles />
+            <Contact />
+          </main>
+          <Footer />
+          <AIChatWidget />
+          <ScrollToTopButton />
+        </>
+      )}
     </div>
   );
 };

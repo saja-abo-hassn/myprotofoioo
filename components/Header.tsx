@@ -3,7 +3,6 @@ import { useLocalization } from '../hooks/useLocalization';
 
 const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const { language, setLanguage, t } = useLocalization();
 
   const triggerHapticFeedback = () => {
@@ -16,6 +15,7 @@ const Header: React.FC = () => {
     { id: 'home', label: t.NAV_LINKS.home },
     { id: 'about', label: t.NAV_LINKS.about },
     { id: 'projects', label: t.NAV_LINKS.projects },
+    { id: 'articles', label: t.NAV_LINKS.articles },
     { id: 'contact', label: t.NAV_LINKS.contact },
   ];
 
@@ -26,14 +26,6 @@ const Header: React.FC = () => {
     }
     setIsOpen(false);
   };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : 'auto';
@@ -61,7 +53,7 @@ const Header: React.FC = () => {
   return (
     <>
       <header 
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-slate-950/50 backdrop-blur-lg border-b border-slate-800' : 'bg-transparent'}`}
+        className="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-slate-950/60 backdrop-blur-xl border-b border-white/10"
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">

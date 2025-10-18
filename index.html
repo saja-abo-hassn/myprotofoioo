@@ -79,7 +79,7 @@
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"></noscript>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
-
+    
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -140,8 +140,8 @@
         --text-secondary: #cbd5e1; /* slate-300 */
         --accent-1: #0ea5e9;       /* sky-500 */
         --accent-2: #14b8a6;       /* teal-500 */
-        --border-color: rgba(255, 255, 255, 0.1);
-        --glass-bg: rgba(15, 23, 42, 0.6); /* slate-900 with opacity */
+        --border-color: rgba(255, 255, 255, 0.15);
+        --glass-bg: rgba(29, 39, 58, 0.45); /* A bit lighter than slate-900 with opacity */
       }
       html {
         scroll-behavior: smooth;
@@ -157,12 +157,19 @@
       .scrollbar-thin::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, var(--accent-1), var(--accent-2)); border-radius: 6px; }
       
       .glass-card {
-        background: var(--glass-bg);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: radial-gradient(circle at 100% 100%, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 25%), var(--glass-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
         border: 1px solid var(--border-color);
         border-radius: 1rem;
         transition: all 0.3s ease;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .glass-card:hover {
+        box-shadow: 0 0 25px rgba(14, 165, 233, 0.2), 0 8px 30px rgba(0,0,0,0.2);
+        border-color: rgba(255, 255, 255, 0.25);
+        background: radial-gradient(circle at 100% 100%, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 35%), var(--glass-bg);
       }
 
       .animated-background {
@@ -173,7 +180,7 @@
         left: 0;
         z-index: -1;
         overflow: hidden;
-        filter: blur(100px);
+        filter: blur(80px);
       }
 
       .blob {
