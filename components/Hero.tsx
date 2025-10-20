@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLocalization } from '../hooks/useLocalization';
+import TypingAnimator from './TypingAnimator';
 
 const Hero: React.FC = () => {
   const { t } = useLocalization();
@@ -39,8 +40,8 @@ const Hero: React.FC = () => {
             <h1 className="text-[2.75rem] leading-tight sm:text-6xl md:text-7xl font-extrabold text-slate-50 mb-3">
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-teal-500">{t.HERO.name}</span>
             </h1>
-            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-slate-300 mb-8 max-w-2xl">
-              {t.HERO.title}
+            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-slate-300 mb-8 max-w-2xl h-24 flex items-center justify-center">
+              <TypingAnimator text={t.HERO.title} />
             </h2>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button

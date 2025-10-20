@@ -75,22 +75,28 @@ const Header: React.FC = () => {
             ))}
             <button
               onClick={toggleLanguage}
-              className="text-xl font-medium text-slate-300 hover:text-white transition-all duration-300 bg-white/5 w-10 h-10 flex items-center justify-center rounded-full border border-white/10 hover:border-white/30"
+              className="font-medium text-slate-300 hover:text-white transition-all duration-300 bg-white/5 px-4 h-10 flex items-center justify-center rounded-full border border-white/10 hover:border-white/30 group"
               aria-label="Toggle Language"
               title="Toggle Language"
             >
-              <span>{language === 'ar' ? '🇵🇸' : '🇬🇧'}</span>
+              <div className="flex items-center gap-2">
+                <span className="font-semibold text-base">{language === 'en' ? 'AR' : 'EN'}</span>
+                <i className="fas fa-globe text-lg text-slate-400 group-hover:text-white transition-colors"></i>
+              </div>
             </button>
           </nav>
 
           <div className="md:hidden flex items-center gap-2">
             <button
               onClick={toggleLanguage}
-              className="text-xl font-medium text-slate-300 hover:text-white transition-all duration-300 bg-transparent w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10"
+              className="font-medium text-slate-300 hover:text-white transition-all duration-300 bg-transparent px-3 h-10 flex items-center justify-center rounded-full hover:bg-white/10 group"
               aria-label="Toggle Language"
               title="Toggle Language"
             >
-              <span>{language === 'ar' ? '🇵🇸' : '🇬🇧'}</span>
+              <div className="flex items-center gap-2">
+                <span className="font-semibold text-base">{language === 'en' ? 'AR' : 'EN'}</span>
+                <i className="fas fa-globe text-lg text-slate-400 group-hover:text-white transition-colors"></i>
+              </div>
             </button>
             <button
               className="z-50 text-slate-200 w-10 h-10 flex items-center justify-center rounded-md hover:bg-white/10 transition-colors"

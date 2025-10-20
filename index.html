@@ -239,6 +239,28 @@
         opacity: 1;
         transform: translateY(0);
       }
+      
+      /* Timeline Styles */
+      .timeline-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 3px;
+        height: 100%;
+        background-image: linear-gradient(to bottom, var(--accent-1), var(--accent-2));
+        opacity: 0.3;
+        border-radius: 3px;
+      }
+
+      /* Mobile Timeline Alignment */
+      @media (max-width: 1023px) {
+        .timeline-container::before {
+          left: 1.25rem; /* Align with the node center */
+          transform: translateX(-50%);
+        }
+      }
 
       /* Custom Animations for UX Enhancements */
       @keyframes fade-in-up {
@@ -255,6 +277,21 @@
       }
       .animate-message-in { 
         animation: fade-in-message 0.3s ease-out both; 
+      }
+
+      .typing-cursor {
+        display: inline-block;
+        vertical-align: bottom;
+        width: 3px;
+        height: 1.5em; /* relative to font-size */
+        background-color: var(--accent-2);
+        animation: blink 0.8s infinite;
+        margin-left: 0.25rem;
+      }
+      
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
       }
     </style>
   <script type="importmap">

@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 const GRID_SIZE = 20;
-const CANVAS_SIZE = 400;
 const SNAKE_COLOR = '#0ea5e9'; // sky-500
 const FOOD_COLOR = '#14b8a6'; // teal-500
 const GAME_SPEED = 150; // ms
 
 const OfflineGame: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const canvasContainerRef = useRef<HTMLDivElement>(null);
   const [snake, setSnake] = useState([{ x: 10, y: 10 }]);
   const [food, setFood] = useState({ x: 15, y: 15 });
   const [direction, setDirection] = useState({ x: 0, y: -1 }); // Start moving up
@@ -15,11 +15,25 @@ const OfflineGame: React.FC = () => {
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState(0);
   const [gameStarted, setGameStarted] = useState(false);
+  const [canvasSize, setCanvasSize] = useState(300);
   const touchStartRef = useRef<{ x: number, y: number } | null>(null);
 
   useEffect(() => {
     setHighScore(Number(localStorage.getItem('snakeHighScore')) || 0);
   }, []);
+  
+  // Make the canvas responsive
+  useEffect(() => {
+    const updateCanvasSize = () => {
+        if (canvasContainerRef.current) {
+            setCanvasSize(canvasContainerRef.current.offsetWidth);
+        }
+    };
+    updateCanvasSize();
+    window.addEventListener('resize', updateCanvasSize);
+    return () => window.removeEventListener('resize', updateCanvasSize);
+  }, []);
+
 
   const triggerHapticFeedback = (type: 'light' | 'heavy' = 'light') => {
     if (navigator.vibrate) {
@@ -52,50 +66,52 @@ const OfflineGame: React.FC = () => {
     triggerHapticFeedback('heavy');
   }, [score, highScore, generateFood]);
 
-  const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    e.preventDefault();
-    switch (e.key) {
-      case 'ArrowUp':
-        if (direction.y === 0) setDirection({ x: 0, y: -1 });
-        break;
-      case 'ArrowDown':
-        if (direction.y === 0) setDirection({ x: 0, y: 1 });
-        break;
-      case 'ArrowLeft':
-        if (direction.x === 0) setDirection({ x: -1, y: 0 });
-        break;
-      case 'ArrowRight':
-        if (direction.x === 0) setDirection({ x: 1, y: 0 });
-        break;
+  // Unified direction change handler
+  const handleDirectionChange = useCallback((newDir: { x: number, y: number }) => {
+    if (newDir.y !== 0 && direction.y === 0) { // Moving vertically from horizontal
+        setDirection(newDir);
+    } else if (newDir.x !== 0 && direction.x === 0) { // Moving horizontally from vertical
+        setDirection(newDir);
     }
   }, [direction]);
-  
+
+  const handleKeyDown = useCallback((e: KeyboardEvent) => {
+    e.preventDefault();
+    if (!gameStarted || gameOver) return;
+    switch (e.key) {
+        case 'ArrowUp': handleDirectionChange({ x: 0, y: -1 }); break;
+        case 'ArrowDown': handleDirectionChange({ x: 0, y: 1 }); break;
+        case 'ArrowLeft': handleDirectionChange({ x: -1, y: 0 }); break;
+        case 'ArrowRight': handleDirectionChange({ x: 1, y: 0 }); break;
+    }
+  }, [gameStarted, gameOver, handleDirectionChange]);
+
   const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>) => {
+    if (!gameStarted || gameOver) return;
     const touch = e.touches[0];
     touchStartRef.current = { x: touch.clientX, y: touch.clientY };
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLCanvasElement>) => {
-    if (!touchStartRef.current) return;
+    if (!touchStartRef.current || !gameStarted || gameOver) return;
     const touch = e.changedTouches[0];
     const dx = touch.clientX - touchStartRef.current.x;
     const dy = touch.clientY - touchStartRef.current.y;
     
     if (Math.abs(dx) > Math.abs(dy)) { // Horizontal swipe
-      if (dx > 0 && direction.x === 0) setDirection({ x: 1, y: 0 }); // Right
-      else if (dx < 0 && direction.x === 0) setDirection({ x: -1, y: 0 }); // Left
+      if (dx > 0) handleDirectionChange({ x: 1, y: 0 }); // Right
+      else handleDirectionChange({ x: -1, y: 0 }); // Left
     } else { // Vertical swipe
-      if (dy > 0 && direction.y === 0) setDirection({ x: 0, y: 1 }); // Down
-      else if (dy < 0 && direction.y === 0) setDirection({ x: 0, y: -1 }); // Up
+      if (dy > 0) handleDirectionChange({ x: 0, y: 1 }); // Down
+      else handleDirectionChange({ x: 0, y: -1 }); // Up
     }
     touchStartRef.current = null;
   };
 
   useEffect(() => {
-    if (!gameStarted || gameOver) return;
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [gameStarted, gameOver, handleKeyDown]);
+  }, [handleKeyDown]);
 
   const gameLoop = useCallback(() => {
     const newSnake = [...snake];
@@ -103,18 +119,9 @@ const OfflineGame: React.FC = () => {
     head.x += direction.x;
     head.y += direction.y;
 
-    // Wall collision
-    if (head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE) {
+    if (head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE || newSnake.some(segment => segment.x === head.x && segment.y === head.y)) {
       setGameOver(true);
       return;
-    }
-
-    // Self collision
-    for (let i = 1; i < newSnake.length; i++) {
-      if (head.x === newSnake[i].x && head.y === newSnake[i].y) {
-        setGameOver(true);
-        return;
-      }
     }
     
     newSnake.unshift(head);
@@ -139,22 +146,20 @@ const OfflineGame: React.FC = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     const context = canvas?.getContext('2d');
-    if (!context) return;
+    if (!context || canvasSize === 0) return;
 
     const scale = window.devicePixelRatio || 1;
-    canvas.width = CANVAS_SIZE * scale;
-    canvas.height = CANVAS_SIZE * scale;
-    canvas.style.width = `${CANVAS_SIZE}px`;
-    canvas.style.height = `${CANVAS_SIZE}px`;
+    canvas.width = canvasSize * scale;
+    canvas.height = canvasSize * scale;
+    canvas.style.width = `${canvasSize}px`;
+    canvas.style.height = `${canvasSize}px`;
     context.scale(scale, scale);
 
-    const TILE_SIZE = CANVAS_SIZE / GRID_SIZE;
+    const TILE_SIZE = canvasSize / GRID_SIZE;
 
-    // Clear canvas
-    context.fillStyle = 'rgba(15, 23, 42, 0.5)'; // slate-900 with opacity
-    context.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+    context.fillStyle = 'rgba(15, 23, 42, 0.5)';
+    context.fillRect(0, 0, canvasSize, canvasSize);
     
-    // Draw snake
     context.fillStyle = SNAKE_COLOR;
     context.shadowColor = SNAKE_COLOR;
     context.shadowBlur = 10;
@@ -162,22 +167,28 @@ const OfflineGame: React.FC = () => {
       context.fillRect(segment.x * TILE_SIZE, segment.y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
     });
 
-    // Draw food
     context.fillStyle = FOOD_COLOR;
     context.shadowColor = FOOD_COLOR;
     context.shadowBlur = 10;
     context.beginPath();
     context.arc(food.x * TILE_SIZE + TILE_SIZE / 2, food.y * TILE_SIZE + TILE_SIZE / 2, TILE_SIZE / 2.5, 0, 2 * Math.PI);
     context.fill();
-
     context.shadowBlur = 0;
-
-  }, [snake, food, gameOver]);
+  }, [snake, food, gameOver, canvasSize]);
   
   const startGame = () => {
-    resetGame();
     setGameStarted(true);
   }
+
+  const ControlButton: React.FC<{ icon: string; onClick: () => void; ariaLabel: string }> = ({ icon, onClick, ariaLabel }) => (
+    <button
+        onClick={onClick}
+        className="w-16 h-16 glass-card !rounded-full text-white shadow-lg flex items-center justify-center transition-all duration-300 active:scale-90"
+        aria-label={ariaLabel}
+    >
+        <i className={`fas ${icon} text-xl`}></i>
+    </button>
+  );
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center p-4">
@@ -189,7 +200,7 @@ const OfflineGame: React.FC = () => {
                 <div>SCORE: {score}</div>
                 <div>HIGH: {highScore}</div>
             </div>
-            <div className="relative w-full" style={{paddingBottom: '100%'}}>
+            <div ref={canvasContainerRef} className="relative w-full aspect-square">
               <canvas
                 ref={canvasRef}
                 className="absolute top-0 left-0 w-full h-full rounded-md"
@@ -200,7 +211,7 @@ const OfflineGame: React.FC = () => {
                 <div className="absolute inset-0 bg-slate-900/70 backdrop-blur-sm flex flex-col items-center justify-center rounded-md animate-fade-in-up">
                   {gameOver && <h2 className="text-4xl font-extrabold text-red-500 mb-2">Game Over</h2>}
                   <button
-                    onClick={startGame}
+                    onClick={gameOver ? resetGame : startGame}
                     className="bg-gradient-to-r from-sky-500 to-teal-600 text-white font-bold py-3 px-8 rounded-full hover:from-sky-600 hover:to-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-500/20"
                   >
                     {gameOver ? 'Play Again' : 'Start Game'}
@@ -208,11 +219,29 @@ const OfflineGame: React.FC = () => {
                 </div>
               )}
             </div>
-             <div className="text-slate-500 text-xs mt-4 text-center hidden sm:block">
+            
+            <div className="mt-6 sm:hidden">
+              <div className="grid grid-cols-3 grid-rows-3 gap-3 w-48 mx-auto">
+                  <div className="col-start-2 row-start-1 flex justify-center">
+                      <ControlButton icon="fa-arrow-up" onClick={() => handleDirectionChange({ x: 0, y: -1 })} ariaLabel="Move up" />
+                  </div>
+                  <div className="col-start-1 row-start-2 flex justify-center">
+                      <ControlButton icon="fa-arrow-left" onClick={() => handleDirectionChange({ x: -1, y: 0 })} ariaLabel="Move left" />
+                  </div>
+                  <div className="col-start-3 row-start-2 flex justify-center">
+                      <ControlButton icon="fa-arrow-right" onClick={() => handleDirectionChange({ x: 1, y: 0 })} ariaLabel="Move right" />
+                  </div>
+                  <div className="col-start-2 row-start-3 flex justify-center">
+                      <ControlButton icon="fa-arrow-down" onClick={() => handleDirectionChange({ x: 0, y: 1 })} ariaLabel="Move down" />
+                  </div>
+              </div>
+            </div>
+
+            <div className="text-slate-500 text-xs mt-4 text-center hidden sm:block">
                 Use <kbd className="font-sans border border-slate-600 rounded px-1.5 py-0.5">Arrow Keys</kbd> to play
             </div>
             <div className="text-slate-500 text-xs mt-4 text-center sm:hidden">
-                <span className="font-sans">Swipe</span> to play
+                Use <span className="font-sans">controls or swipe</span> to play
             </div>
         </div>
     </div>
