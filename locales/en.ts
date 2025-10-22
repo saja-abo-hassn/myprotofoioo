@@ -191,7 +191,7 @@ export const FOOTER = {
 };
 
 export const AI_CHAT = {
-  title: "Zee-AI Assistant",
+  title: "z4dev-Ai Assistant",
   placeholder: "Ask me anything...",
   errorUnavailable: "Sorry, the AI chat is currently unavailable.",
   errorResponse: "Sorry, I encountered an error. Please try again.",
