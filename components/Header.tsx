@@ -58,7 +58,7 @@ const Header: React.FC = () => {
       >
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
           <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home'); }} className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-teal-500">
-            IA
+            z4dev
           </a>
 
           <nav className="hidden md:flex items-center gap-6">
