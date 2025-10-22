@@ -189,7 +189,7 @@ export const FOOTER = {
 };
 
 export const AI_CHAT = {
-  title: "Zee-AI Assistant",
+  title: "z4dev-Ai Assistant",
   placeholder: "اسألني أي شيء...",
   errorUnavailable: "عذراً، المساعد الذكي غير متاح حالياً.",
   errorResponse: "حدث خطأ أثناء المعالجة، حاول مرة أخرى.",
