@@ -1,6 +1,7 @@
 import React, { useRef, MouseEvent, useState, useEffect } from 'react';
 import { PROJECTS_DATA } from '../constants';
 import { useLocalization } from '../hooks/useLocalization';
+import { ProjectIdeaGenerator } from './ProjectIdeaGenerator';
 
 const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
   <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-12 text-center relative">
@@ -115,6 +116,7 @@ const Projects: React.FC = () => {
             />
           ))}
         </div>
+        <ProjectIdeaGenerator />
       </div>
     </section>
   );
