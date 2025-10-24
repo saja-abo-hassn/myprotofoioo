@@ -6,7 +6,12 @@ import { marked } from 'marked';
 interface Message {
   sender: 'user' | 'ai';
   text: string;
+  sources?: { uri: string; title: string }[];
 }
+
+const triggerScroll = (sectionId: string) => {
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+};
 
 const AIChatWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -81,17 +86,56 @@ const AIChatWidget: React.FC = () => {
       const stream = await chatInstance.current.sendMessageStream({ message });
       
       let fullResponse = "";
+      let sources: { uri: string; title: string }[] = [];
       setMessages(prev => [...prev, { sender: 'ai', text: "" }]);
 
       for await (const chunk of stream) {
           if (chunk.text) {
               fullResponse += chunk.text;
-              setMessages(prev => {
-                  const newMessages = [...prev];
-                  newMessages[newMessages.length - 1] = { sender: 'ai', text: fullResponse };
-                  return newMessages;
-              });
           }
+
+          // Handle Function Calling for navigation
+          if (chunk.functionCalls) {
+              for (const fc of chunk.functionCalls) {
+                  if (fc.name === 'scrollToSection') {
+                      const { sectionId } = fc.args;
+                      if (sectionId) {
+                          triggerScroll(sectionId);
+                          // Send response back to model
+                          await chatInstance.current.sendMessage({
+                              toolResponses: [{
+                                  id: fc.id,
+                                  name: fc.name,
+                                  response: { result: `Successfully scrolled to ${sectionId}` }
+                              }]
+                          });
+                      }
+                  }
+              }
+          }
+
+          if (chunk.candidates?.[0]?.groundingMetadata?.groundingChunks) {
+            const newSources = chunk.candidates[0].groundingMetadata.groundingChunks
+              .filter((c: any) => c.web && c.web.uri)
+              .map((c: any) => ({ 
+                uri: c.web.uri, 
+                title: c.web.title || c.web.uri.split('//')[1]?.split('/')[0] || c.web.uri
+              }));
+            sources = [...new Map(sources.concat(newSources).map(item => [item.uri, item])).values()];
+          }
+          
+          setMessages(prev => {
+              const newMessages = [...prev];
+              const lastMessage = newMessages[newMessages.length - 1];
+              if(lastMessage.sender === 'ai') {
+                newMessages[newMessages.length - 1] = { 
+                  sender: 'ai', 
+                  text: fullResponse, 
+                  sources: sources.length > 0 ? sources : undefined
+                };
+              }
+              return newMessages;
+          });
       }
     } catch (e: any) {
       console.error("AI chat error:", e);
@@ -168,7 +212,24 @@ const AIChatWidget: React.FC = () => {
               <div key={index} className={`flex mb-4 animate-message-in ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[85%] p-3 rounded-2xl ${msg.sender === 'user' ? 'bg-sky-600 text-white ltr:rounded-br-lg rtl:rounded-bl-lg' : 'bg-slate-700 text-slate-200 ltr:rounded-bl-lg rtl:rounded-br-lg'}`}>
                    {msg.sender === 'ai' ? (
+                     <>
                        <div className="markdown-content" dir="auto" dangerouslySetInnerHTML={{ __html: marked.parse(msg.text) }}/>
+                       {msg.sources && msg.sources.length > 0 && (
+                           <div className="mt-3 pt-3 border-t border-white/15">
+                               <h4 className="text-xs font-bold text-slate-400 mb-2">{t.AI_CHAT.sources}</h4>
+                               <ul className="space-y-1.5">
+                                   {msg.sources.map((source, i) => (
+                                       <li key={i} className="text-xs">
+                                           <a href={source.uri} target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:text-sky-300 transition-colors flex items-start gap-2 group">
+                                              <i className="fas fa-link text-slate-500 mt-0.5 group-hover:text-sky-400 transition-colors"></i>
+                                              <span className="underline decoration-sky-400/30 group-hover:decoration-sky-400/70">{source.title}</span>
+                                           </a>
+                                       </li>
+                                   ))}
+                               </ul>
+                           </div>
+                       )}
+                     </>
                    ) : (
                        <div className="whitespace-pre-wrap break-words" dir="auto">{msg.text}</div>
                    )}
@@ -196,6 +257,7 @@ const AIChatWidget: React.FC = () => {
           </div>
 
           <footer className="p-4 border-t border-white/10">
+            {/* FIX: Corrected typo from handleFormSplit to handleFormSubmit */}
             <form onSubmit={handleFormSubmit} className="flex items-center gap-2">
               <div className="relative flex-1">
                 <input

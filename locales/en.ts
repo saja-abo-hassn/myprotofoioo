@@ -18,7 +18,7 @@ export const HERO = {
 
 export const ABOUT = {
   title: "About Me",
-  bio: "With 3 years of dedicated experience as a Backend Developer, I architect and build robust, scalable server-side applications. My core expertise is in the Node.js ecosystem, including Express.js and Nest.js, complemented by a strong command of both SQL (PostgreSQL) and NoSQL (MongoDB) databases. I am driven by a passion for writing clean, high-performance code, tackling complex architectural challenges, and delivering software solutions that excel in both functionality and reliability.",
+  bio: "Results-driven Backend Developer with hands-on experience and strong expertise in JavaScript, TypeScript, Node.js, and Nest.js frameworks. Demonstrated ability to design, develop, and implement scalable server-side applications and RESTful APIs from concept to production. Proven experience in database management, API integration, error handling, and unit testing. Passionate about creating innovative and efficient software solutions with a focus on performance optimization, code quality, and best practices. Experience with version control (Git), debugging, and collaborative development in fast-paced environments.",
   skillsTitle: "My Skills",
   experienceTab: "Experience",
   educationTab: "Education",
@@ -30,20 +30,36 @@ export const SKILLS_DATA = {
     },
     skills: [
         {
-          category: "Backend Development",
-          items: ["Node.js", "Express.js", "Nest.js", "REST APIs", "GraphQL"],
+          category: "Programming Languages",
+          items: ["JavaScript", "TypeScript", "PHP", "Python"],
+        },
+        {
+          category: "Backend Frameworks",
+          items: ["Node.js", "Express.js", "Nest.js"],
+        },
+        {
+          category: "Frontend Technologies",
+          items: ["React.js", "Next.js", "HTML", "CSS"],
         },
         {
           category: "Databases",
-          items: ["MongoDB", "Mongoose", "PostgreSQL", "Prisma"],
+          items: ["MySQL", "PostgreSQL", "MongoDB"],
+        },
+        {
+          category: "ORMs & ODMs",
+          items: ["TypeORM", "Prisma", "Mongoose"],
         },
         {
           category: "DevOps & Tools",
-          items: ["Docker", "Git", "GitHub", "Linux VPS", "PM2"],
+          items: ["Docker", "Git", "GitHub", "AWS", "Render"],
         },
         {
-          category: "Frontend & Others",
-          items: ["HTML", "CSS", "JavaScript", "TypeScript", "React.js", "WebSockets"],
+          category: "Project Management",
+          items: ["Slack", "GitHub Projects", "Agile methodologies", "Discord"],
+        },
+        {
+          category: "Data Analysis",
+          items: ["SQL", "Python (Pandas, NumPy, Matplotlib)"],
         },
     ] as Skill[]
 };
@@ -56,12 +72,12 @@ export const EXPERIENCE_DATA: Experience[] = [
     company: "DigiFly Group, Cairo, Egypt",
     description: [
       "Developed and maintained scalable server-side applications using Node.js and Express.js, supporting 10,000+ daily active users with 99.9% uptime.",
-      "Designed and implemented RESTful APIs, documented with Swagger, reducing developer onboarding time by 30%.",
-      "Integrated secure payment gateways, improving successful transaction rate by 25% for 1,500+ users.",
-      "Optimized API endpoints, cutting average response time from 800ms to 400ms — a 50% performance boost.",
-      "Implemented image uploading with secure cloud storage integration (Cloudinary and AWS S3), handling up to 5,000 media uploads monthly.",
-      "Followed Agile development workflows and delivered all sprint milestones on time across 6+ iterations.",
-      "Applied RESTful best practices and CI/CD principles, decreasing post-deployment bug reports by 35%.",
+      "Designed and implemented RESTful APIs, documented using Swagger, resulting in a 30% reduction in onboarding time for new developers.",
+      "Integrated secure payment gateway, enabling seamless and secure transactions for 1,500+ users and increasing successful transaction rate by 25%.",
+      "Optimized API endpoints, reducing average response time from 800ms to 400ms, improving overall application performance by 50%.",
+      "Implemented image uploading functionality with secure cloud storage integration (Cloudinary and AWS S3), handling up to 5,000 media uploads monthly.",
+      "Participated in agile development workflows, delivering features and fixes across 6+ sprints with 100% on-time delivery for critical milestones.",
+      "Applied best practices in RESTful API design and continuous integration, reducing bug reports by 35% post-deployment.",
     ],
   },
   {
@@ -69,10 +85,10 @@ export const EXPERIENCE_DATA: Experience[] = [
     title: "Software Engineering Intern",
     company: "Gaza Sky Geeks, Gaza, Palestine",
     description: [
-      "Built responsive user interfaces using React.js and Next.js under mentor supervision.",
-      "Enhanced skills in advanced JavaScript, frontend development, and clean code practices.",
-      "Collaborated in code reviews, applied feedback from senior engineers, and improved code quality.",
-      "Used Git and GitHub for version control and team collaboration in real-world projects.",
+      "Developed proficiency in React.js, Next.js, and advanced JavaScript concepts.",
+      "Created responsive user interfaces for web applications under mentor guidance.",
+      "Participated in code reviews and integrated feedback from senior developers.",
+      "Utilized Git and GitHub for version control in collaborative development environments.",
     ],
   },
 ];
@@ -81,11 +97,11 @@ export const EXPERIENCE_DATA: Experience[] = [
 export const EDUCATION_DATA: Education[] = [
   {
     date: "2022 – 2027",
-    degree: "Bachelor’s Degree in Software Engineering",
+    degree: "Bachelor's Degree, Software Engineering",
     institution: "Al-Azhar University of Gaza, Gaza, Palestine",
     description: [
-      "Focused on Software Design Patterns, SOLID Principles, and Agile Methodologies.",
-      "Strong foundation in Algorithms, Data Structures, and Database Systems.",
+      "Relevant coursework: Software Design Patterns, SOLID Principles, Agile Methodologies.",
+      "Focus on Algorithms and Data Structures, Database Systems.",
     ],
   },
   {
@@ -93,8 +109,8 @@ export const EDUCATION_DATA: Education[] = [
     degree: "Diploma in STEM (IT Field)",
     institution: "Mohammed AlNajjar School, Gaza, Palestine",
     description: [
-      "Specialized in Web Development (Frontend & Backend).",
-      "Graduated with GPA: 4.0 (96%).",
+      "Specialization in Web Development (Frontend & Backend).",
+      "GPA: 4.0 (96%).",
     ],
   },
 ];
@@ -108,43 +124,38 @@ export const PROJECTS = {
 export const PROJECTS_DATA = [
   {
     id: "hawaak",
-    title: "Hawaak",
-    description: "A full-featured e-commerce backend for a fashion brand, including product management, user authentication, orders, and an integrated payment gateway.",
-    technologies: ["Node.js", "Express.js", "MongoDB", "Payment Gateway", "Linux VPS", "PM2"],
-    link: "https://m-hawaak.com",
+    title: "Hawaak Social App API",
+    description: "A freelance project to build a real-time social media application backend. Features include live chat with WebSockets, user authentication, and a scalable database architecture with PostgreSQL.",
   },
   {
     id: "megatop",
-    title: "Megatop Online Store",
-    description: "Developed the backend for an electronics online store, featuring secure JWT authentication and Stripe API integration for payments.",
-    technologies: ["Node.js", "Express.js", "MongoDB", "JWT", "Stripe API"],
-    link: "https://megatop.com.eg/",
+    title: "MegaTop Store API",
+    description: "Engineered a comprehensive e-commerce API with Node.js & Express.js, implementing secure authentication, payment gateways, and optimized database operations for scalability.",
   },
   {
     id: "roadapp",
-    title: "RoadApp Logistics Service",
-    description: "A backend service for a logistics application, using PostgreSQL for data storage and WebSockets for real-time tracking features.",
-    technologies: ["Node.js", "Express.js",  "PostgreSQL", "WebSockets"],
+    title: "Road App Mobile Application API",
+    description: "Developed backend services for a navigation app, including location tracking and route optimization algorithms, while collaborating with the UI/UX team.",
   },
   {
     id: "ecommerce",
-    title: "E-commerce API",
-    description: "A generic and reusable e-commerce API built as a self-learning project, featuring Mongoose for MongoDB interaction, Cloudinary for image uploads, and Swagger for API documentation.",
-    technologies: ["Node.js", "Express.js", "Mongoose", "Cloudinary", "Swagger"],
-    link: "https://github.com/z4dev/e-commerce-api",
+    title: "Node.js Ecommerce API",
+    description: "Built a RESTful API with Express.js featuring advanced e-commerce functionalities, secure payment processing, and file storage with authentication.",
   },
   {
     id: "kayan",
-    title: "Kayan Healthcare API",
-    description: "A backend API for a healthcare solution designed to manage patient data, appointments, and medical records securely. Built with Node.js, Express.js, and MongoDB.",
-    technologies: ["Node.js", "Express.js", "MongoDB"],
-    link: "https://github.com/z4dev/kayan-api",
-  }
+    title: "Kayan - HIC Hospitals API",
+    description: "Developed a secure and efficient API for the Health Insurance Company (HIC) to manage hospital data and operations.",
+  },
 ];
 
 export const ARTICLES = {
   title: "My Articles",
   readMore: "Read on LinkedIn",
+  summarize: "Summarize with AI ✨",
+  summaryTitle: "AI Summary",
+  summarizing: "Summarizing...",
+  close: "Close",
 };
 
 export const ARTICLES_DATA = [
@@ -182,7 +193,8 @@ export const CONTACT = {
   phone: "Phone",
   location: "Location",
   followMe: "Follow Me",
-  viewCV: "View My CV",
+  viewCV: "View Digital CV",
+  downloadCV: "Download PDF",
   emailCopied: "Email copied!"
 };
 
@@ -191,11 +203,12 @@ export const FOOTER = {
 };
 
 export const AI_CHAT = {
-  title: "z4dev-AI Assistant",
+  title: "Zee-AI Assistant",
   placeholder: "Ask me anything...",
   errorUnavailable: "Sorry, the AI chat is currently unavailable.",
   errorResponse: "Sorry, I encountered an error. Please try again.",
   initializing: "Initializing AI assistant...",
+  sources: "Sources",
   magicTools: {
     title: "Magic Tools",
     haiku: "Generate Tech Haiku",
@@ -205,4 +218,32 @@ export const AI_CHAT = {
     explainPrompt: "In simple and friendly terms, briefly explain what {tech} is.",
     jokePrompt: "Tell me a short, clever developer joke.",
   },
+};
+
+// FIX: Added translations for the ProjectIdeaGenerator component.
+export const PROJECT_GENERATOR = {
+  title: "Project Idea Generator",
+  subtitle: "Stuck on what to build next? Let AI spark your creativity! Select your favorite technologies and desired difficulty, and get a custom project idea.",
+  techLabel: "Select Technologies",
+  difficultyLabel: "Select Difficulty",
+  buttonText: "Generate Idea ✨",
+  generatingText: "Generating...",
+  ideaTitle: "Your Project Idea",
+  difficulties: {
+    beginner: "Beginner",
+    intermediate: "Intermediate",
+    advanced: "Advanced"
+  },
+  errorSelectTech: "Please select at least one technology.",
+  errorGeneration: "Failed to generate an idea. Please try again."
+};
+
+export const CV_MODAL = {
+  professionalSummary: "Professional Summary",
+  languages: "Languages",
+  projects: "Projects",
+  arabic: "Arabic",
+  arabicLevel: "Native",
+  english: "English",
+  englishLevel: "Upper Intermediate",
 };

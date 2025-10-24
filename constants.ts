@@ -28,7 +28,6 @@ export const PROJECTS_DATA: Project[] = [
     technologies: ["Node.js", "Express.js", "MongoDB"],
   }
 ];
-
 export const ARTICLES_DATA: Article[] = [
   {
     id: "career-motivation",

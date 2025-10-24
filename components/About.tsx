@@ -49,6 +49,27 @@ const About: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'experience' | 'education'>('experience');
   const { t } = useLocalization();
 
+  const getIconForCategory = (category: string) => {
+    const iconMap: { [key: string]: string } = {
+      // English keys
+      "Programming Languages": "fa-code",
+      "Backend Frameworks": "fa-server",
+      "Frontend Technologies": "fa-desktop",
+      "Databases": "fa-database",
+      "ORMs & ODMs": "fa-layer-group",
+      "DevOps & Tools": "fa-tools",
+      "Project Management": "fa-tasks",
+      "Data Analysis": "fa-chart-bar",
+      // Arabic keys
+      "لغات البرمجة": "fa-code",
+      "Frontend (مزايا سريعة)": "fa-desktop",
+      "قواعد البيانات": "fa-database",
+      "إدارة المشاريع": "fa-tasks",
+      "تحليل البيانات": "fa-chart-bar",
+    };
+    return iconMap[category] || 'fa-microchip'; // fallback icon
+  };
+  
   const renderTimelineContent = () => {
       const data = activeTab === 'experience' ? t.EXPERIENCE_DATA : t.EDUCATION_DATA;
       return (
@@ -73,18 +94,24 @@ const About: React.FC = () => {
         </p>
 
         <div className="mb-20">
-            <h3 className="text-2xl font-bold text-slate-100 mb-8 text-center">{t.ABOUT.skillsTitle}</h3>
-            <div className="max-w-4xl mx-auto space-y-8">
+            <h3 className="text-2xl font-bold text-slate-100 mb-12 text-center">{t.ABOUT.skillsTitle}</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {t.SKILLS_DATA.skills.map(({ category, items }) => (
-                <div key={category}>
-                <h4 className="text-lg font-semibold text-sky-400 mb-4 text-center">{category}</h4>
-                <div className="flex flex-wrap gap-3 justify-center">
-                    {items.map(skill => (
-                    <span key={skill} className="bg-sky-400/10 text-sky-300 text-sm font-medium px-4 py-2 rounded-full border border-sky-400/20 hover:bg-sky-400/20 transition-colors">
-                        {skill}
-                    </span>
-                    ))}
-                </div>
+                <div key={category} className="glass-card p-6 flex flex-col items-start text-left h-full transition-transform transform hover:-translate-y-2">
+                    <div className="flex items-center gap-4 mb-4">
+                        <div className="w-12 h-12 rounded-lg bg-slate-900/50 flex items-center justify-center border-2 border-slate-700 flex-shrink-0">
+                            <i className={`fas ${getIconForCategory(category)} text-sky-400 text-2xl`}></i>
+                        </div>
+                        <h4 className="text-lg font-bold text-slate-100">{category}</h4>
+                    </div>
+                    <ul className="space-y-2.5 w-full">
+                        {items.map(skill => (
+                            <li key={skill} className="flex items-center gap-3 text-slate-300 text-sm">
+                                <i className="fas fa-check-circle text-teal-500 text-sm opacity-80"></i>
+                                <span>{skill}</span>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             ))}
             </div>

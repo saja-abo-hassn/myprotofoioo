@@ -5,23 +5,23 @@ export const NAV_LINKS = {
   about: "عني",
   projects: "المشاريع",
   articles: "المقالات",
-  contact: "تواصل معي",
+  contact: "تواصل",
 };
 
 export const HERO = {
-  greeting: "مرحباً، أنا",
+  greeting: "يا هلا، أنا",
   name: "عز الدين الفرا",
-  title: "مهندس Back-End متخصص في بناء أنظمة قوية وقابلة للتوسع باستخدام Node.js وNest.js. أنشئ محتوى تقني على LinkedIn و YouTube أشارك فيه تجاربي ومعرفتي مع المطورين.",
-  aboutButton: "اعرف المزيد عني",
+  title: "مهندس Back-End. ببني أنظمة قوية وقابلة للتوسع باستخدام Node.js و Nest.js، وبشارك محتوى تقني على LinkedIn و YouTube عن تجاربي العملية.",
+  aboutButton: "تعرف عليّ أكثر",
   contactButton: "تواصل معي",
 };
 
 export const ABOUT = {
-  title: "عني",
-  bio: "بخبرة تمتد لثلاث سنوات في مجال تطوير الأنظمة الخلفية (Back-End Development)، أعمل على تصميم وبناء حلول برمجية عالية الكفاءة وقابلة للتوسع. أمتلك خبرة عميقة في بيئة Node.js باستخدام Express.js و Nest.js، مع إتقان للتعامل مع قواعد البيانات SQL مثل PostgreSQL و NoSQL مثل MongoDB. شغفي يتمحور حول كتابة كود نظيف، تحسين الأداء، وبناء بنى معمارية (Architectures) متينة تخدم التطبيقات على المدى الطويل.",
+  title: "عنّي",
+  bio: "مهندس Back-End بخبرة عملية في JavaScript و TypeScript و Node.js و Nest.js. أتصمم وأطوّر REST APIs وقواعد بيانات قابلة للتوسع، وأشتغل على تحسين الأداء وجودة الكود واتباع أفضل الممارسات. عندي خبرة بالتعامل مع عمليات النشر، التكامل المستمر، وإدارة النسخ باستخدام Git—وأحب أشتغل ضمن فرق سريعة الحركة.",
   skillsTitle: "المهارات",
-  experienceTab: "الخبرة العملية",
-  educationTab: "المؤهلات العلمية",
+  experienceTab: "الخبرة",
+  educationTab: "المؤهلات",
 };
 
 export const SKILLS_DATA = {
@@ -30,20 +30,36 @@ export const SKILLS_DATA = {
   },
   skills: [
     {
-      category: "Back-End Development",
-      items: ["Node.js", "Express.js", "Nest.js", "REST APIs", "GraphQL"],
+      category: "لغات البرمجة",
+      items: ["JavaScript", "TypeScript", "PHP", "Python"],
     },
     {
-      category: "Databases",
-      items: ["MongoDB", "Mongoose", "PostgreSQL", "Prisma"],
+      category: "Backend Frameworks",
+      items: ["Node.js", "Express.js", "Nest.js"],
+    },
+    {
+      category: "Frontend (مزايا سريعة)",
+      items: ["React.js", "Next.js", "HTML", "CSS"],
+    },
+    {
+      category: "قواعد البيانات",
+      items: ["MySQL", "PostgreSQL", "MongoDB"],
+    },
+    {
+      category: "ORM / ODM",
+      items: ["TypeORM", "Prisma", "Mongoose"],
     },
     {
       category: "DevOps & Tools",
-      items: ["Docker", "Git", "GitHub", "Linux VPS", "PM2"],
+      items: ["Docker", "Git", "GitHub", "AWS", "Render"],
     },
     {
-      category: "Front-End & Others",
-      items: ["HTML", "CSS", "JavaScript", "TypeScript", "React.js", "WebSockets"],
+      category: "إدارة المشاريع",
+      items: ["Slack", "GitHub Projects", "Agile", "Discord"],
+    },
+    {
+      category: "تحليل البيانات",
+      items: ["SQL", "Python (Pandas, NumPy, Matplotlib)"],
     },
   ] as Skill[],
 };
@@ -52,26 +68,26 @@ export const EXPERIENCE_DATA: Experience[] = [
   {
     date: "مايو 2024 – نوفمبر 2024",
     title: "مهندس Back-End",
-    company: "شركة DigiFly Group – القاهرة، مصر",
+    company: "DigiFly Group — القاهرة، مصر",
     description: [
-      "بنيت وطبقت أنظمة خوادم متكاملة باستخدام Node.js و Express.js لدعم أكثر من 10,000 مستخدم نشط يوميًا مع نسبة توفر 99.9٪.",
-      "طورت RESTful APIs ووثقتها عبر Swagger مما ساهم في تسريع عملية الانضمام للمطورين الجدد بنسبة 30٪.",
-      "نفذت تكاملات دفع إلكتروني آمنة، مما زاد من معدل نجاح المعاملات بنسبة 25٪ لأكثر من 1,500 مستخدم.",
-      "قمت بتحسين أداء الـ APIs وخفض زمن الاستجابة من 800ms إلى 400ms بنسبة تحسن 50٪.",
-      "أضفت ميزة رفع الصور مع تكامل سحابي (Cloudinary و AWS S3) لمعالجة آلاف العمليات شهريًا.",
-      "شاركت ضمن فريق يعتمد منهجية Agile وسلّمت المهام في الوقت المحدد ضمن أكثر من 6 Sprints.",
-      "اتبعت أفضل الممارسات في التصميم والتكامل المستمر (CI/CD) مما قلل عدد الأخطاء بعد الإطلاق بنسبة 35٪.",
+      "طورت وحافظت على خوادم قابلة للتوسع باستخدام Node.js و Express.js لخدمة آلاف المستخدمين يومياً مع مستوى توافُر ~99.9%.",
+      "صممت وثّقت REST APIs باستخدام Swagger، وسهّلت على المطورين الجدد يتأقلموا أسرع بنحو 30%.",
+      "دمجت بوابة دفع آمنة دعمت معاملات أكثر من 1500 مستخدم وحسّنت معدل نجاح الدفع بنسبة ~25%.",
+      "حسّنت نقاط نهاية الـ API فقلّلت زمن الاستجابة من ~800ms إلى ~400ms—تحسّن واضح بأداء التطبيق.",
+      "نفّذت رفع ملفات وصور مع تخزين سحابي (Cloudinary & AWS S3)، وتعاملنا مع آلاف الرفع شهرياً.",
+      "شاركت في سير عمل Agile ودرست دورات تطوير متعددة مع التزام كامل بالمواعيد النهائية.",
+      "طبّقت ممارسات تصميم APIs وCI/CD فتناقصت تقارير الأخطاء بعد النشر بنحو 35%.",
     ],
   },
   {
     date: "مايو 2023 – أغسطس 2023",
     title: "متدرب هندسة برمجيات",
-    company: "Gaza Sky Geeks – غزة، فلسطين",
+    company: "Gaza Sky Geeks — غزة، فلسطين",
     description: [
-      "طورت واجهات مستخدم باستخدام React.js و Next.js تحت إشراف مهندسين ذوي خبرة.",
-      "تعلمت مفاهيم متقدمة في JavaScript وكتابة كود نظيف وقابل لإعادة الاستخدام.",
-      "شاركت في Code Reviews واستفدت من الملاحظات لتحسين جودة الكود.",
-      "استخدمت Git و GitHub لإدارة الإصدارات والعمل ضمن فريق تطوير متكامل.",
+      "طورت مهارات في React.js و Next.js ومفاهيم JavaScript المتقدمة.",
+      "بنيت واجهات سريعة الاستجابة وتعلمت أفضل ممارسات تجربة المستخدم مع توجيه الموجهين.",
+      "شاركت بمراجعات كود وتلقّيت ملاحظات من مطورين كبار حسّنت أسلوبي بالبرمجة.",
+      "استخدمت Git و GitHub للعمل التعاوني والتحكم بالإصدارات بفرق التطوير.",
     ],
   },
 ];
@@ -79,128 +95,153 @@ export const EXPERIENCE_DATA: Experience[] = [
 export const EDUCATION_DATA: Education[] = [
   {
     date: "2022 – 2027",
-    degree: "بكالوريوس هندسة برمجيات",
-    institution: "جامعة الأزهر – غزة، فلسطين",
+    degree: "بكالوريوس — هندسة برمجيات",
+    institution: "جامعة الأزهر — غزة، فلسطين",
     description: [
-      "تركيز على مبادئ تصميم الأنظمة، أنماط التصميم (Design Patterns)، ومفاهيم الـ SOLID.",
-      "أساس قوي في الخوارزميات، هياكل البيانات، وأنظمة إدارة قواعد البيانات.",
+      "مقرّرات مهمة: أنماط تصميم البرمجيات، مبادئ SOLID، Agile.",
+      "تركيز على الخوارزميات، هياكل البيانات، وأنظمة قواعد البيانات.",
     ],
   },
   {
     date: "2019 – 2022",
-    degree: "دبلوم STEM في تكنولوجيا المعلومات",
-    institution: "مدرسة محمد النجار – غزة، فلسطين",
+    degree: "دبلوم STEM (تكنولوجيا المعلومات)",
+    institution: "مدرسة محمد النجار — غزة، فلسطين",
     description: [
-      "تخصص في تطوير الويب (Front-End و Back-End).",
-      "تخرجت بمعدل GPA: ‎4.0‎ (96٪).",
+      "تخصص بتطوير الويب (Frontend & Backend).",
+      "المعدل التراكمي: 4.0 (96%).",
     ],
   },
 ];
 
 export const PROJECTS = {
   title: "المشاريع",
-  viewProject: "زيارة المشروع",
+  viewProject: "عرض المشروع",
   viewOnGithub: "عرض على GitHub",
 };
 
 export const PROJECTS_DATA = [
   {
     id: "hawaak",
-    title: "Hawaak",
-    description: "نظام Back-End متكامل لمتجر أزياء إلكتروني يشمل إدارة المنتجات، تسجيل الدخول، الطلبات، وتكامل مع بوابة دفع إلكتروني.",
-    technologies: ["Node.js", "Express.js", "MongoDB", "Payment Gateway", "Linux VPS", "PM2"],
-    link: "https://m-hawaak.com",
+    title: "API لتطبيق 'هواك'",
+    description: "واجهة خلفية لتطبيق تواصل فوري؛ دردشة Live باستخدام WebSockets، مصادقة، وقاعدة بيانات قابلة للتوسع (PostgreSQL).",
   },
   {
     id: "megatop",
-    title: "Megatop Store",
-    description: "تطوير النظام الخلفي لمتجر إلكترونيات مع مصادقة JWT وتكامل مع Stripe API لمعالجة المدفوعات.",
-    technologies: ["Node.js", "Express.js", "MongoDB", "JWT", "Stripe API"],
-    link: "https://megatop.com.eg/",
+    title: "MegaTop Store API",
+    description: "تصميم API للتجارة الإلكترونية مع مصادقة آمنة، بوابات دفع، وتحسين استعلامات قواعد البيانات للتعامل مع حجم كبير من الطلبات.",
   },
   {
     id: "roadapp",
-    title: "RoadApp Logistics",
-    description: "نظام Back-End لتطبيق خدمات لوجستية يعتمد PostgreSQL لتخزين البيانات و WebSockets لتتبع العمليات بشكل لحظي.",
-    technologies: ["Node.js", "Express.js", "PostgreSQL", "WebSockets"],
+    title: "Road App API",
+    description: "خدمات خلفية لتطبيق ملاحة: تتبع المواقع، تحسين المسارات، وتكامل مع فريق واجهة المستخدم لتجربة سلسة.",
   },
   {
     id: "ecommerce",
-    title: "E-Commerce API",
-    description: "واجهة برمجة تطبيقات عامة للتجارة الإلكترونية، مبنية باستخدام Mongoose و MongoDB مع تكامل Cloudinary لرفع الصور و Swagger لتوثيق الـ APIs.",
-    technologies: ["Node.js", "Express.js", "Mongoose", "Cloudinary", "Swagger"],
-    link: "https://github.com/z4dev/e-commerce-api",
+    title: "Node.js Ecommerce API",
+    description: "بناء RESTful API بوظائف تجارة إلكترونية متقدمة، معالجة دفع آمن، وتخزين ملفات مع مصادقة قوية.",
   },
   {
     id: "kayan",
-    title: "Kayan API",
-    description: "نظام Back-End للرعاية الصحية لإدارة بيانات المرضى والمواعيد والسجلات الطبية بشكل آمن باستخدام Node.js و MongoDB.",
-    technologies: ["Node.js", "Express.js", "MongoDB"],
-    link: "https://github.com/z4dev/kayan-api",
+    title: "API لمستشفيات HIC (كيان)",
+    description: "API آمن وفعّال لإدارة بيانات وإجراءات المستشفيات بالتنسيق مع فريق الصحة.",
   },
 ];
 
 export const ARTICLES = {
   title: "المقالات",
   readMore: "اقرأ على LinkedIn",
+  summarize: "تلخيص بالذكاء الاصطناعي ✨",
+  summaryTitle: "ملخص AI",
+  summarizing: "جاري التلخيص...",
+  close: "إغلاق",
 };
 
 export const ARTICLES_DATA = [
   {
     id: "career-motivation",
-    title: "كيف تحافظ على شغفك المهني كمطور؟",
-    summary: "حديث عن كيفية الحفاظ على الدافع في مسيرتك التقنية، وأهمية تذكّر السبب الذي بدأنا من أجله، ومشاركة الخبرات لتلهم غيرك.",
+    title: "كيف تحافظ على شغفك كمطور؟",
+    summary: "نصايح عملية للحفاظ على الدافعية المهنية، وأهمية مشاركة الخبرات لتلهم غيرك.",
   },
   {
     id: "backend-not-just-apis",
-    title: "أن تكون مهندس Back-End يعني أكثر من مجرد كتابة APIs",
-    summary: "رؤية مختلفة عن دور مهندس الـ Back-End كمهندس حلول معمارية، يهتم بالأداء، الأمان، وقابلية التوسع، وليس فقط بالكود.",
+    title: "دور مهندس Back-End أكبر من كتابة APIs",
+    summary: "الـ Back-End مهندس حلول: الأداء، الأمان، والقابلية للتوسع جزء أساسي من شغله.",
   },
   {
     id: "api-types-comparison",
-    title: "دليل لأنواع الـ APIs: REST, GraphQL, WebSocket & gRPC",
-    summary: "مقارنة عملية بين أشهر أنواع الـ APIs واستخداماتها ومتى تختار كل نوع بناءً على طبيعة مشروعك.",
+    title: "مقارنة أنواع الـ APIs: REST, GraphQL, WebSocket & gRPC",
+    summary: "متى تستخدم كل نوع بناءً على احتياج المشروع ومتطلبات الأداء.",
   },
   {
     id: "structured-clone-deep-cloning",
-    title: "وداعاً JSON.parse()، أهلاً بـ structuredClone()!",
-    summary: "شرح مبسّط للدالة الحديثة في JavaScript للنسخ العميق للكائنات، وكيف تتعامل مع المراجع الدائرية والمجموعات.",
+    title: "ودّع JSON.parse()، مرحباً structuredClone()!",
+    summary: "شرح مبسّط للنسخ العميق في JavaScript وكيفية التعامل مع المراجع الدائرية والمجموعات.",
   },
   {
     id: "typescript-pick-omit",
-    title: "Pick و Omit في TypeScript: لما تحتاج جزء من النوع فقط",
-    summary: "شرح عملي لأداتي Pick و Omit لإنشاء أنواع مخصصة من أنواع موجودة بطريقة ذكية وسهلة.",
+    title: "Pick و Omit في TypeScript — متى ونستخدمهم",
+    summary: "أمثلة عملية لإنشاء أنواع جديدة من أنواع موجودة بطريقة بسيطة وذكية.",
   },
 ];
 
 export const CONTACT = {
-  getInTouch: "تواصل معي",
-  description: "حالياً متاح لفرص جديدة أو مشاريع مشتركة. سواء كان لديك فكرة أو استفسار أو ترغب فقط بالدردشة التقنية، راسلني وسأرد بأقرب وقت.",
+  getInTouch: "خلّينا نتواصل",
+  description: "مفتوح لفرص جديدة أو مشاريع مشتركة. إذا عندك فكرة، استفسار، أو بدك نصيحة تقنية، راسلني وسأرد عليك بأسرع وقت ممكن.",
   email: "البريد الإلكتروني",
-  phone: "رقم الهاتف",
+  phone: "الهاتف",
   location: "الموقع",
   followMe: "تابعني",
-  viewCV: "عرض السيرة الذاتية",
-  emailCopied: "تم نسخ البريد الإلكتروني ✅",
+  viewCV: "عرض السيرة",
+  downloadCV: "تحميل PDF",
+  emailCopied: "نسخت الإيميل ✅",
 };
 
 export const FOOTER = {
-  copyright: "© 2025 عز الدين الفرا — جميع الحقوق محفوظة.",
+  copyright: "© 2025 عز الدين الفرا — كل الحقوق محفوظة.",
 };
 
 export const AI_CHAT = {
-  title: "z4dev-AI Assistant",
-  placeholder: "اسألني أي شيء...",
-  errorUnavailable: "عذراً، المساعد الذكي غير متاح حالياً.",
-  errorResponse: "حدث خطأ أثناء المعالجة، حاول مرة أخرى.",
-  initializing: "جاري تهيئة المساعد الذكي...",
+  title: "Zee-AI Assistant",
+  placeholder: "اسألني أي شي...",
+  errorUnavailable: "المساعد مش متوفر حالياً.",
+  errorResponse: "صار خطأ أثناء المعالجة، جرّب مرة ثانية.",
+  initializing: "عم بتهيئ المساعد...",
+  sources: "المصادر",
   magicTools: {
-    title: "الأدوات الذكية",
-    haiku: "أنشئ هايكو عن تقنية",
-    explain: "اشرح مفهوم تقني",
+    title: "أدوات ذكية",
+    haiku: "اخلق هايكو عن تقنية",
+    explain: "فسّر مفهوم تقني",
     joke: "نكتة للمطورين",
-    haikuPrompt: "اكتب قصيدة هايكو إبداعية عن {tech}.",
-    explainPrompt: "اشرح بطريقة بسيطة وسريعة ما هي {tech}.",
-    jokePrompt: "قل نكتة قصيرة وذكية للمطورين.",
+    haikuPrompt: "اكتب هايكو عن {tech}.",
+    explainPrompt: "فسّر بسرعة وببساطة شو هي {tech}.",
+    jokePrompt: "قُل نكتة قصيرة للمطوّرين.",
   },
+};
+
+// FIX: Added translations for the ProjectIdeaGenerator component to match the English locale file.
+export const PROJECT_GENERATOR = {
+  title: "مولّد أفكار المشاريع",
+  subtitle: "محتاج فكرة مشروع جديدة؟ خلّي الذكاء الاصطناعي يساعدك. اختار التقنيات اللي بتحبها ومستوى الصعوبة، واحصل على فكرة مشروع مخصصة.",
+  techLabel: "اختر التقنيات",
+  difficultyLabel: "اختر مستوى الصعوبة",
+  buttonText: "ولّد فكرة ✨",
+  generatingText: "جاري التوليد...",
+  ideaTitle: "فكرة مشروعك",
+  difficulties: {
+    beginner: "مبتدئ",
+    intermediate: "متوسط",
+    advanced: "متقدم"
+  },
+  errorSelectTech: "الرجاء اختيار تقنية واحدة على الأقل.",
+  errorGeneration: "فشل توليد الفكرة. الرجاء المحاولة مرة أخرى."
+};
+
+export const CV_MODAL = {
+  professionalSummary: "الملخص المهني",
+  languages: "اللغات",
+  projects: "المشاريع",
+  arabic: "العربية",
+  arabicLevel: "اللغة الأم",
+  english: "الإنجليزية",
+  englishLevel: "متقدم",
 };
