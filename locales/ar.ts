@@ -218,22 +218,22 @@ export const AI_CHAT = {
   },
 };
 
-// FIX: Added translations for the ProjectIdeaGenerator component to match the English locale file.
+// FIX: Add translations for the Project Idea Generator component.
 export const PROJECT_GENERATOR = {
-  title: "مولّد أفكار المشاريع",
-  subtitle: "محتاج فكرة مشروع جديدة؟ خلّي الذكاء الاصطناعي يساعدك. اختار التقنيات اللي بتحبها ومستوى الصعوبة، واحصل على فكرة مشروع مخصصة.",
-  techLabel: "اختر التقنيات",
-  difficultyLabel: "اختر مستوى الصعوبة",
-  buttonText: "ولّد فكرة ✨",
+  title: "محتاج أفكار لمشاريع؟",
+  subtitle: "اختر التقنيات ومستوى الصعوبة اللي تفضلهم، ودع الذكاء الاصطناعي يقترح عليك فكرة مشروع مخصصة.",
+  techLabel: "١. اختر التقنيات",
+  difficultyLabel: "٢. حدد مستوى الصعوبة",
+  buttonText: "اقترح فكرة ✨",
   generatingText: "جاري التوليد...",
-  ideaTitle: "فكرة مشروعك",
+  ideaTitle: "فكرة مشروعك المقترحة",
+  errorSelectTech: "الرجاء اختيار تقنية واحدة على الأقل.",
+  errorGeneration: "عذراً، حدث خطأ أثناء توليد الفكرة. الرجاء المحاولة مرة أخرى.",
   difficulties: {
     beginner: "مبتدئ",
     intermediate: "متوسط",
-    advanced: "متقدم"
+    advanced: "متقدم",
   },
-  errorSelectTech: "الرجاء اختيار تقنية واحدة على الأقل.",
-  errorGeneration: "فشل توليد الفكرة. الرجاء المحاولة مرة أخرى."
 };
 
 export const CV_MODAL = {

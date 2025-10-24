@@ -156,6 +156,7 @@ export const summarizeArticle = async (content: string, language: 'en' | 'ar'): 
   }
 };
 
+// FIX: Add and export the `generateProjectIdea` function to be used by the ProjectIdeaGenerator component.
 export const generateProjectIdea = async (
   technologies: string[],
   difficulty: string,
@@ -166,29 +167,27 @@ export const generateProjectIdea = async (
     throw new Error("Gemini AI not initialized. API key might be missing.");
   }
 
-  const prompt = language === 'ar' 
-    ? `
-أنا مطور ويب أرغب في بناء مشروع جديد لتعزيز مهاراتي.
-- التقنيات التي أريد استخدامها هي: ${technologies.join(', ')}.
-- مستوى الصعوبة الذي أبحث عنه هو: ${difficulty}.
+  const techList = technologies.join(', ');
 
-الرجاء اقتراح فكرة مشروع مناسبة. قدم الاقتراح بتنسيق ماركداون، بما في ذلك:
-- **اسم المشروع**: اسم جذاب ومبتكر.
-- **الوصف**: شرح موجز للمشروع والغرض منه.
-- **الميزات الرئيسية**: قائمة نقطية بالميزات الأساسية التي يجب تنفيذها.
-- **تحدي إضافي**: ميزة اختيارية أكثر تعقيدًا لإضافة لمسة احترافية للمشروع.
-`
-    : `
-I am a web developer looking to build a new portfolio project.
-- The technologies I want to use are: ${technologies.join(', ')}.
-- The difficulty level I am aiming for is: ${difficulty}.
-
-Please generate a suitable project idea for me. Provide the idea in markdown format, including:
-- **Project Name**: A creative and catchy name.
-- **Description**: A brief explanation of the project and its purpose.
-- **Key Features**: A bulleted list of the main features to implement.
-- **Bonus Challenge**: An optional, more complex feature to make the project stand out.
-`;
+  const prompt = language === 'ar'
+    ? `اقترح فكرة مشروع للمطورين بمستوى "${difficulty}" باستخدام التقنيات التالية: ${techList}.
+    يجب أن يتضمن الاقتراح:
+    - **اسم المشروع**: اسم إبداعي.
+    - **الوصف**: شرح موجز للمشروع.
+    - **الميزات الأساسية**: قائمة بأهم 3-5 ميزات.
+    - **التحديات المحتملة**: ذكر تحدي أو اثنين للمساعدة في التعلم.
+    - **خطوات إضافية (Bonus)**: ميزة إضافية لتوسيع المشروع.
+    
+    استخدم تنسيق الماركدوان.`
+    : `Generate a project idea for a developer with "${difficulty}" level skills, using the following technologies: ${techList}.
+    The idea should include:
+    - **Project Name**: A creative name.
+    - **Description**: A brief explanation of the project.
+    - **Core Features**: A list of 3-5 key features.
+    - **Potential Challenges**: Mention one or two challenges to help with learning.
+    - **Bonus Steps**: An extra feature to extend the project.
+    
+    Use markdown for formatting.`;
 
   try {
     const response = await ai.models.generateContent({
