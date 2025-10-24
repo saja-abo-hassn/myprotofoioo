@@ -171,7 +171,7 @@ const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
 
         <footer className="flex-shrink-0 p-4 border-t border-white/10 flex justify-end">
             <a 
-              href="https://docs.google.com/document/d/1XgX0722V23KKpx0FEXi5Exa-W38fX2g_N3dG2G9A8fM/export?format=pdf" 
+              href="https://drive.google.com/file/d/1Q62e1fiW8rlIoHNzHuB-pK2Dw2OwMaZm/view?usp=sharing" 
               target="_blank" 
               rel="noopener noreferrer"
               download="Izzedeen_Alfarra_CV.pdf"
