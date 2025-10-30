@@ -160,26 +160,31 @@ export const ARTICLES_DATA = [
   {
     id: "career-motivation",
     title: "كيف تحافظ على شغفك كمطور؟",
+    image : "https://media.licdn.com/dms/image/v2/D4D22AQGBQuNPe2S-dw/feedshare-shrink_1280/B4DZkygtn3JQAs-/0/1757489070229?e=1763596800&v=beta&t=i9Q4axSePmI1UN_tOzOrZUpkckjgYd1-HmZTjVFsG4k",
     summary: "نصايح عملية للحفاظ على الدافعية المهنية، وأهمية مشاركة الخبرات لتلهم غيرك.",
   },
   {
     id: "backend-not-just-apis",
     title: "دور مهندس Back-End أكبر من كتابة APIs",
+    image : "https://media.licdn.com/dms/image/v2/D4D22AQHt2AUO-KVw8Q/feedshare-shrink_1280/B4DZjqc_LoHsA0-/0/1756280125673?e=1763596800&v=beta&t=z50fl886wbuXx92EDi-8vU36Z2XCom80Hju0dKoOty0",
     summary: "الـ Back-End مهندس حلول: الأداء، الأمان، والقابلية للتوسع جزء أساسي من شغله.",
   },
   {
     id: "api-types-comparison",
     title: "مقارنة أنواع الـ APIs: REST, GraphQL, WebSocket & gRPC",
+    image : "https://media.licdn.com/dms/image/v2/D4D22AQHhhwKrI0J5sQ/feedshare-shrink_2048_1536/B4DZafDRO9HQAs-/0/1746425158324?e=1763596800&v=beta&t=xOJlFDyvSuxloeu4BidhJd6qGqkjtU0tRehKG2L57VY",
     summary: "متى تستخدم كل نوع بناءً على احتياج المشروع ومتطلبات الأداء.",
   },
   {
     id: "structured-clone-deep-cloning",
     title: "ودّع JSON.parse()، مرحباً structuredClone()!",
+    image : "https://media.licdn.com/dms/image/v2/D4D22AQF6k6q2PNjMPQ/feedshare-shrink_1280/B4DZUnPIbOHIAo-/0/1740120034036?e=1763596800&v=beta&t=nk0WshmpOnuQYwO6hbOwisOl-8XHVMVZWLxWkGJk5T8",
     summary: "شرح مبسّط للنسخ العميق في JavaScript وكيفية التعامل مع المراجع الدائرية والمجموعات.",
   },
   {
     id: "typescript-pick-omit",
     title: "Pick و Omit في TypeScript — متى ونستخدمهم",
+    image: "https://media.licdn.com/dms/image/v2/D4D22AQFgIDtOyf100w/feedshare-shrink_1280/B4DZnH0K2vHsAs-/0/1759993967024?e=1763596800&v=beta&t=qBjSsbpdDjg9J4CnMDoBJWEezJA1ESu0OoDCG2_wm5Q",
     summary: "أمثلة عملية لإنشاء أنواع جديدة من أنواع موجودة بطريقة بسيطة وذكية.",
   },
 ];
@@ -187,6 +192,7 @@ export const ARTICLES_DATA = [
 export const CONTACT = {
   getInTouch: "خلّينا نتواصل",
   description: "مفتوح لفرص جديدة أو مشاريع مشتركة. إذا عندك فكرة، استفسار، أو بدك نصيحة تقنية، راسلني وسأرد عليك بأسرع وقت ممكن.",
+  infoTitle: "معلومات التواصل",
   email: "البريد الإلكتروني",
   phone: "الهاتف",
   location: "الموقع",
@@ -194,10 +200,32 @@ export const CONTACT = {
   viewCV: "عرض السيرة",
   downloadCV: "تحميل PDF",
   emailCopied: "نسخت الإيميل ✅",
+  form: {
+    title: "أرسل لي رسالة",
+    nameLabel: "اسمك",
+    emailLabel: "بريدك الإلكتروني",
+    subjectLabel: "الموضوع",
+    messageLabel: "الرسالة",
+    namePlaceholder: "مثلاً: جون دو",
+    emailPlaceholder: "مثلاً: john.doe@example.com",
+    subjectPlaceholder: "اختر الموضوع...",
+    messagePlaceholder: "اكتب رسالتك هنا...",
+    subjectOptions: [
+      { value: "build-backend", label: "بناء خدمة Back-end" },
+      { value: "free-consultation", label: "استشارة مجانية" },
+      { value: "teaching", label: "تدريس طالب" },
+      { value: "other", label: "أخرى" },
+    ],
+    sendButton: "إرسال الرسالة",
+    sendingButton: "جاري الإرسال...",
+    successMessage: "شكراً لك! تم إرسال رسالتك بنجاح.",
+    errorMessage: "عذراً! حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقاً.",
+    rateLimitMessage: "لقد أرسلت الكثير من الرسائل. يرجى الانتظار بضع دقائق قبل المحاولة مرة أخرى."
+  }
 };
 
 export const FOOTER = {
-  copyright: "© 2025 عز الدين الفرا — كل الحقوق محفوظة.",
+  copyright: "© 2024 عز الدين الفرا — كل الحقوق محفوظة.",
 };
 
 export const AI_CHAT = {

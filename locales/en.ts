@@ -162,26 +162,31 @@ export const ARTICLES_DATA = [
   {
     id: "career-motivation",
     title: "How to Keep Your Career Motivation Alive?",
+    image : "https://media.licdn.com/dms/image/v2/D4D22AQGBQuNPe2S-dw/feedshare-shrink_1280/B4DZkygtn3JQAs-/0/1757489070229?e=1763596800&v=beta&t=i9Q4axSePmI1UN_tOzOrZUpkckjgYd1-HmZTjVFsG4k",
     summary: "A discussion on maintaining career motivation, remembering the 'why' behind our goals, and a call to share experiences to inspire each other through tough times.",
   },
   {
     id: "backend-not-just-apis",
     title: "Being a Backend Developer is More Than Just Writing APIs",
+    image : "https://media.licdn.com/dms/image/v2/D4D22AQHt2AUO-KVw8Q/feedshare-shrink_1280/B4DZjqc_LoHsA0-/0/1756280125673?e=1763596800&v=beta&t=z50fl886wbuXx92EDi-8vU36Z2XCom80Hju0dKoOty0",
     summary: "A real-world story emphasizing the importance of architectural thinking in backend development, focusing on security, scalability, and performance, not just writing code.",
   },
   {
     id: "api-types-comparison",
     title: "A Guide to API Architectures: REST, GraphQL, WebSockets & gRPC",
+    image : "https://media.licdn.com/dms/image/v2/D4D22AQHhhwKrI0J5sQ/feedshare-shrink_2048_1536/B4DZafDRO9HQAs-/0/1746425158324?e=1763596800&v=beta&t=xOJlFDyvSuxloeu4BidhJd6qGqkjtU0tRehKG2L57VY",
     summary: "A breakdown of different API types—REST, GraphQL, WebSocket, and gRPC. Learn about their use cases and how to choose the right one for your project's needs.",
   },
   {
     id: "structured-clone-deep-cloning",
     title: "Goodbye JSON.parse()! Meet structuredClone()",
+    image : "https://media.licdn.com/dms/image/v2/D4D22AQF6k6q2PNjMPQ/feedshare-shrink_1280/B4DZUnPIbOHIAo-/0/1740120034036?e=1763596800&v=beta&t=nk0WshmpOnuQYwO6hbOwisOl-8XHVMVZWLxWkGJk5T8",
     summary: "Discover the modern, built-in JavaScript function for deep cloning objects. See how structuredClone() handles Dates, Maps, Sets, and circular references with ease.",
   },
   {
     id: "typescript-pick-omit",
     title: "TypeScript Tip: Selectively Choosing Properties with Pick & Omit",
+    image: "https://media.licdn.com/dms/image/v2/D4D22AQFgIDtOyf100w/feedshare-shrink_1280/B4DZnH0K2vHsAs-/0/1759993967024?e=1763596800&v=beta&t=qBjSsbpdDjg9J4CnMDoBJWEezJA1ESu0OoDCG2_wm5Q",
     summary: "A quick look at TypeScript's useful 'Pick' and 'Omit' utility types. Learn how to easily create new types by including or excluding properties from an existing one.",
   },
 ];
@@ -189,13 +194,36 @@ export const ARTICLES_DATA = [
 export const CONTACT = {
   getInTouch: "Get In Touch",
   description: "I'm currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, feel free to reach out. I'll do my best to get back to you!",
+  infoTitle: "Contact Information",
   email: "Email",
   phone: "Phone",
   location: "Location",
   followMe: "Follow Me",
   viewCV: "View Digital CV",
   downloadCV: "Download PDF",
-  emailCopied: "Email copied!"
+  emailCopied: "Email copied!",
+  form: {
+    title: "Send Me a Message",
+    nameLabel: "Your Name",
+    emailLabel: "Your Email",
+    subjectLabel: "Subject",
+    messageLabel: "Message",
+    namePlaceholder: "e.g. John Doe",
+    emailPlaceholder: "e.g. john.doe@example.com",
+    subjectPlaceholder: "Select a subject...",
+    messagePlaceholder: "Your message here...",
+    subjectOptions: [
+      { value: "build-backend", label: "Build a back-end service" },
+      { value: "free-consultation", label: "Free Consultation" },
+      { value: "teaching", label: "Teaching a student" },
+      { value: "other", label: "Other" },
+    ],
+    sendButton: "Send Message",
+    sendingButton: "Sending...",
+    successMessage: "Thank you! Your message has been sent successfully.",
+    errorMessage: "Oops! Something went wrong. Please try again later.",
+    rateLimitMessage: "You've sent too many messages. Please wait a few minutes before trying again."
+  }
 };
 
 export const FOOTER = {
