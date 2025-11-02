@@ -10,7 +10,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "megatop",
-    link: "https://megatop.com.eg/",
+    link: "https://megatop.com.eg/en",
     technologies: ["Node.js", "Express.js", "MongoDB", "JWT", "Stripe API"],
   },
   {

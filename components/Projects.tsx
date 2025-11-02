@@ -33,9 +33,12 @@ const ProjectCard: React.FC<{
     description:string;
     technologies: string[];
     link?: string;
-  }> = ({ title, description, technologies, link }) => {
+    previewImage?: string;
+  }> = ({ title, description, technologies, link, previewImage }) => {
   const { t } = useLocalization();
+  const [isIframeActive, setIsIframeActive] = useState(false);
   const isGitHubLink = link && link.includes('github.com');
+  const hasLivePreview = link && !isGitHubLink;
   const cardRef = useRef<HTMLDivElement>(null);
   const [isDesktop, setIsDesktop] = useState(false);
 
@@ -61,11 +64,49 @@ const ProjectCard: React.FC<{
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="glass-card p-6 flex flex-col justify-between transition-all duration-300 ease-out h-full" 
+      className="glass-card flex flex-col transition-all duration-300 ease-out h-full overflow-hidden" 
       style={{ transformStyle: 'preserve-3d' }}>
-      <div>
+      
+      {hasLivePreview ? (
+        <div className="relative" style={{ transform: 'translateZ(30px)' }}>
+          <div className="w-full p-2 bg-slate-900/40 border-b border-slate-700/50">
+            <div className="aspect-video w-full rounded-md overflow-hidden bg-slate-950 shadow-inner relative">
+              <iframe
+                src={link}
+                title={title}
+                className="w-full h-full"
+                loading="lazy"
+                frameBorder="0"
+                style={{ pointerEvents: isIframeActive ? 'auto' : 'none' }}
+              />
+              {!isIframeActive && (
+                <div 
+                  onClick={() => setIsIframeActive(true)}
+                  className="absolute inset-0 bg-slate-900/60 flex flex-col items-center justify-center cursor-pointer opacity-0 hover:opacity-100 transition-opacity duration-300 group"
+                  aria-label={`Interact with ${title} preview`}
+                >
+                  <div className="text-center p-4">
+                    <i className="fas fa-hand-pointer text-4xl text-white mb-2 transform transition-transform duration-300 group-hover:scale-110"></i>
+                    <p className="text-white font-semibold">{t.PROJECTS.interactPreview}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : previewImage && (
+        <div className="relative" style={{ transform: 'translateZ(30px)' }}>
+          <div className="w-full p-2 bg-slate-900/40 border-b border-slate-700/50">
+            <div className="aspect-video w-full rounded-md overflow-hidden bg-slate-950 shadow-inner">
+              <img src={previewImage} alt={`${title} preview`} className="w-full h-full object-cover object-top" loading="lazy" decoding="async"/>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="p-6 flex flex-col flex-grow">
         <h3 className="text-xl font-bold text-slate-100 mb-3">{title}</h3>
-        <p className="text-slate-300 mb-4 text-sm leading-relaxed">{description}</p>
+        <p className="text-slate-300 mb-4 text-sm leading-relaxed flex-grow">{description}</p>
         <div className="flex flex-wrap items-center gap-2 mb-4">
           {technologies.map(tech => (
              <div key={tech} className="flex items-center gap-2 bg-slate-900/50 px-3 py-1 rounded-full text-xs border border-slate-700">
@@ -74,14 +115,14 @@ const ProjectCard: React.FC<{
              </div>
           ))}
         </div>
-      </div>
-      <div className="mt-auto pt-4">
-        {link && (
-          <a href={link} target="_blank" rel="noopener noreferrer" className="text-sky-400 font-semibold hover:text-sky-300 transition-colors duration-300 group inline-flex items-center">
-            {isGitHubLink ? t.PROJECTS.viewOnGithub : t.PROJECTS.viewProject}
-            <i className={`ms-2 transition-transform transform group-hover:translate-x-1 ${isGitHubLink ? 'fab fa-github' : 'fas fa-external-link-alt'}`}></i>
-          </a>
-        )}
+        <div className="mt-auto pt-4">
+            {link && (
+            <a href={link} target="_blank" rel="noopener noreferrer" className="text-sky-400 font-semibold hover:text-sky-300 transition-colors duration-300 group inline-flex items-center">
+                {isGitHubLink ? t.PROJECTS.viewOnGithub : t.PROJECTS.viewProject}
+                <i className={`ms-2 transition-transform transform group-hover:translate-x-1 ${isGitHubLink ? 'fab fa-github' : 'fas fa-external-link-alt'}`}></i>
+            </a>
+            )}
+        </div>
       </div>
     </div>
   );
@@ -112,6 +153,7 @@ const Projects: React.FC = () => {
               description={project.description}
               technologies={project.technologies}
               link={project.link}
+              previewImage={project.previewImage}
             />
           ))}
         </div>

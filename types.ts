@@ -22,6 +22,7 @@ export interface Project {
   id: string;
   link?: string;
   technologies: string[];
+  previewImage?: string;
 }
 
 export interface Article {

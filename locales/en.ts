@@ -119,13 +119,14 @@ export const PROJECTS = {
   title: "My Projects",
   viewProject: "View Project",
   viewOnGithub: "View on GitHub",
+  interactPreview: "Click to Interact",
 };
 
 export const PROJECTS_DATA = [
   {
     id: "hawaak",
-    title: "Hawaak Social App API",
-    description: "A freelance project to build a real-time social media application backend. Features include live chat with WebSockets, user authentication, and a scalable database architecture with PostgreSQL.",
+    title: "Hawaak Beauty Website",
+    description: "A freelance project for a modern beauty and cosmetics e-commerce website, featuring a seamless user experience and secure payment integration, built with Node.js and MongoDB.",
   },
   {
     id: "megatop",
@@ -152,10 +153,6 @@ export const PROJECTS_DATA = [
 export const ARTICLES = {
   title: "My Articles",
   readMore: "Read on LinkedIn",
-  summarize: "Summarize with AI ✨",
-  summaryTitle: "AI Summary",
-  summarizing: "Summarizing...",
-  close: "Close",
 };
 
 export const ARTICLES_DATA = [
@@ -212,6 +209,7 @@ export const CONTACT = {
     emailPlaceholder: "e.g. john.doe@example.com",
     subjectPlaceholder: "Select a subject...",
     messagePlaceholder: "Your message here...",
+    messageHint: "Tip: Press Ctrl + Enter to send",
     subjectOptions: [
       { value: "build-backend", label: "Build a back-end service" },
       { value: "free-consultation", label: "Free Consultation" },
@@ -220,7 +218,9 @@ export const CONTACT = {
     ],
     sendButton: "Send Message",
     sendingButton: "Sending...",
-    successMessage: "Thank you! Your message has been sent successfully.",
+    successTitle: "Message Sent!",
+    successMessage: "Thank you for reaching out! I've received your message and will get back to you shortly.",
+    sendAnotherButton: "Send Another Message",
     errorMessage: "Oops! Something went wrong. Please try again later.",
     rateLimitMessage: "You've sent too many messages. Please wait a few minutes before trying again."
   }

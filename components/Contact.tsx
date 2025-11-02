@@ -41,11 +41,17 @@ const Contact: React.FC = () => {
   });
   const [status, setStatus] = useState<{
     type: 'idle' | 'loading' | 'success' | 'error';
-    message: string;
-  }>({ type: 'idle', message: '' });
+    messageKey?: 'errorMessage' | 'rateLimitMessage';
+    apiMessage?: string;
+  }>({ type: 'idle' });
 
   const isLoading = status.type === 'loading';
 
+  const resetForm = () => {
+    setFormData({ name: '', email: '', subject: '', message: '' });
+    setStatus({ type: 'idle' });
+  };
+  
   const handleCopyEmail = () => {
     const email = 'izzedeenalfarra123@gmail.com';
     navigator.clipboard.writeText(email).then(() => {
@@ -63,7 +69,7 @@ const Contact: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus({ type: 'loading', message: '' });
+    setStatus({ type: 'loading' });
 
     try {
       const response = await fetch('https://api-izzedeenalfarra.onrender.com/api/v1/email/send', {
@@ -77,16 +83,23 @@ const Contact: React.FC = () => {
       const data = await response.json();
 
       if (response.ok) {
-        setStatus({ type: 'success', message: t.CONTACT.form.successMessage });
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setStatus({ type: 'success' });
       } else if (response.status === 429) {
-        setStatus({ type: 'error', message: data.message || t.CONTACT.form.rateLimitMessage });
+        setStatus({ type: 'error', apiMessage: data.message, messageKey: 'rateLimitMessage' });
       } else {
-        setStatus({ type: 'error', message: data.message || t.CONTACT.form.errorMessage });
+        setStatus({ type: 'error', apiMessage: data.message, messageKey: 'errorMessage' });
       }
     } catch (error) {
       console.error('Contact form submission error:', error);
-      setStatus({ type: 'error', message: t.CONTACT.form.errorMessage });
+      setStatus({ type: 'error', messageKey: 'errorMessage' });
+    }
+  };
+
+  const handleTextareaKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      // Use form's built-in submit which triggers the onSubmit handler
+      e.currentTarget.form?.requestSubmit();
     }
   };
   
@@ -106,67 +119,93 @@ const Contact: React.FC = () => {
             {/* Form Column */}
             <div className="lg:col-span-3">
               <div className="glass-card p-6 md:p-8">
-                <h3 className="text-2xl font-bold text-center mb-8 text-slate-100">{t.CONTACT.form.title}</h3>
-                <form onSubmit={handleSubmit} className="space-y-8">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {/* Name Input */}
-                    <div className="relative">
-                      <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} className={`${baseInputStyles} px-4 pl-11`} placeholder=" " required />
-                      <label htmlFor="name" className="absolute text-slate-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] rtl:origin-[100%] start-11 peer-focus:text-sky-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4">{t.CONTACT.form.nameLabel}</label>
-                      <i className="fas fa-user absolute top-3.5 left-4 text-slate-400 peer-focus:text-sky-400 transition-colors duration-300 pointer-events-none"></i>
-                    </div>
-                    {/* Email Input */}
-                    <div className="relative">
-                      <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} className={`${baseInputStyles} px-4 pl-11`} placeholder=" " required />
-                      <label htmlFor="email" className="absolute text-slate-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] rtl:origin-[100%] start-11 peer-focus:text-sky-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4">{t.CONTACT.form.emailLabel}</label>
-                      <i className="fas fa-envelope absolute top-3.5 left-4 text-slate-400 peer-focus:text-sky-400 transition-colors duration-300 pointer-events-none"></i>
-                    </div>
+                {status.type === 'success' ? (
+                   <div className="text-center py-8 flex flex-col items-center justify-center min-h-[500px] animate-fade-in-up">
+                      <div className="w-20 h-20 rounded-full bg-teal-500/10 flex items-center justify-center mb-6 border-2 border-teal-500/30">
+                          <i className="fas fa-paper-plane text-4xl text-teal-400"></i>
+                      </div>
+                      <h3 className="text-2xl font-bold text-white mb-2">{t.CONTACT.form.successTitle}</h3>
+                      <p className="text-slate-300 mb-8 max-w-xs mx-auto">{t.CONTACT.form.successMessage}</p>
+                      <button
+                          onClick={resetForm}
+                          className="bg-white/5 text-slate-100 font-bold py-3 px-8 rounded-full border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:scale-105"
+                      >
+                          {t.CONTACT.form.sendAnotherButton}
+                      </button>
                   </div>
-                  {/* Subject Select */}
-                  <div className="relative">
-                    <select
-                        id="subject"
-                        name="subject"
-                        value={formData.subject}
-                        onChange={handleChange}
-                        className={`${baseInputStyles} px-4 pl-11 appearance-none cursor-pointer truncate ${!formData.subject ? 'text-slate-400' : 'text-slate-200'}`}
-                        required
-                    >
-                        <option value="" disabled>
-                          {t.CONTACT.form.subjectPlaceholder}
-                        </option>
-                        {t.CONTACT.form.subjectOptions.map((option) => (
-                            <option key={option.value} value={option.label}>
-                                {option.label}
+                ) : (
+                  <>
+                    <h3 className="text-2xl font-bold text-center mb-8 text-slate-100">{t.CONTACT.form.title}</h3>
+                    <form onSubmit={handleSubmit} className="space-y-8">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        {/* Name Input */}
+                        <div className="relative">
+                          <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} className={`${baseInputStyles} px-4 pl-11`} placeholder=" " required />
+                          <label htmlFor="name" className="absolute text-slate-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] rtl:origin-[100%] start-11 peer-focus:text-sky-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4">{t.CONTACT.form.nameLabel}</label>
+                          <i className="fas fa-user absolute top-3.5 left-4 text-slate-400 peer-focus:text-sky-400 transition-colors duration-300 pointer-events-none"></i>
+                        </div>
+                        {/* Email Input */}
+                        <div className="relative">
+                          <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} className={`${baseInputStyles} px-4 pl-11`} placeholder=" " required />
+                          <label htmlFor="email" className="absolute text-slate-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] rtl:origin-[100%] start-11 peer-focus:text-sky-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4">{t.CONTACT.form.emailLabel}</label>
+                          <i className="fas fa-envelope absolute top-3.5 left-4 text-slate-400 peer-focus:text-sky-400 transition-colors duration-300 pointer-events-none"></i>
+                        </div>
+                      </div>
+                      {/* Subject Select */}
+                      <div className="relative">
+                        <select
+                            id="subject"
+                            name="subject"
+                            value={formData.subject}
+                            onChange={handleChange}
+                            className={`${baseInputStyles} px-4 pl-11 appearance-none cursor-pointer truncate ${!formData.subject ? 'text-slate-400' : 'text-slate-200'}`}
+                            required
+                        >
+                            <option value="" disabled>
+                              {t.CONTACT.form.subjectPlaceholder}
                             </option>
-                        ))}
-                    </select>
-                    <i className="fas fa-pen absolute top-3.5 left-4 text-slate-400 peer-focus:text-sky-400 transition-colors duration-300 pointer-events-none"></i>
-                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400">
-                        <i className="fas fa-chevron-down text-xs"></i>
-                    </div>
-                  </div>
-                  {/* Message Input */}
-                  <div className="relative">
-                    <textarea id="message" name="message" value={formData.message} onChange={handleChange} rows={5} className={`${baseInputStyles} px-4 pl-11 pt-3`} placeholder=" " required></textarea>
-                    <label htmlFor="message" className="absolute text-slate-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] rtl:origin-[100%] start-11 peer-focus:text-sky-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4">{t.CONTACT.form.messageLabel}</label>
-                    <i className="fas fa-comment-dots absolute top-4 left-4 text-slate-400 peer-focus:text-sky-400 transition-colors duration-300 pointer-events-none"></i>
-                  </div>
+                            {t.CONTACT.form.subjectOptions.map((option) => (
+                                <option key={option.value} value={option.label}>
+                                    {option.label}
+                                </option>
+                            ))}
+                        </select>
+                        <i className="fas fa-pen absolute top-3.5 left-4 text-slate-400 peer-focus:text-sky-400 transition-colors duration-300 pointer-events-none"></i>
+                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400">
+                            <i className="fas fa-chevron-down text-xs"></i>
+                        </div>
+                      </div>
+                      {/* Message Input */}
+                      <div>
+                        <div className="relative">
+                            <textarea id="message" name="message" value={formData.message} onChange={handleChange} onKeyDown={handleTextareaKeyDown} rows={5} className={`${baseInputStyles} px-4 pl-11 pt-3`} placeholder=" " required></textarea>
+                            <label htmlFor="message" className="absolute text-slate-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] rtl:origin-[100%] start-11 peer-focus:text-sky-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4">{t.CONTACT.form.messageLabel}</label>
+                            <i className="fas fa-comment-dots absolute top-4 left-4 text-slate-400 peer-focus:text-sky-400 transition-colors duration-300 pointer-events-none"></i>
+                        </div>
+                        <p className="text-xs text-slate-500 text-end px-2 mt-2">{t.CONTACT.form.messageHint}</p>
+                      </div>
 
-                  {status.message && (
-                    <div className={`text-center p-3 rounded-lg text-sm ${
-                      status.type === 'success' ? 'bg-teal-500/10 text-teal-300' : 'bg-red-500/10 text-red-400'
-                    }`}>
-                      {status.message}
-                    </div>
-                  )}
+                      {status.type === 'error' && (
+                        <div className="text-center p-3 rounded-lg text-sm bg-red-500/10 text-red-400">
+                          {status.apiMessage || (status.messageKey && t.CONTACT.form[status.messageKey])}
+                        </div>
+                      )}
 
-                  <div className="text-center pt-2">
-                    <button type="submit" disabled={isLoading} className="bg-gradient-to-r from-sky-500 to-teal-600 text-white font-bold py-3 px-10 rounded-full w-full sm:w-auto hover:from-sky-600 hover:to-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-500/20 disabled:opacity-50 disabled:cursor-not-allowed">
-                      {isLoading ? t.CONTACT.form.sendingButton : t.CONTACT.form.sendButton}
-                    </button>
-                  </div>
-                </form>
+                      <div className="text-center pt-2">
+                        <button type="submit" disabled={isLoading} className="bg-gradient-to-r from-sky-500 to-teal-600 text-white font-bold py-3 px-10 rounded-full w-full sm:w-auto hover:from-sky-600 hover:to-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-500/20 disabled:opacity-50 disabled:cursor-not-allowed">
+                           {isLoading ? (
+                              <span className="flex items-center justify-center">
+                                <i className="fas fa-spinner fa-spin me-3"></i>
+                                {t.CONTACT.form.sendingButton}
+                              </span>
+                            ) : (
+                              t.CONTACT.form.sendButton
+                            )}
+                        </button>
+                      </div>
+                    </form>
+                  </>
+                )}
               </div>
             </div>
 

@@ -17,6 +17,15 @@ const LocalizationContext = createContext<LocalizationContextType | undefined>(u
 export const LocalizationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>('en');
 
+  // Detect user's browser language on initial load
+  useEffect(() => {
+    const browserLang = navigator.language;
+    if (browserLang.startsWith('ar')) {
+      setLanguage('ar');
+    }
+    // The default state is 'en', so no 'else' is needed.
+  }, []); // Empty dependency array ensures this runs only once on mount.
+
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';

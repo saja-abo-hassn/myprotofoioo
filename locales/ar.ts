@@ -117,13 +117,14 @@ export const PROJECTS = {
   title: "المشاريع",
   viewProject: "عرض المشروع",
   viewOnGithub: "عرض على GitHub",
+  interactPreview: "اضغط للتفاعل",
 };
 
 export const PROJECTS_DATA = [
   {
     id: "hawaak",
-    title: "API لتطبيق 'هواك'",
-    description: "واجهة خلفية لتطبيق تواصل فوري؛ دردشة Live باستخدام WebSockets، مصادقة، وقاعدة بيانات قابلة للتوسع (PostgreSQL).",
+    title: "موقع هواك بيوتي",
+    description: "مشروع فريلانس لموقع تجارة إلكترونية متخصص في مستحضرات التجميل، يتميز بتجربة مستخدم سلسة وتكامل آمن للدفع، تم بناؤه باستخدام Node.js و MongoDB.",
   },
   {
     id: "megatop",
@@ -150,10 +151,6 @@ export const PROJECTS_DATA = [
 export const ARTICLES = {
   title: "المقالات",
   readMore: "اقرأ على LinkedIn",
-  summarize: "تلخيص بالذكاء الاصطناعي ✨",
-  summaryTitle: "ملخص AI",
-  summarizing: "جاري التلخيص...",
-  close: "إغلاق",
 };
 
 export const ARTICLES_DATA = [
@@ -210,6 +207,7 @@ export const CONTACT = {
     emailPlaceholder: "مثلاً: john.doe@example.com",
     subjectPlaceholder: "اختر الموضوع...",
     messagePlaceholder: "اكتب رسالتك هنا...",
+    messageHint: "نصيحة: اضغط Ctrl + Enter للإرسال",
     subjectOptions: [
       { value: "build-backend", label: "بناء خدمة Back-end" },
       { value: "free-consultation", label: "استشارة مجانية" },
@@ -218,7 +216,9 @@ export const CONTACT = {
     ],
     sendButton: "إرسال الرسالة",
     sendingButton: "جاري الإرسال...",
-    successMessage: "شكراً لك! تم إرسال رسالتك بنجاح.",
+    successTitle: "تم إرسال الرسالة!",
+    successMessage: "شكراً لك على تواصلك! لقد استلمت رسالتك، وسأعود إليك في أقرب فرصة.",
+    sendAnotherButton: "إرسال رسالة أخرى",
     errorMessage: "عذراً! حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقاً.",
     rateLimitMessage: "لقد أرسلت الكثير من الرسائل. يرجى الانتظار بضع دقائق قبل المحاولة مرة أخرى."
   }
