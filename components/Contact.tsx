@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useLocalization } from '../hooks/useLocalization';
-import CVModal from './CVModal';
 
 const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
     <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-12 text-center relative">
@@ -31,10 +30,13 @@ const SocialLink: React.FC<{href: string, icon: string, label: string}> = ({href
     </a>
 )
 
-const Contact: React.FC = () => {
+interface ContactProps {
+  onOpenCvModal: () => void;
+}
+
+const Contact: React.FC<ContactProps> = ({ onOpenCvModal }) => {
   const { t } = useLocalization();
   const [copySuccess, setCopySuccess] = useState('');
-  const [isCvModalOpen, setIsCvModalOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -244,7 +246,7 @@ const Contact: React.FC = () => {
 
               <div className="mt-6 text-center">
                   <button 
-                    onClick={() => setIsCvModalOpen(true)}
+                    onClick={onOpenCvModal}
                     className="block w-full bg-transparent text-sky-400 font-bold py-3 px-8 rounded-full border-2 border-sky-400 hover:bg-sky-400/10 transition-all duration-300 transform hover:scale-105"
                   >
                   {t.CONTACT.viewCV}
@@ -256,7 +258,6 @@ const Contact: React.FC = () => {
           </div>
         </div>
       </section>
-      {isCvModalOpen && <CVModal isOpen={isCvModalOpen} onClose={() => setIsCvModalOpen(false)} />}
     </>
   );
 };

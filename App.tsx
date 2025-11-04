@@ -10,6 +10,7 @@ import ScrollToTopButton from './components/ScrollToTopButton';
 import { useOfflineStatus } from './hooks/useOfflineStatus';
 import OfflineGame from './components/OfflineGame';
 import Articles from './components/Articles';
+import CVModal from './components/CVModal';
 
 const AnimatedBackground: React.FC = () => (
   <div className="animated-background" aria-hidden="true">
@@ -86,6 +87,7 @@ const ScrollProgressBar: React.FC = () => {
 const App: React.FC = () => {
   const isOffline = useOfflineStatus();
   useScrollAnimate(isOffline);
+  const [isCvModalOpen, setIsCvModalOpen] = useState(false);
 
   return (
     <div className="bg-slate-950 text-slate-50 leading-relaxed selection:bg-teal-500/30 selection:text-white">
@@ -95,17 +97,18 @@ const App: React.FC = () => {
       ) : (
         <>
           <ScrollProgressBar />
-          <Header />
+          <Header isModalOpen={isCvModalOpen} />
           <main className="container mx-auto px-6 relative z-10">
             <Hero />
             <About />
             <Projects />
             <Articles />
-            <Contact />
+            <Contact onOpenCvModal={() => setIsCvModalOpen(true)} />
           </main>
           <Footer />
           <AIChatWidget />
           <ScrollToTopButton />
+          {isCvModalOpen && <CVModal isOpen={isCvModalOpen} onClose={() => setIsCvModalOpen(false)} />}
         </>
       )}
     </div>

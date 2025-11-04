@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useLocalization } from '../hooks/useLocalization';
 
-const Header: React.FC = () => {
+interface HeaderProps {
+  isModalOpen: boolean;
+}
+
+const Header: React.FC<HeaderProps> = ({ isModalOpen }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { language, setLanguage, t } = useLocalization();
 
@@ -53,7 +57,7 @@ const Header: React.FC = () => {
   return (
     <>
       <header 
-        className="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-slate-950/60 backdrop-blur-xl border-b border-white/10"
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-slate-950/60 backdrop-blur-xl border-b border-white/10 ${isModalOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
