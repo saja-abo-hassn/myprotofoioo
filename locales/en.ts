@@ -274,4 +274,7 @@ export const CV_MODAL = {
   arabicLevel: "Native",
   english: "English",
   englishLevel: "Upper Intermediate",
+  digitalCVTab: "Digital CV",
+  pdfPreviewTab: "PDF Preview",
+  pdfPreviewTitle: "Izzedeen Alfarra CV PDF Preview",
 };

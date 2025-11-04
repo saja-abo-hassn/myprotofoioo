@@ -272,4 +272,7 @@ export const CV_MODAL = {
   arabicLevel: "اللغة الأم",
   english: "الإنجليزية",
   englishLevel: "متقدم",
+  digitalCVTab: "السيرة الرقمية",
+  pdfPreviewTab: "معاينة PDF",
+  pdfPreviewTitle: "معاينة السيرة الذاتية لـ عز الدين الفرا",
 };
