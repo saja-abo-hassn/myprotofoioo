@@ -196,7 +196,7 @@ export const CONTACT = {
   phone: "Phone",
   location: "Location",
   followMe: "Follow Me",
-  viewCV: "View Digital CV",
+  viewCV: "View CV",
   downloadCV: "Download PDF",
   emailCopied: "Email copied!",
   form: {
@@ -267,14 +267,5 @@ export const PROJECT_GENERATOR = {
 };
 
 export const CV_MODAL = {
-  professionalSummary: "Professional Summary",
-  languages: "Languages",
-  projects: "Projects",
-  arabic: "Arabic",
-  arabicLevel: "Native",
-  english: "English",
-  englishLevel: "Upper Intermediate",
-  digitalCVTab: "Digital CV",
-  pdfPreviewTab: "PDF Preview",
   pdfPreviewTitle: "Izzedeen Alfarra CV PDF Preview",
 };

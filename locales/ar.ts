@@ -194,7 +194,7 @@ export const CONTACT = {
   phone: "الهاتف",
   location: "الموقع",
   followMe: "تابعني",
-  viewCV: "عرض السيرة",
+  viewCV: "عرض السيرة الذاتية",
   downloadCV: "تحميل PDF",
   emailCopied: "نسخت الإيميل ✅",
   form: {
@@ -265,14 +265,5 @@ export const PROJECT_GENERATOR = {
 };
 
 export const CV_MODAL = {
-  professionalSummary: "الملخص المهني",
-  languages: "اللغات",
-  projects: "المشاريع",
-  arabic: "العربية",
-  arabicLevel: "اللغة الأم",
-  english: "الإنجليزية",
-  englishLevel: "متقدم",
-  digitalCVTab: "السيرة الرقمية",
-  pdfPreviewTab: "معاينة PDF",
   pdfPreviewTitle: "معاينة السيرة الذاتية لـ عز الدين الفرا",
 };
