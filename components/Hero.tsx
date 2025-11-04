@@ -25,7 +25,7 @@ const Hero: React.FC = () => {
                     src="https://res.cloudinary.com/da7it6zox/image/upload/w_448,h_448,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png"
                     srcSet="https://res.cloudinary.com/da7it6zox/image/upload/w_384,h_384,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png 384w, https://res.cloudinary.com/da7it6zox/image/upload/w_448,h_448,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png 448w"
                     sizes="(max-width: 767px) 192px, 224px"
-                    alt="Izzedeen Alfarra Profile" 
+                    alt="Profile photo of Izzedeen Alfarra, Backend Developer." 
                     className="w-full h-full object-cover" 
                     width="224"
                     height="224"
