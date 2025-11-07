@@ -29,18 +29,21 @@ const TechIcon: React.FC<{ tech: string }> = ({ tech }) => {
 };
 
 const ProjectCard: React.FC<{
+    id: string;
     title: string;
     description:string;
     technologies: string[];
     link?: string;
     previewImage?: string;
-  }> = ({ title, description, technologies, link, previewImage }) => {
+  }> = ({ id, title, description, technologies, link, previewImage }) => {
   const { t } = useLocalization();
   const [isIframeActive, setIsIframeActive] = useState(false);
   const isGitHubLink = link && link.includes('github.com');
   const hasLivePreview = link && !isGitHubLink;
   const cardRef = useRef<HTMLDivElement>(null);
   const [isDesktop, setIsDesktop] = useState(false);
+  const [copySuccess, setCopySuccess] = useState('');
+  const [isSharing, setIsSharing] = useState(false);
 
   useEffect(() => {
     setIsDesktop(window.matchMedia('(pointer: fine)').matches);
@@ -59,8 +62,42 @@ const ProjectCard: React.FC<{
     cardRef.current.style.transform = 'perspective(1000px) rotateY(0) rotateX(0) scale3d(1, 1, 1)';
   };
   
+  const handleShare = async () => {
+    if (isSharing) return;
+
+    const shareUrl = `https://itsizzedeen.netlify.app/#project-${id}`;
+    const shareData = {
+        title: title,
+        url: shareUrl,
+    };
+    
+    setIsSharing(true);
+
+    if (navigator.share) {
+        try {
+            await navigator.share(shareData);
+        } catch (err: any) {
+            if (err.name !== 'AbortError') {
+              console.error("Error sharing:", err);
+            }
+        } finally {
+            setIsSharing(false);
+        }
+    } else {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+            setCopySuccess(t.PROJECTS.linkCopied);
+            setTimeout(() => setCopySuccess(''), 2000);
+        }, (err) => {
+            console.error('Could not copy link: ', err);
+        }).finally(() => {
+            setIsSharing(false);
+        });
+    }
+  };
+  
   return (
     <div 
+      id={`project-${id}`}
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -115,13 +152,28 @@ const ProjectCard: React.FC<{
              </div>
           ))}
         </div>
-        <div className="mt-auto pt-4">
+        <div className="mt-auto pt-4 flex items-center justify-between">
             {link && (
-            <a href={link} target="_blank" rel="noopener noreferrer" className="text-sky-400 font-semibold hover:text-sky-300 transition-colors duration-300 group inline-flex items-center">
-                {isGitHubLink ? t.PROJECTS.viewOnGithub : t.PROJECTS.viewProject}
-                <i className={`ms-2 transition-transform transform group-hover:translate-x-1 ${isGitHubLink ? 'fab fa-github' : 'fas fa-external-link-alt'}`}></i>
-            </a>
+              <a href={link} target="_blank" rel="noopener noreferrer" className="text-sky-400 font-semibold hover:text-sky-300 transition-colors duration-300 group inline-flex items-center">
+                  {isGitHubLink ? t.PROJECTS.viewOnGithub : t.PROJECTS.viewProject}
+                  <i className={`ms-2 transition-transform transform group-hover:translate-x-1 ${isGitHubLink ? 'fab fa-github' : 'fas fa-external-link-alt'}`}></i>
+              </a>
             )}
+            <div className="relative">
+                <button 
+                  onClick={handleShare} 
+                  disabled={isSharing}
+                  className="text-slate-400 hover:text-sky-400 transition-colors duration-300 inline-flex items-center gap-2 font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    <i className={`fas w-4 text-center ${isSharing ? 'fa-spinner fa-spin' : 'fa-share-alt'}`}></i>
+                    {t.PROJECTS.share}
+                </button>
+                {copySuccess && (
+                  <div className="absolute bottom-full right-0 mb-2 px-3 py-1.5 text-xs font-semibold text-white bg-slate-800 rounded-md shadow-lg whitespace-nowrap animate-fade-in-up">
+                      {copySuccess}
+                  </div>
+                )}
+            </div>
         </div>
       </div>
     </div>
@@ -149,6 +201,7 @@ const Projects: React.FC = () => {
           {localizedProjects.map((project) => (
             <ProjectCard 
               key={project.id}
+              id={project.id}
               title={project.title}
               description={project.description}
               technologies={project.technologies}

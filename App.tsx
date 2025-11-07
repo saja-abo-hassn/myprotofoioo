@@ -91,9 +91,9 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const hash = window.location.hash;
-    // Check if the hash is for an article
-    if (hash && hash.startsWith('#article-')) {
-      // A brief delay ensures that the article components have rendered.
+    // Check if the hash is for an article or a project
+    if (hash && (hash.startsWith('#article-') || hash.startsWith('#project-'))) {
+      // A brief delay ensures that the components have rendered.
       setTimeout(() => {
         // The ID in the hash includes '#', so we remove it with substring(1)
         const element = document.getElementById(hash.substring(1));
@@ -102,9 +102,9 @@ const App: React.FC = () => {
           element.scrollIntoView({ behavior: 'smooth', block: 'center' });
           
           // Add a temporary highlight effect for better user feedback
-          element.classList.add('highlight-article');
+          element.classList.add('highlight-item');
           setTimeout(() => {
-            element.classList.remove('highlight-article');
+            element.classList.remove('highlight-item');
           }, 2500); // The highlight lasts for 2.5 seconds
         }
       }, 500); // 500ms delay

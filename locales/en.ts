@@ -120,6 +120,8 @@ export const PROJECTS = {
   viewProject: "View Project",
   viewOnGithub: "View on GitHub",
   interactPreview: "Click to Interact",
+  share: "Share",
+  linkCopied: "Link Copied!",
 };
 
 export const PROJECTS_DATA = [
