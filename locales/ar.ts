@@ -268,4 +268,5 @@ export const PROJECT_GENERATOR = {
 
 export const CV_MODAL = {
   pdfPreviewTitle: "معاينة السيرة الذاتية لـ عز الدين الفرا",
+  loading: "جاري تحميل السيرة الذاتية...",
 };

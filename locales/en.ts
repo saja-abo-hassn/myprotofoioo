@@ -270,4 +270,5 @@ export const PROJECT_GENERATOR = {
 
 export const CV_MODAL = {
   pdfPreviewTitle: "Izzedeen Alfarra CV PDF Preview",
+  loading: "Loading CV...",
 };

@@ -14,17 +14,22 @@ interface LocalizationContextType {
 
 const LocalizationContext = createContext<LocalizationContextType | undefined>(undefined);
 
-export const LocalizationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguage] = useState<Language>('en');
-
-  // Detect user's browser language on initial load
-  useEffect(() => {
+// Determines the initial language synchronously to prevent a layout flicker
+// on browsers with a non-default language preference (e.g., Arabic).
+const getInitialLanguage = (): Language => {
+  // Check for SSR safety, although this app is client-side rendered.
+  if (typeof window !== 'undefined' && navigator.language) {
     const browserLang = navigator.language;
     if (browserLang.startsWith('ar')) {
-      setLanguage('ar');
+      return 'ar';
     }
-    // The default state is 'en', so no 'else' is needed.
-  }, []); // Empty dependency array ensures this runs only once on mount.
+  }
+  return 'en';
+};
+
+export const LocalizationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  // Initialize state with the correct language from the start.
+  const [language, setLanguage] = useState<Language>(getInitialLanguage);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -37,8 +42,7 @@ export const LocalizationProvider: React.FC<{ children: React.ReactNode }> = ({ 
     t: translations[language],
   }), [language]);
 
-  // JSX syntax is not supported in files with a .ts extension, causing TypeScript to misinterpret it as operators.
-  // Replaced JSX with React.createElement to prevent parsing errors.
+  // Using React.createElement as per existing file style to avoid JSX in a .ts file.
   return React.createElement(LocalizationContext.Provider, { value: value }, children);
 };
 

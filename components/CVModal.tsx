@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocalization } from '../hooks/useLocalization';
 
 interface CVModalProps {
@@ -8,6 +8,7 @@ interface CVModalProps {
 
 const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
   const { t } = useLocalization();
+  const [isPdfLoading, setIsPdfLoading] = useState(true);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -19,6 +20,8 @@ const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
     if (isOpen) {
       document.addEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'hidden';
+      // Reset loading state each time the modal opens
+      setIsPdfLoading(true);
     }
 
     return () => {
@@ -64,12 +67,19 @@ const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
           </button>
         </header>
 
-        <main className="flex-1 bg-slate-900 overflow-auto">
+        <main className="flex-1 bg-slate-900 overflow-auto relative">
+                 {isPdfLoading && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-slate-400 bg-slate-900 z-10">
+                        <i className="fas fa-spinner fa-spin text-4xl mb-4 text-sky-400"></i>
+                        <p>{t.CV_MODAL.loading}</p>
+                    </div>
+                 )}
                  <iframe 
                     src="https://drive.google.com/file/d/1Q62e1fiW8rlIoHNzHuB-pK2Dw2OwMaZm/preview"
-                    className="w-full h-full border-0"
+                    className={`w-full h-full border-0 transition-opacity duration-300 ${isPdfLoading ? 'opacity-0' : 'opacity-100'}`}
                     title={t.CV_MODAL.pdfPreviewTitle}
                     aria-label={t.CV_MODAL.pdfPreviewTitle}
+                    onLoad={() => setIsPdfLoading(false)}
                  ></iframe>
         </main>
 
