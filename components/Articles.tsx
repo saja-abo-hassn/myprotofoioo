@@ -24,10 +24,9 @@ const ArticleCard: React.FC<{
     const handleShare = async () => {
         if (isSharing) return;
 
-        const shareUrl = `${window.location.origin}${window.location.pathname}#article-${id}`;
+        const shareUrl = `https://itsizzedeen.netlify.app/#article-${id}`;
         const shareData = {
             title: title,
-            text: summary,
             url: shareUrl,
         };
         
