@@ -28,6 +28,5 @@ export interface Project {
 export interface Article {
   id: string;
   link: string;
-  image: string;
   date: string;
 }

@@ -151,6 +151,8 @@ export const PROJECTS_DATA = [
 export const ARTICLES = {
   title: "المقالات",
   readMore: "اقرأ على LinkedIn",
+  share: "مشاركة",
+  linkCopied: "تم نسخ الرابط!",
 };
 
 export const ARTICLES_DATA = [

@@ -89,6 +89,29 @@ const App: React.FC = () => {
   useScrollAnimate(isOffline);
   const [isCvModalOpen, setIsCvModalOpen] = useState(false);
 
+  useEffect(() => {
+    const hash = window.location.hash;
+    // Check if the hash is for an article
+    if (hash && hash.startsWith('#article-')) {
+      // A brief delay ensures that the article components have rendered.
+      setTimeout(() => {
+        // The ID in the hash includes '#', so we remove it with substring(1)
+        const element = document.getElementById(hash.substring(1));
+        if (element) {
+          // Scroll to the element with a smooth behavior and center it in the view
+          element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          
+          // Add a temporary highlight effect for better user feedback
+          element.classList.add('highlight-article');
+          setTimeout(() => {
+            element.classList.remove('highlight-article');
+          }, 2500); // The highlight lasts for 2.5 seconds
+        }
+      }, 500); // 500ms delay
+    }
+  }, []); // Empty dependency array means this runs once on mount
+
+
   return (
     <div className="bg-slate-950 text-slate-50 leading-relaxed selection:bg-teal-500/30 selection:text-white">
       <AnimatedBackground />
