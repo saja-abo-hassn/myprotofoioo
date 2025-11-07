@@ -43,29 +43,43 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
+  // We only want to handle GET requests and ignore API calls
   if (event.request.method !== 'GET' || event.request.url.includes('generativelanguage.googleapis.com')) {
     return;
   }
 
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
+      // Try to get the response from the cache
       const cachedResponse = await cache.match(event.request);
       if (cachedResponse) {
         return cachedResponse;
       }
 
+      // If it's not in the cache, try to fetch it from the network
       try {
         const networkResponse = await fetch(event.request);
+        // If the fetch is successful, clone it and store it in the cache
         if (networkResponse && networkResponse.status === 200) {
-            // Cache the new response for future offline use
             await cache.put(event.request, networkResponse.clone());
         }
         return networkResponse;
       } catch (error) {
-        console.error('Fetch failed; returning offline page instead.', error);
-        // Optional: return a fallback offline page if a specific page isn't cached
-        // const offlineFallback = await cache.match('/offline.html');
-        // if (offlineFallback) return offlineFallback;
+        // If the network fetch fails (e.g., offline)
+        console.error('Fetch failed; returning offline fallback.', error);
+        
+        // For navigation requests, serve the main index.html from cache
+        if (event.request.mode === 'navigate') {
+          // We use '/' because it was cached during installation
+          const fallbackResponse = await cache.match('/');
+          if (fallbackResponse) {
+            return fallbackResponse;
+          }
+        }
+        
+        // For other failed requests (images, etc.), they will fail, 
+        // which is okay if they are not critical for the app shell.
+        // The browser will show a broken image icon, for example.
       }
     })
   );
