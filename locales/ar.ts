@@ -1,3 +1,5 @@
+
+
 import type { Skill, Experience, Education } from '../types';
 
 export const NAV_LINKS = {
@@ -269,25 +271,24 @@ export const AI_CHAT = {
   },
 };
 
-// FIX: Add translations for the Project Idea Generator component.
+export const CV_MODAL = {
+  pdfPreviewTitle: "معاينة السيرة الذاتية لـ عز الدين الفرا",
+  loading: "جاري تحميل السيرة الذاتية...",
+};
+
 export const PROJECT_GENERATOR = {
-  title: "محتاج أفكار لمشاريع؟",
-  subtitle: "اختر التقنيات ومستوى الصعوبة اللي تفضلهم، ودع الذكاء الاصطناعي يقترح عليك فكرة مشروع مخصصة.",
-  techLabel: "١. اختر التقنيات",
-  difficultyLabel: "٢. حدد مستوى الصعوبة",
-  buttonText: "اقترح فكرة ✨",
-  generatingText: "جاري التوليد...",
-  ideaTitle: "فكرة مشروعك المقترحة",
-  errorSelectTech: "الرجاء اختيار تقنية واحدة على الأقل.",
-  errorGeneration: "عذراً، حدث خطأ أثناء توليد الفكرة. الرجاء المحاولة مرة أخرى.",
+  title: "مولد أفكار مشاريع بالذكاء الاصطناعي",
+  subtitle: "محتار شو تبني؟ خلي الذكاء الاصطناعي يقترح عليك فكرة مشروع مميزة بناءً على تقنياتك.",
+  techLabel: "اختر التقنيات",
+  difficultyLabel: "اختر المستوى",
   difficulties: {
     beginner: "مبتدئ",
     intermediate: "متوسط",
     advanced: "متقدم",
   },
-};
-
-export const CV_MODAL = {
-  pdfPreviewTitle: "معاينة السيرة الذاتية لـ عز الدين الفرا",
-  loading: "جاري تحميل السيرة الذاتية...",
+  buttonText: "اقترح فكرة",
+  generatingText: "جاري التفكير...",
+  ideaTitle: "فكرة مشروعك",
+  errorSelectTech: "الرجاء اختيار تقنية واحدة على الأقل.",
+  errorGeneration: "فشل في توليد الفكرة. حاول مرة أخرى.",
 };

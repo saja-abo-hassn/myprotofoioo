@@ -1,3 +1,4 @@
+
 import { GoogleGenAI, Chat } from "@google/genai";
 import * as en from '../locales/en';
 import * as ar from '../locales/ar';
@@ -149,54 +150,36 @@ export const summarizeArticle = async (content: string, language: 'en' | 'ar'): 
       model: 'gemini-2.5-flash',
       contents: prompt,
     });
-    return response.text;
+    return response.text || (language === 'ar' ? 'لم يتم العثور على ملخص.' : 'No summary generated.');
   } catch (error) {
     console.error("Error summarizing article:", error);
     throw new Error("Failed to summarize article.");
   }
 };
 
-// FIX: Add and export the `generateProjectIdea` function to be used by the ProjectIdeaGenerator component.
-export const generateProjectIdea = async (
-  technologies: string[],
-  difficulty: string,
-  language: 'en' | 'ar'
-): Promise<string> => {
-  initializeAi();
-  if (!ai) {
-    throw new Error("Gemini AI not initialized. API key might be missing.");
-  }
+export const generateProjectIdea = async (technologies: string[], difficulty: string, language: 'en' | 'ar'): Promise<string> => {
+    initializeAi();
+    if (!ai) {
+        throw new Error("Gemini AI not initialized. API key might be missing.");
+    }
 
-  const techList = technologies.join(', ');
+    const techList = technologies.join(', ');
+    const prompt = language === 'ar'
+        ? `أنت خبير في توجيه المطورين. اقترح فكرة مشروع برمجي بمستوى ${difficulty} باستخدام التقنيات التالية: ${techList}. 
+           اشرح الفكرة بوضوح، واذكر الميزات الأساسية، ولماذا يعتبر هذا المشروع جيداً لإضافته لمعرض الأعمال (Portfolio).
+           استخدم تنسيق Markdown للعرض بشكل جميل.`
+        : `You are a developer mentor. Suggest a ${difficulty} level coding project idea using the following technologies: ${techList}.
+           Explain the idea clearly, list key features, and explain why this project is good for a portfolio.
+           Use Markdown formatting.`;
 
-  const prompt = language === 'ar'
-    ? `اقترح فكرة مشروع للمطورين بمستوى "${difficulty}" باستخدام التقنيات التالية: ${techList}.
-    يجب أن يتضمن الاقتراح:
-    - **اسم المشروع**: اسم إبداعي.
-    - **الوصف**: شرح موجز للمشروع.
-    - **الميزات الأساسية**: قائمة بأهم 3-5 ميزات.
-    - **التحديات المحتملة**: ذكر تحدي أو اثنين للمساعدة في التعلم.
-    - **خطوات إضافية (Bonus)**: ميزة إضافية لتوسيع المشروع.
-    
-    استخدم تنسيق الماركدوان.`
-    : `Generate a project idea for a developer with "${difficulty}" level skills, using the following technologies: ${techList}.
-    The idea should include:
-    - **Project Name**: A creative name.
-    - **Description**: A brief explanation of the project.
-    - **Core Features**: A list of 3-5 key features.
-    - **Potential Challenges**: Mention one or two challenges to help with learning.
-    - **Bonus Steps**: An extra feature to extend the project.
-    
-    Use markdown for formatting.`;
-
-  try {
-    const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
-      contents: prompt,
-    });
-    return response.text;
-  } catch (error) {
-    console.error("Error generating project idea:", error);
-    throw new Error("Failed to generate project idea.");
-  }
+    try {
+        const response = await ai.models.generateContent({
+            model: 'gemini-2.5-flash',
+            contents: prompt,
+        });
+        return response.text || (language === 'ar' ? 'لم يتم توليد فكرة.' : 'No idea generated.');
+    } catch (error) {
+        console.error("Error generating project idea:", error);
+        throw new Error("Failed to generate project idea.");
+    }
 };

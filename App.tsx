@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -122,12 +123,12 @@ const App: React.FC = () => {
         <>
           <ScrollProgressBar />
           <Header isModalOpen={isCvModalOpen} />
-          <main className="container mx-auto px-6 relative z-10">
+          <main className="container mx-auto px-6 relative z-10 flex flex-col gap-12 lg:gap-24">
             <Hero />
             <About />
             <Projects />
-            <Articles />
             <Videos />
+            <Articles />
             <Contact onOpenCvModal={() => setIsCvModalOpen(true)} />
           </main>
           <Footer />
