@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { VIDEOS_DATA } from '../constants';
 import { useLocalization } from '../hooks/useLocalization';
 
@@ -16,15 +16,17 @@ const VideoCard: React.FC<{
     description: string;
     youtubeId: string;
 }> = ({ id, title, description, youtubeId }) => {
+    const [isPlaying, setIsPlaying] = useState(false);
     
     // We use the exact embed code structure provided, injected as raw HTML
     // to ensure 'referrerpolicy' and 'allow' attributes are respected exactly 
     // without React's prop sanitization interfering.
+    // Added 'autoplay=1' so the video starts immediately after the user clicks the facade.
     const embedHtml = `
       <iframe 
         width="100%" 
         height="100%" 
-        src="https://www.youtube.com/embed/${youtubeId}" 
+        src="https://www.youtube.com/embed/${youtubeId}?autoplay=1" 
         title="${title}" 
         frameborder="0" 
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
@@ -47,10 +49,36 @@ const VideoCard: React.FC<{
             </div>
             
             {/* Video Container */}
-            <div 
-                className="relative aspect-video w-full bg-black border-b border-slate-800/50"
-                dangerouslySetInnerHTML={{ __html: embedHtml }}
-            />
+            <div className="relative aspect-video w-full bg-slate-950 border-b border-slate-800/50 group/video">
+                {!isPlaying ? (
+                    <button 
+                        onClick={() => setIsPlaying(true)}
+                        className="absolute inset-0 w-full h-full group/play focus:outline-none cursor-pointer"
+                        aria-label={`Play video: ${title}`}
+                    >
+                        {/* Thumbnail Image */}
+                        <img 
+                            src={`https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`}
+                            alt={title}
+                            className="w-full h-full object-cover opacity-80 group-hover/play:opacity-100 transition-opacity duration-300"
+                            loading="lazy"
+                        />
+                        
+                        {/* Play Button Overlay */}
+                        <div className="absolute inset-0 flex items-center justify-center">
+                            <div className="w-16 h-16 bg-[#FF0000] rounded-full flex items-center justify-center shadow-2xl group-hover/play:scale-110 transition-transform duration-300 ring-4 ring-white/10">
+                                <i className="fas fa-play text-white text-xl ml-1"></i>
+                            </div>
+                        </div>
+                    </button>
+                ) : (
+                    <div 
+                        className="w-full h-full animate-fade-in-up"
+                        style={{ animationDuration: '300ms' }}
+                        dangerouslySetInnerHTML={{ __html: embedHtml }}
+                    />
+                )}
+            </div>
             
             <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-bold text-slate-100 mb-3 group-hover:text-sky-400 transition-colors">{title}</h3>
