@@ -5,6 +5,7 @@ export const NAV_LINKS = {
   about: "About",
   projects: "Projects",
   articles: "Articles",
+  videos: "Videos",
   contact: "Contact",
 };
 
@@ -190,6 +191,24 @@ export const ARTICLES_DATA = [
     image: "https://media.licdn.com/dms/image/v2/D4D22AQFgIDtOyf100w/feedshare-shrink_1280/B4DZnH0K2vHsAs-/0/1759993967024?e=1763596800&v=beta&t=qBjSsbpdDjg9J4CnMDoBJWEezJA1ESu0OoDCG2_wm5Q",
     summary: "A quick look at TypeScript's useful 'Pick' and 'Omit' utility types. Learn how to easily create new types by including or excluding properties from an existing one.",
   },
+];
+
+export const VIDEOS = {
+  title: "My Videos",
+  viewChannel: "View My Channel",
+};
+
+export const VIDEOS_DATA = [
+  {
+    id: "linkedin-guide",
+    title: "LinkedIn Guide for Students",
+    description: "A comprehensive video explaining how students can optimize their LinkedIn profiles to land opportunities.",
+  },
+  {
+    id: "github-guide",
+    title: "GitHub Guide for Students",
+    description: "Learn how to use GitHub effectively as a student to showcase your projects and collaborate with others.",
+  }
 ];
 
 export const CONTACT = {

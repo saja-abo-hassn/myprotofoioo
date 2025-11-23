@@ -5,6 +5,7 @@ export const NAV_LINKS = {
   about: "عني",
   projects: "المشاريع",
   articles: "المقالات",
+  videos: "الفيديوهات",
   contact: "تواصل",
 };
 
@@ -188,6 +189,24 @@ export const ARTICLES_DATA = [
     image: "https://media.licdn.com/dms/image/v2/D4D22AQFgIDtOyf100w/feedshare-shrink_1280/B4DZnH0K2vHsAs-/0/1759993967024?e=1763596800&v=beta&t=qBjSsbpdDjg9J4CnMDoBJWEezJA1ESu0OoDCG2_wm5Q",
     summary: "أمثلة عملية لإنشاء أنواع جديدة من أنواع موجودة بطريقة بسيطة وذكية.",
   },
+];
+
+export const VIDEOS = {
+  title: "فيديوهاتي",
+  viewChannel: "شاهد قناتي",
+};
+
+export const VIDEOS_DATA = [
+  {
+    id: "linkedin-guide",
+    title: "شرح LinkedIn للطلاب والخريجين",
+    description: "فيديو شامل بيشرح للطلاب كيف يضبطوا بروفايل لينكدإن ويستفيدوا منه للحصول على فرص.",
+  },
+  {
+    id: "github-guide",
+    title: "شرح GitHub للطلاب",
+    description: "تعرف كيف تستخدم GitHub عشان تعرض مشاريعك وتبني معرض أعمال قوي.",
+  }
 ];
 
 export const CONTACT = {

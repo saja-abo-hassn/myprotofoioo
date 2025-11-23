@@ -10,6 +10,7 @@ import ScrollToTopButton from './components/ScrollToTopButton';
 import { useOfflineStatus } from './hooks/useOfflineStatus';
 import OfflineGame from './components/OfflineGame';
 import Articles from './components/Articles';
+import Videos from './components/Videos';
 import CVModal from './components/CVModal';
 
 const AnimatedBackground: React.FC = () => (
@@ -91,8 +92,8 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const hash = window.location.hash;
-    // Check if the hash is for an article or a project
-    if (hash && (hash.startsWith('#article-') || hash.startsWith('#project-'))) {
+    // Check if the hash is for an article, project, or video
+    if (hash && (hash.startsWith('#article-') || hash.startsWith('#project-') || hash.startsWith('#videos'))) {
       // A brief delay ensures that the components have rendered.
       setTimeout(() => {
         // The ID in the hash includes '#', so we remove it with substring(1)
@@ -126,6 +127,7 @@ const App: React.FC = () => {
             <About />
             <Projects />
             <Articles />
+            <Videos />
             <Contact onOpenCvModal={() => setIsCvModalOpen(true)} />
           </main>
           <Footer />

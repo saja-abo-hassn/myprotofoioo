@@ -29,4 +29,10 @@ export interface Article {
   id: string;
   link: string;
   date: string;
+  image: string;
+}
+
+export interface Video {
+  id: string;
+  youtubeId: string;
 }

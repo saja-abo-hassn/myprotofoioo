@@ -20,6 +20,7 @@ const Header: React.FC<HeaderProps> = ({ isModalOpen }) => {
     { id: 'about', label: t.NAV_LINKS.about },
     { id: 'projects', label: t.NAV_LINKS.projects },
     { id: 'articles', label: t.NAV_LINKS.articles },
+    { id: 'videos', label: t.NAV_LINKS.videos },
     { id: 'contact', label: t.NAV_LINKS.contact },
   ];
 

@@ -109,7 +109,6 @@ const Articles: React.FC = () => {
             ...a,
             title: translated?.title || '',
             summary: translated?.summary || '',
-            image: translated?.image || '',
         };
     });
 
