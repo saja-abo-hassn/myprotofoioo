@@ -8,6 +8,8 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ isModalOpen }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState('home');
   const { language, setLanguage, t } = useLocalization();
 
   const navItems = [
@@ -21,11 +23,37 @@ const Header: React.FC<HeaderProps> = ({ isModalOpen }) => {
 
   useEffect(() => {
     const handleScroll = () => {
+      // 1. Navbar Background Logic
       setScrolled(window.scrollY > 50);
+
+      // 2. Scroll Progress Bar Logic
+      const totalScroll = document.documentElement.scrollTop;
+      const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = windowHeight === 0 ? 0 : totalScroll / windowHeight;
+      setScrollProgress(progress);
+
+      // 3. Active Section Logic (Scroll Spy)
+      // Determine which section is currently active based on viewport position
+      const offset = 150; // Offset to consider header height
+      let currentSection = 'home';
+      
+      for (const item of navItems) {
+        const element = document.getElementById(item.id);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          // If the top of the section is close to the top of the viewport
+          if (rect.top <= offset && rect.bottom >= offset) {
+            currentSection = item.id;
+          }
+        }
+      }
+      setActiveSection(currentSection);
     };
+
     window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Check initially
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [navItems]);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -51,7 +79,7 @@ const Header: React.FC<HeaderProps> = ({ isModalOpen }) => {
           scrolled || isOpen ? 'bg-slate-950/80 backdrop-blur-xl border-b border-white/5 py-3' : 'bg-transparent py-5'
         } ${isModalOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
       >
-        <div className="container mx-auto px-6 flex justify-between items-center">
+        <div className="container mx-auto px-6 flex justify-between items-center relative">
           
           {/* Logo */}
           <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home'); }} className="relative z-50">
@@ -68,10 +96,17 @@ const Header: React.FC<HeaderProps> = ({ isModalOpen }) => {
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={(e) => { e.preventDefault(); scrollToSection(item.id); }}
-                  className="text-sm font-medium text-slate-400 hover:text-white transition-colors relative group py-1"
+                  className={`text-sm font-medium transition-colors relative group py-1 ${
+                    activeSection === item.id ? 'text-white' : 'text-slate-400 hover:text-white'
+                  }`}
                 >
                   {item.label}
-                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-sky-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-right group-hover:origin-left"></span>
+                  {/* Active Indicator Underline */}
+                  <span 
+                    className={`absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-sky-500 to-teal-400 transition-transform duration-300 origin-right ${
+                      activeSection === item.id ? 'scale-x-100 origin-left' : 'scale-x-0 group-hover:scale-x-100 group-hover:origin-left'
+                    }`}
+                  ></span>
                 </a>
               ))}
             </div>
@@ -104,6 +139,14 @@ const Header: React.FC<HeaderProps> = ({ isModalOpen }) => {
             </button>
           </div>
         </div>
+        
+        {/* Scroll Progress Bar */}
+        <div className="absolute bottom-0 left-0 w-full h-[2px] bg-slate-800/50">
+           <div 
+             className="h-full bg-gradient-to-r from-sky-500 via-teal-400 to-sky-500 transition-all duration-150 ease-out"
+             style={{ width: `${scrollProgress * 100}%` }}
+           ></div>
+        </div>
       </header>
 
       {/* Mobile Menu Overlay */}
@@ -120,7 +163,9 @@ const Header: React.FC<HeaderProps> = ({ isModalOpen }) => {
               key={item.id}
               href={`#${item.id}`}
               onClick={(e) => { e.preventDefault(); scrollToSection(item.id); }}
-              className={`text-4xl font-bold text-slate-300 hover:text-white hover:scale-110 transition-all duration-300 ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}
+              className={`text-4xl font-bold transition-all duration-300 ${
+                activeSection === item.id ? 'text-white scale-110' : 'text-slate-300 hover:text-white hover:scale-110'
+              } ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}
               style={{ transitionDelay: `${index * 50}ms` }}
             >
               {item.label}
