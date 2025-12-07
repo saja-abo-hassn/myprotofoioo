@@ -1,4 +1,3 @@
-
 import { GoogleGenAI, Chat } from "@google/genai";
 import * as en from '../locales/en';
 import * as ar from '../locales/ar';
@@ -157,29 +156,41 @@ export const summarizeArticle = async (content: string, language: 'en' | 'ar'): 
   }
 };
 
-export const generateProjectIdea = async (technologies: string[], difficulty: string, language: 'en' | 'ar'): Promise<string> => {
-    initializeAi();
-    if (!ai) {
-        throw new Error("Gemini AI not initialized. API key might be missing.");
-    }
+export const generateProjectIdea = async (techStack: string[], difficulty: string, language: 'en' | 'ar'): Promise<string> => {
+  initializeAi();
+  if (!ai) {
+    throw new Error("Gemini AI not initialized. API key might be missing.");
+  }
 
-    const techList = technologies.join(', ');
-    const prompt = language === 'ar'
-        ? `أنت خبير في توجيه المطورين. اقترح فكرة مشروع برمجي بمستوى ${difficulty} باستخدام التقنيات التالية: ${techList}. 
-           اشرح الفكرة بوضوح، واذكر الميزات الأساسية، ولماذا يعتبر هذا المشروع جيداً لإضافته لمعرض الأعمال (Portfolio).
-           استخدم تنسيق Markdown للعرض بشكل جميل.`
-        : `You are a developer mentor. Suggest a ${difficulty} level coding project idea using the following technologies: ${techList}.
-           Explain the idea clearly, list key features, and explain why this project is good for a portfolio.
-           Use Markdown formatting.`;
+  const techString = techStack.join(', ');
+  const prompt = language === 'ar'
+    ? `اقترح فكرة مشروع برمجي مبتكر للتدرب عليها.
+       المستوى: ${difficulty}
+       التقنيات المستخدمة: ${techString}
+       
+       الرجاء تقديم الرد بتنسيق Markdown. قم بتضمين:
+       1. عنوان المشروع
+       2. وصف مختصر
+       3. الميزات الرئيسية (قائمة نقطية)
+       4. لماذا هذا المشروع جيد للتعلم`
+    : `Suggest an innovative software project idea to practice with.
+       Difficulty Level: ${difficulty}
+       Technologies: ${techString}
+       
+       Please provide the response in Markdown format. Include:
+       1. Project Title
+       2. Brief Description
+       3. Key Features (bullet points)
+       4. Why this is good for learning`;
 
-    try {
-        const response = await ai.models.generateContent({
-            model: 'gemini-2.5-flash',
-            contents: prompt,
-        });
-        return response.text || (language === 'ar' ? 'لم يتم توليد فكرة.' : 'No idea generated.');
-    } catch (error) {
-        console.error("Error generating project idea:", error);
-        throw new Error("Failed to generate project idea.");
-    }
+  try {
+    const response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash',
+      contents: prompt,
+    });
+    return response.text || (language === 'ar' ? 'لم يتم العثور على فكرة.' : 'No idea generated.');
+  } catch (error) {
+    console.error("Error generating project idea:", error);
+    throw new Error("Failed to generate project idea.");
+  }
 };

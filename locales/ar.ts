@@ -278,17 +278,17 @@ export const CV_MODAL = {
 
 export const PROJECT_GENERATOR = {
   title: "مولد أفكار مشاريع بالذكاء الاصطناعي",
-  subtitle: "محتار شو تبني؟ خلي الذكاء الاصطناعي يقترح عليك فكرة مشروع مميزة بناءً على تقنياتك.",
+  subtitle: "محتار شو تبني؟ اختر تقنياتك وخلّي الذكاء الاصطناعي يقترح عليك مشروع مميز لمعرض أعمالك.",
   techLabel: "اختر التقنيات",
-  difficultyLabel: "اختر المستوى",
+  difficultyLabel: "اختر الصعوبة",
   difficulties: {
     beginner: "مبتدئ",
     intermediate: "متوسط",
-    advanced: "متقدم",
+    advanced: "متقدم"
   },
-  buttonText: "اقترح فكرة",
+  buttonText: "ولد لي فكرة",
   generatingText: "جاري التفكير...",
-  ideaTitle: "فكرة مشروعك",
-  errorSelectTech: "الرجاء اختيار تقنية واحدة على الأقل.",
-  errorGeneration: "فشل في توليد الفكرة. حاول مرة أخرى.",
+  ideaTitle: "فكرة مشروعك المقترحة",
+  errorSelectTech: "يرجى اختيار تقنية واحدة على الأقل.",
+  errorGeneration: "فشل توليد الفكرة. يرجى المحاولة مرة أخرى.",
 };

@@ -1,6 +1,17 @@
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "marked": "https://aistudiocdn.com/marked@^17.0.1"
+  }
+}
+</script>
 
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,7 +22,7 @@
     <meta name="keywords" content="Izzedeen Alfarra, z4dev, Backend Developer, Node.js, Nest.js, JavaScript, TypeScript, Portfolio, Cairo, Egypt, Server-side applications, REST APIs, Hawaak, AI Portfolio">
     <meta name="author" content="Izzedeen Alfarra">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#14b8a6">
+    <meta name="theme-color" content="#020617">
     <meta name="google-site-verification" content="KNi9gcvY-I-kt1k_pFNefh2RV7dm9WcXY_ExdvO_RNc" />
     <!-- Referrer Policy for Embeds -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -54,19 +65,180 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              slate: {
+                950: '#020617', // Custom dark background
+              },
+              primary: {
+                50: '#f0f9ff',
+                100: '#e0f2fe',
+                200: '#bae6fd',
+                300: '#7dd3fc',
+                400: '#38bdf8',
+                500: '#0ea5e9', // Sky 500
+                600: '#0284c7',
+                700: '#0369a1',
+              },
+              secondary: {
+                50: '#f0fdfa',
+                100: '#ccfbf1',
+                200: '#99f6e4',
+                300: '#5eead4',
+                400: '#2dd4bf',
+                500: '#14b8a6', // Teal 500
+                600: '#0d9488',
+              },
+            },
+            fontFamily: {
+              sans: ['Poppins', 'Cairo', 'sans-serif'],
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+              'message-in': 'messageIn 0.3s ease-out forwards',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              messageIn: {
+                '0%': { opacity: '0', transform: 'scale(0.95)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
     
-    <!-- Font Awesome - Asynchronously loaded for performance -->
+    <style>
+      /* Base Styles */
+      :root {
+        color-scheme: dark;
+      }
+      
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #020617;
+      }
+
+      /* Arabic Font Support */
+      html[lang="ar"] body {
+        font-family: 'Cairo', sans-serif;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0f172a; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #334155; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #475569; 
+      }
+
+      /* Glassmorphism Card */
+      .glass-card {
+        background: rgba(30, 41, 59, 0.4);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease-in-out;
+      }
+      
+      .glass-card:hover {
+        background: rgba(30, 41, 59, 0.6);
+        border-color: rgba(56, 189, 248, 0.3); /* Sky-400 opacity */
+        box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Gradient Text */
+      .text-gradient {
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        background-image: linear-gradient(to right, #38bdf8, #2dd4bf);
+      }
+      html[lang="ar"] .text-gradient {
+        background-image: linear-gradient(to left, #38bdf8, #2dd4bf);
+      }
+
+      /* Section Animations */
+      .section-animate {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 1s ease-out, transform 1s ease-out;
+      }
+      .section-animate.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Markdown Content Styling */
+      .markdown-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+      .markdown-content ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1rem; }
+      .markdown-content h1, .markdown-content h2, .markdown-content h3 { font-weight: bold; margin-top: 1rem; margin-bottom: 0.5rem; color: #f1f5f9; }
+      .markdown-content p { margin-bottom: 0.75rem; }
+      .markdown-content a { color: #38bdf8; text-decoration: underline; }
+      .markdown-content code { background-color: rgba(0,0,0,0.3); padding: 0.2rem 0.4rem; rounded: 0.25rem; font-family: monospace; font-size: 0.9em; }
+      .markdown-content pre { background-color: rgba(0,0,0,0.5); padding: 1rem; rounded: 0.5rem; overflow-x: auto; margin-bottom: 1rem; }
+      .markdown-content strong { color: #fff; font-weight: 700; }
+
+      /* Animation Utilities */
+      .typing-cursor {
+        display: inline-block;
+        width: 2px;
+        height: 1em;
+        background-color: #38bdf8;
+        margin-left: 2px;
+        animation: blink 1s step-end infinite;
+        vertical-align: middle;
+      }
+
+      @keyframes blink {
+        50% { opacity: 0; }
+      }
+
+      .highlight-item {
+        animation: highlightPulse 2.5s ease-in-out;
+      }
+
+      @keyframes highlightPulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+        50% { box-shadow: 0 0 20px 0 rgba(56, 189, 248, 0.5); border-color: rgba(56, 189, 248, 0.8); }
+      }
+    </style>
+    
+    <!-- Font Awesome -->
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" /></noscript>
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Highlight.js CSS - Asynchronously loaded for performance -->
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"></noscript>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
-    
+    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -85,300 +257,12 @@
           "@type": "Organization",
           "name": "DigiFly Group"
         },
-        "alumniOf": {
-            "@type": "CollegeOrUniversity",
-            "name": "Al-Azhar University – Gaza"
-        },
-        "nationality": "Palestinian",
-        "knowsLanguage": ["Arabic", "English"],
-        "knowsAbout": ["Backend Development", "Node.js", "JavaScript", "TypeScript", "Nest.js", "RESTful APIs", "PostgreSQL", "MongoDB", "Docker", "AWS", "Agile Development", "Git", "System Design", "Microservices"],
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Cairo",
-          "addressCountry": "EG"
-        },
-        "email": "mailto:izzedeenalfarra123@gmail.com",
-        "description": "Results-driven Backend Developer with 3 years of experience in JavaScript, TypeScript, Node.js, and Nest.js. Proven ability to design, develop, and implement scalable server-side applications and RESTful APIs from concept to production."
+        "description": "Backend Developer specialized in Node.js, Nest.js, and building scalable APIs."
       }
     </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "url": "https://itsizzedeen.netlify.app/",
-      "name": "Izzedeen Alfarra - Backend Developer Portfolio",
-      "author": {
-        "@type": "Person",
-        "name": "Izzedeen Alfarra"
-      },
-      "description": "Meet Izzedeen Alfarra Backend Developer specializing in Node.js & Nest.js. Explore his projects and chat with his portfolio's AI assistant!",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://itsizzedeen.netlify.app/#projects?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    }
-    </script>
-    <style>
-      :root {
-        --bg-primary: #020617;     /* slate-950 */
-        --bg-secondary: #0f172a;   /* slate-900 */
-        --text-primary: #f8fafc;   /* slate-50 */
-        --text-secondary: #cbd5e1; /* slate-300 */
-        --accent-1: #0ea5e9;       /* sky-500 */
-        --accent-2: #14b8a6;       /* teal-500 */
-        --border-color: rgba(255, 255, 255, 0.15);
-        --glass-bg: rgba(29, 39, 58, 0.45); /* A bit lighter than slate-900 with opacity */
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        background-color: var(--bg-primary);
-        color: var(--text-primary);
-        font-family: 'Cairo', 'Poppins', sans-serif;
-        overflow-x: hidden;
-      }
-      .scrollbar-thin::-webkit-scrollbar { width: 8px; }
-      .scrollbar-thin::-webkit-scrollbar-track { background: var(--bg-secondary); }
-      .scrollbar-thin::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, var(--accent-1), var(--accent-2)); border-radius: 6px; }
-      
-      .glass-card {
-        background: radial-gradient(circle at 100% 100%, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 25%), var(--glass-bg);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid var(--border-color);
-        border-radius: 1rem;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-      }
-
-      .glass-card:hover {
-        box-shadow: 0 0 25px rgba(14, 165, 233, 0.2), 0 8px 30px rgba(0,0,0,0.2);
-        border-color: rgba(255, 255, 255, 0.25);
-        background: radial-gradient(circle at 100% 100%, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 35%), var(--glass-bg);
-      }
-
-      .animated-background {
-        width: 100vw;
-        height: 100vh;
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: -1;
-        overflow: hidden;
-        filter: blur(80px);
-      }
-
-      .blob {
-        position: absolute;
-        border-radius: 50%;
-        opacity: 0.4;
-        animation: move 25s infinite alternate;
-      }
-
-      .blob1 {
-        width: 400px;
-        height: 400px;
-        background: var(--accent-1);
-        top: -50px;
-        left: -100px;
-        animation-duration: 20s;
-      }
-
-      .blob2 {
-        width: 300px;
-        height: 300px;
-        background: var(--accent-2);
-        bottom: -50px;
-        right: -100px;
-        animation-duration: 30s;
-      }
-      
-      @keyframes move {
-        from {
-          transform: translate(0, 0) rotate(0deg);
-        }
-        to {
-          transform: translate(200px, 100px) rotate(360deg);
-        }
-      }
-
-      .markdown-content p { margin-bottom: 0.75rem; line-height: 1.6; }
-      .markdown-content a { color: var(--accent-1); text-decoration: underline; }
-      .markdown-content a:hover { color: #38bdf8; }
-      .markdown-content ul, .markdown-content ol { padding-left: 1.5rem; margin-bottom: 0.75rem; }
-      .markdown-content ul { list-style-type: disc; }
-      .markdown-content ol { list-style-type: decimal; }
-      .markdown-content li { margin-bottom: 0.25rem; }
-      .markdown-content pre { background-color: #020617; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin: 1rem 0; font-size: 0.875rem; border: 1px solid var(--border-color); }
-      .markdown-content code:not(pre > code) { background-color: var(--bg-secondary); color: #e2e8f0; padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-size: 0.875rem; }
-      .markdown-content img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
-      .markdown-content strong { font-weight: 600; color: var(--text-primary); }
-
-      /* Scroll-reveal Animation */
-      .section-animate {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-      }
-      .section-animate.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      
-      /* Timeline Styles */
-      .timeline-container::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 3px;
-        height: 100%;
-        background-image: linear-gradient(to bottom, var(--accent-1), var(--accent-2));
-        opacity: 0.3;
-        border-radius: 3px;
-      }
-
-      /* Mobile Timeline Alignment */
-      @media (max-width: 1023px) {
-        .timeline-container::before {
-          left: 1.25rem; /* Align with the node center */
-          transform: translateX(-50%);
-        }
-      }
-
-      /* Custom Animations for UX Enhancements */
-      @keyframes fade-in-up {
-        from { opacity: 0; transform: translateY(1rem); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      .animate-fade-in-up { 
-        animation: fade-in-up 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; 
-      }
-
-      @keyframes fade-in-message {
-        from { opacity: 0; transform: translateY(0.5rem) scale(0.98); }
-        to { opacity: 1; transform: translateY(0) scale(1); }
-      }
-      .animate-message-in { 
-        animation: fade-in-message 0.3s ease-out both; 
-      }
-
-      .typing-cursor {
-        display: inline-block;
-        vertical-align: bottom;
-        width: 3px;
-        height: 1.5em; /* relative to font-size */
-        background-color: var(--accent-2);
-        animation: blink 0.8s infinite;
-        margin-left: 0.25rem;
-      }
-      
-      @keyframes blink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0; }
-      }
-
-      /* Highlight effect for deep-linked items */
-      .highlight-item {
-        transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        box-shadow: 0 0 0 4px var(--accent-2), 0 0 40px rgba(20, 184, 166, 0.5);
-        border-color: var(--accent-2) !important;
-      }
-
-      /* Floating Animation for Hero Image */
-      @keyframes float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-20px); }
-      }
-      .animate-float {
-        animation: float 6s ease-in-out infinite;
-      }
-
-      /* Scroll Mouse Animation */
-      @keyframes scroll {
-        0% { opacity: 1; transform: translateY(0); }
-        100% { opacity: 0; transform: translateY(15px); }
-      }
-      .animate-scroll {
-        animation: scroll 2s cubic-bezier(0.15, 0.41, 0.69, 0.94) infinite;
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.23.0",
-    "marked": "https://cdn.jsdelivr.net/npm/marked@13.0.2/lib/marked.esm.js"
-  }
-}
-</script>
-</head>
-  <body>
-    <div id="root">
-        <div style="text-align: center; padding-top: 5rem; color: var(--text-primary); font-family: 'Cairo', 'Poppins', sans-serif;">
-          <img 
-              src="https://res.cloudinary.com/da7it6zox/image/upload/w_224,h_224,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png"
-              alt="Profile photo of Izzedeen Alfarra, a Backend Developer specializing in Node.js and Nest.js." 
-              width="224"
-              height="224"
-              style="border-radius: 50%; margin: auto; border: 4px solid #0f172a;"
-          />
-          <h1 style="font-size: 3rem; font-weight: 800; margin: 1rem 0;">Izzedeen Alfarra</h1>
-          <h2 style="font-size: 1.25rem; font-weight: 600; color: #cbd5e1; max-width: 600px; margin: auto;">Backend Developer crafting scalable applications with Node.js & Nest.js. Also a LinkedIn & YouTube Content Creator.</h2>
-          <p style="max-width: 700px; margin: 2rem auto; color: #cbd5e1; line-height: 1.7;">
-            Results-driven Backend Developer with hands-on experience and strong expertise in JavaScript, TypeScript, Node.js, and Nest.js frameworks. Passionate about creating innovative and efficient software solutions with a focus on performance optimization, code quality, and best practices.
-          </p>
-        </div>
-    </div>
-    
-    <noscript>
-      <div style="font-family: sans-serif; line-height: 1.6; color: #f8fafc; background-color: #020617; padding: 2rem;">
-        <div style="max-width: 800px; margin: auto; text-align: center;">
-          <h1>Izzedeen Alfarra</h1>
-          <h2>Backend Developer | Node.js & Nest.js Specialist</h2>
-          <p>
-            You need to enable JavaScript to run the full, interactive version of this web app. However, here is a summary of my portfolio.
-          </p>
-          <hr style="border-color: #14b8a6; margin: 2rem 0;" />
-
-          <section>
-            <h2>About Me</h2>
-            <p>Results-driven Backend Developer with hands-on experience and strong expertise in JavaScript, TypeScript, Node.js, and Nest.js frameworks. Demonstrated ability to design, develop, and implement scalable server-side applications and RESTful APIs from concept to production. Proven experience in database management, API integration, error handling, and unit testing. Passionate about creating innovative and efficient software solutions with a focus on performance optimization, code quality, and best practices. Experience with version control (Git), debugging, and collaborative development in fast-paced environments.</p>
-          </section>
-
-          <section style="margin-top: 2rem;">
-            <h2>My Projects</h2>
-            <ul style="list-style: none; padding: 0; text-align: left;">
-              <li style="margin-bottom: 1rem; border: 1px solid #0f172a; padding: 1rem; border-radius: 8px;">
-                <strong>Hawaak Beauty Website:</strong> A freelance project for a modern beauty and cosmetics e-commerce website, featuring a seamless user experience and secure payment integration, built with Node.js and MongoDB.
-              </li>
-              <li style="margin-bottom: 1rem; border: 1px solid #0f172a; padding: 1rem; border-radius: 8px;">
-                <strong>MegaTop Store API:</strong> Engineered a comprehensive e-commerce API with Node.js & Express.js, implementing secure authentication, payment gateways, and optimized database operations for scalability.
-              </li>
-               <li style="margin-bottom: 1rem; border: 1px solid #0f172a; padding: 1rem; border-radius: 8px;">
-                <strong>Node.js Ecommerce API:</strong> Built a RESTful API with Express.js featuring advanced e-commerce functionalities, secure payment processing, and file storage with authentication.
-              </li>
-            </ul>
-          </section>
-
-          <section style="margin-top: 2rem;">
-            <h2>Contact Me</h2>
-            <p>I'm currently open to new opportunities and collaborations. Feel free to reach out!</p>
-            <p><strong>Email:</strong> <a href="mailto:izzedeenalfarra123@gmail.com" style="color: #0ea5e9;">izzedeenalfarra123@gmail.com</a></p>
-            <p>
-              <a href="https://github.com/z4dev" target="_blank" rel="noopener noreferrer" style="color: #0ea5e9; margin-right: 1rem;">GitHub</a> | 
-              <a href="https://www.linkedin.com/in/z4dev" target="_blank" rel="noopener noreferrer" style="color: #0ea5e9;">LinkedIn</a>
-            </p>
-          </section>
-        </div>
-      </div>
-    </noscript>
-    
+  </head>
+  <body class="antialiased overflow-x-hidden selection:bg-sky-500/30 selection:text-white">
+    <div id="root"></div>
     <script type="module" src="./index.tsx"></script>
   </body>
 </html>

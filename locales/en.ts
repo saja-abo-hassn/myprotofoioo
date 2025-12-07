@@ -280,17 +280,17 @@ export const CV_MODAL = {
 
 export const PROJECT_GENERATOR = {
   title: "AI Project Idea Generator",
-  subtitle: "Stuck on what to build next? Let AI generate a unique project idea for you based on your stack.",
+  subtitle: "Stuck on what to build next? Select your stack and let AI suggest a unique project for your portfolio.",
   techLabel: "Select Technologies",
   difficultyLabel: "Select Difficulty",
   difficulties: {
     beginner: "Beginner",
     intermediate: "Intermediate",
-    advanced: "Advanced",
+    advanced: "Advanced"
   },
   buttonText: "Generate Idea",
-  generatingText: "Dreaming up idea...",
-  ideaTitle: "Your Project Idea",
+  generatingText: "Dreaming up ideas...",
+  ideaTitle: "Your AI Generated Project Idea",
   errorSelectTech: "Please select at least one technology.",
-  errorGeneration: "Failed to generate idea. Please try again.",
+  errorGeneration: "Failed to generate project idea. Please try again.",
 };

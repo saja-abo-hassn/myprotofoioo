@@ -1,6 +1,6 @@
-
 import React from 'react';
 import { useLocalization } from '../hooks/useLocalization';
+import TypingAnimator from './TypingAnimator';
 
 const Hero: React.FC = () => {
   const { t } = useLocalization();
@@ -16,63 +16,94 @@ const Hero: React.FC = () => {
   };
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center text-center py-20 section-animate relative">
-      <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto flex flex-col items-center">
-            {/* Animated Profile Image Container */}
-            <div className="relative group mb-8 animate-float">
-              <div className="absolute -inset-1.5 bg-gradient-to-r from-sky-500 to-teal-600 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
-              <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-slate-800 shadow-2xl bg-slate-900">
-                  <img 
-                    src="https://res.cloudinary.com/da7it6zox/image/upload/w_448,h_448,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png"
-                    srcSet="https://res.cloudinary.com/da7it6zox/image/upload/w_384,h_384,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png 384w, https://res.cloudinary.com/da7it6zox/image/upload/w_448,h_448,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png 448w"
-                    sizes="(max-width: 767px) 192px, 224px"
-                    alt="Profile photo of Izzedeen Alfarra, Backend Developer." 
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
-                    width="224"
-                    height="224"
-                    loading="eager"
-                    fetchPriority="high"
-                  />
-              </div>
+    <section id="home" className="min-h-[90vh] flex items-center justify-center relative section-animate pt-24 lg:pt-0">
+      
+      {/* Background Glows */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-sky-500/20 rounded-full blur-[100px] opacity-30 pointer-events-none z-0"></div>
+      <div className="absolute top-1/3 right-1/4 w-[300px] h-[300px] bg-teal-500/20 rounded-full blur-[80px] opacity-20 pointer-events-none z-0"></div>
+
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+          
+          {/* Text Content */}
+          <div className="flex-1 text-center lg:text-left order-2 lg:order-1">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/50 border border-slate-700/50 mb-6 backdrop-blur-sm animate-fade-in-up">
+               <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+               <span className="text-xs font-medium text-slate-300 uppercase tracking-wider">Available for work</span>
             </div>
 
-            <p className="text-lg sm:text-xl md:text-2xl text-sky-400 font-medium tracking-wide mb-3 uppercase">{t.HERO.greeting}</p>
-            <h1 className="text-[2.75rem] leading-tight sm:text-6xl md:text-7xl font-extrabold text-slate-50 mb-4 drop-shadow-lg">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-teal-400 to-emerald-400">{t.HERO.name}</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-slate-50 leading-[1.1] mb-6 tracking-tight">
+              <span className="block text-slate-300 text-2xl sm:text-3xl lg:text-4xl font-semibold mb-2">{t.HERO.greeting}</span>
+              <span className="text-gradient">{t.HERO.name}</span>
             </h1>
-            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-slate-300 mb-8 max-w-2xl leading-relaxed">
-              {t.HERO.title}
-            </h2>
+
+            <div className="text-lg sm:text-xl text-slate-400 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed min-h-[60px]">
+               <TypingAnimator text={t.HERO.title} speed={40} />
+            </div>
             
-            <div className="flex flex-col sm:flex-row gap-5 justify-center mb-16">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <button
                 onClick={() => {
                   triggerHapticFeedback();
-                  scrollToSection('about');
+                  scrollToSection('projects');
                 }}
-                className="bg-gradient-to-r from-sky-500 to-teal-600 text-white font-bold py-3.5 px-8 rounded-full hover:from-sky-600 hover:to-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-500/20 ring-1 ring-white/20"
+                className="group relative px-8 py-4 bg-gradient-to-r from-sky-500 to-teal-600 rounded-full text-white font-bold shadow-lg shadow-sky-500/25 overflow-hidden transition-all hover:scale-105 hover:shadow-sky-500/40"
               >
-                {t.HERO.aboutButton}
+                <span className="relative z-10 flex items-center gap-2">
+                   {t.NAV_LINKS.projects} <i className="fas fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                </span>
+                <div className="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover:animate-[shine_1s_infinite]"></div>
               </button>
+              
               <button
                 onClick={() => {
                   triggerHapticFeedback();
                   scrollToSection('contact');
                 }}
-                className="bg-slate-800/50 backdrop-blur-sm text-slate-100 font-bold py-3.5 px-8 rounded-full border border-white/10 hover:bg-slate-700/50 hover:border-white/30 transition-all duration-300 transform hover:scale-105"
+                className="px-8 py-4 bg-slate-800/50 backdrop-blur-md border border-slate-700 rounded-full text-slate-200 font-semibold hover:bg-slate-800 hover:border-slate-600 transition-all hover:scale-105"
               >
                 {t.HERO.contactButton}
               </button>
             </div>
-
-            {/* Scroll Indicator */}
-            <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 opacity-70 hover:opacity-100 transition-opacity">
-                <div className="w-[30px] h-[50px] border-2 border-slate-400 rounded-full flex justify-center p-1">
-                    <div className="w-1.5 h-1.5 bg-sky-400 rounded-full animate-scroll"></div>
-                </div>
+            
+            <div className="mt-12 flex items-center justify-center lg:justify-start gap-6 text-slate-500">
+               <a href="https://github.com/z4dev" target="_blank" rel="noreferrer" className="hover:text-white transition-colors text-2xl"><i className="fab fa-github"></i></a>
+               <a href="https://www.linkedin.com/in/z4dev" target="_blank" rel="noreferrer" className="hover:text-sky-400 transition-colors text-2xl"><i className="fab fa-linkedin"></i></a>
+               <a href="https://www.youtube.com/@EzzAldeenDev" target="_blank" rel="noreferrer" className="hover:text-red-500 transition-colors text-2xl"><i className="fab fa-youtube"></i></a>
             </div>
           </div>
+
+          {/* Image Content */}
+          <div className="flex-1 order-1 lg:order-2 flex justify-center lg:justify-end relative">
+             <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[450px] lg:h-[450px]">
+                {/* Decorative Circles */}
+                <div className="absolute inset-0 rounded-full border border-sky-500/20 animate-[spin_10s_linear_infinite]"></div>
+                <div className="absolute inset-4 rounded-full border border-teal-500/20 animate-[spin_15s_linear_infinite_reverse]"></div>
+                
+                {/* Main Image */}
+                <div className="absolute inset-0 m-4 rounded-full overflow-hidden border-4 border-slate-900 shadow-2xl bg-slate-800 relative z-10 group">
+                    <img 
+                      src="https://res.cloudinary.com/da7it6zox/image/upload/w_800,h_800,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png"
+                      alt="Izzedeen Alfarra" 
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
+                      loading="eager"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+
+                {/* Floating Badges */}
+                <div className="absolute top-10 -left-4 lg:-left-10 bg-slate-900/80 backdrop-blur-md border border-slate-700 p-3 rounded-2xl shadow-xl animate-float z-20 flex items-center gap-3">
+                    <i className="fab fa-node-js text-green-500 text-2xl"></i>
+                    <span className="font-bold text-slate-200">Node.js Expert</span>
+                </div>
+                <div className="absolute bottom-10 -right-4 lg:right-0 bg-slate-900/80 backdrop-blur-md border border-slate-700 p-3 rounded-2xl shadow-xl animate-float [animation-delay:2s] z-20 flex items-center gap-3">
+                    <i className="fas fa-server text-sky-500 text-xl"></i>
+                    <span className="font-bold text-slate-200">Scalable Systems</span>
+                </div>
+             </div>
+          </div>
+
+        </div>
       </div>
     </section>
   );

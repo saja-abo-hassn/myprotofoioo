@@ -112,10 +112,7 @@ const Videos: React.FC = () => {
     });
 
     return (
-        <section id="videos" className="py-24 section-animate relative">
-            {/* Background decoration */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-radial from-sky-500/5 to-transparent -z-10 pointer-events-none"></div>
-
+        <section id="videos" className="py-24 section-animate">
             <div className="container mx-auto px-6">
                 <SectionTitle title={t.VIDEOS.title} />
                 
