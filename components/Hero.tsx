@@ -92,13 +92,13 @@ const Hero: React.FC = () => {
                 </div>
 
                 {/* Floating Badges */}
-                <div className="absolute top-10 -left-4 lg:-left-10 bg-slate-900/80 backdrop-blur-md border border-slate-700 p-3 rounded-2xl shadow-xl animate-float z-20 flex items-center gap-3">
-                    <i className="fab fa-node-js text-green-500 text-2xl"></i>
-                    <span className="font-bold text-slate-200">Node.js Expert</span>
+                <div className="absolute -top-4 -left-4 sm:top-10 sm:-left-4 lg:-left-10 bg-slate-900/80 backdrop-blur-md border border-slate-700 p-2 sm:p-3 rounded-xl sm:rounded-2xl shadow-xl animate-float z-20 flex items-center gap-2 sm:gap-3 scale-75 sm:scale-100 origin-top-left">
+                    <i className="fab fa-node-js text-green-500 text-lg sm:text-2xl"></i>
+                    <span className="font-bold text-slate-200 text-xs sm:text-base">Node.js Expert</span>
                 </div>
-                <div className="absolute bottom-10 -right-4 lg:right-0 bg-slate-900/80 backdrop-blur-md border border-slate-700 p-3 rounded-2xl shadow-xl animate-float [animation-delay:2s] z-20 flex items-center gap-3">
-                    <i className="fas fa-server text-sky-500 text-xl"></i>
-                    <span className="font-bold text-slate-200">Scalable Systems</span>
+                <div className="absolute -bottom-4 -right-4 sm:bottom-10 sm:-right-4 lg:right-0 bg-slate-900/80 backdrop-blur-md border border-slate-700 p-2 sm:p-3 rounded-xl sm:rounded-2xl shadow-xl animate-float [animation-delay:2s] z-20 flex items-center gap-2 sm:gap-3 scale-75 sm:scale-100 origin-bottom-right">
+                    <i className="fas fa-server text-sky-500 text-lg sm:text-xl"></i>
+                    <span className="font-bold text-slate-200 text-xs sm:text-base">Scalable Systems</span>
                 </div>
              </div>
           </div>

@@ -37,13 +37,12 @@ const ProjectCard: React.FC<{
     previewImage?: string;
   }> = ({ id, title, description, technologies, link, previewImage }) => {
   const { t } = useLocalization();
-  const [isIframeActive, setIsIframeActive] = useState(false);
   const isGitHubLink = link && link.includes('github.com');
-  const hasLivePreview = link && !isGitHubLink;
   const cardRef = useRef<HTMLDivElement>(null);
   const [isDesktop, setIsDesktop] = useState(false);
   const [copySuccess, setCopySuccess] = useState('');
   const [isSharing, setIsSharing] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     setIsDesktop(window.matchMedia('(pointer: fine)').matches);
@@ -101,45 +100,33 @@ const ProjectCard: React.FC<{
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="glass-card flex flex-col transition-all duration-300 ease-out h-full overflow-hidden" 
+      className="glass-card flex flex-col transition-all duration-300 ease-out h-full overflow-hidden group" 
       style={{ transformStyle: 'preserve-3d' }}>
       
-      {hasLivePreview ? (
-        <div className="relative" style={{ transform: 'translateZ(30px)' }}>
-          <div className="w-full p-2 bg-slate-900/40 border-b border-slate-700/50">
-            <div className="aspect-video w-full rounded-md overflow-hidden bg-slate-950 shadow-inner relative">
-              <iframe
-                src={link}
-                title={title}
-                className="w-full h-full"
-                loading="lazy"
-                frameBorder="0"
-                style={{ pointerEvents: isIframeActive ? 'auto' : 'none' }}
-              />
-              {!isIframeActive && (
-                <div 
-                  onClick={() => setIsIframeActive(true)}
-                  className="absolute inset-0 bg-slate-900/60 flex flex-col items-center justify-center cursor-pointer opacity-0 hover:opacity-100 transition-opacity duration-300 group"
-                  aria-label={`Interact with ${title} preview`}
-                >
-                  <div className="text-center p-4">
-                    <i className="fas fa-hand-pointer text-4xl text-white mb-2 transform transition-transform duration-300 group-hover:scale-110"></i>
-                    <p className="text-white font-semibold">{t.PROJECTS.interactPreview}</p>
-                  </div>
+      <div className="relative" style={{ transform: 'translateZ(30px)' }}>
+          <div className="w-full h-48 bg-slate-900 border-b border-slate-700/50 overflow-hidden relative">
+            {previewImage && !imgError ? (
+                <a href={link} target="_blank" rel="noopener noreferrer" className="block w-full h-full cursor-pointer">
+                   <img 
+                      src={previewImage} 
+                      alt={`${title} preview`} 
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110" 
+                      loading="lazy" 
+                      decoding="async"
+                      onError={() => setImgError(true)}
+                   />
+                   <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                       <i className="fas fa-external-link-alt text-white text-3xl drop-shadow-lg transform scale-50 group-hover:scale-100 transition-transform duration-300"></i>
+                   </div>
+                </a>
+            ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 group-hover:bg-slate-800 transition-colors duration-300">
+                    <i className="fas fa-code-branch text-4xl text-slate-700 mb-2 group-hover:text-sky-500 transition-colors duration-300"></i>
+                    <span className="text-slate-500 text-xs uppercase tracking-wider group-hover:text-slate-300">Project</span>
                 </div>
-              )}
-            </div>
+            )}
           </div>
-        </div>
-      ) : previewImage && (
-        <div className="relative" style={{ transform: 'translateZ(30px)' }}>
-          <div className="w-full p-2 bg-slate-900/40 border-b border-slate-700/50">
-            <div className="aspect-video w-full rounded-md overflow-hidden bg-slate-950 shadow-inner">
-              <img src={previewImage} alt={`${title} preview`} className="w-full h-full object-cover object-top" loading="lazy" decoding="async"/>
-            </div>
-          </div>
-        </div>
-      )}
+      </div>
 
       <div className="p-6 flex flex-col flex-grow">
         <h3 className="text-xl font-bold text-slate-100 mb-3">{title}</h3>
