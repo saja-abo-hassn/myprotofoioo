@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import { LocalizationProvider } from './hooks/useLocalization';
+import { ThemeProvider } from './hooks/useTheme';
 
 // Register Service Worker for PWA/Offline functionality
 const registerServiceWorker = () => {
@@ -36,8 +37,10 @@ if (!rootElement) {
 const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>
-    <LocalizationProvider>
-      <App />
-    </LocalizationProvider>
+    <ThemeProvider>
+      <LocalizationProvider>
+        <App />
+      </LocalizationProvider>
+    </ThemeProvider>
   </React.StrictMode>
 );

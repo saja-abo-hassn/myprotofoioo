@@ -178,8 +178,8 @@ const AIChatWidget: React.FC = () => {
   const toggleChat = () => setIsOpen(!isOpen);
   
   const MagicToolButton: React.FC<{icon: string, label: string, onClick: () => void}> = ({icon, label, onClick}) => (
-    <button onClick={onClick} className="w-full flex items-center gap-3 text-left p-2.5 rounded-lg text-slate-200 hover:bg-white/10 transition-colors">
-        <i className={`fas ${icon} w-5 text-center text-sky-400`}></i>
+    <button onClick={onClick} className="w-full flex items-center gap-3 text-left p-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
+        <i className={`fas ${icon} w-5 text-center text-sky-500 dark:text-sky-400`}></i>
         <span>{label}</span>
     </button>
   );
@@ -200,28 +200,32 @@ const AIChatWidget: React.FC = () => {
           className="fixed z-50 w-[calc(100%-3rem)] max-w-sm max-h-[70vh] glass-card flex flex-col animate-fade-in-up right-6"
           style={{ bottom: 'calc(6rem + env(safe-area-inset-bottom))' }}
         >
-          <header className="flex items-center justify-between p-4 border-b border-white/10">
-            <h3 className="text-lg font-bold text-slate-100">{t.AI_CHAT.title}</h3>
-            <button onClick={toggleChat} className="text-slate-400 hover:text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+          <header className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-white/10 bg-white/50 dark:bg-slate-900/50 rounded-t-2xl">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">{t.AI_CHAT.title}</h3>
+            <button onClick={toggleChat} className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-white/10 transition-colors">
               <i className="fas fa-times"></i>
             </button>
           </header>
 
-          <div className="flex-1 p-4 overflow-y-auto scrollbar-thin">
+          <div className="flex-1 p-4 overflow-y-auto scrollbar-thin bg-white/30 dark:bg-transparent">
             {messages.map((msg, index) => (
               <div key={index} className={`flex mb-4 animate-message-in ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[85%] p-3 rounded-2xl ${msg.sender === 'user' ? 'bg-sky-600 text-white ltr:rounded-br-lg rtl:rounded-bl-lg' : 'bg-slate-700 text-slate-200 ltr:rounded-bl-lg rtl:rounded-br-lg'}`}>
+                <div className={`max-w-[85%] p-3 rounded-2xl shadow-sm ${
+                    msg.sender === 'user' 
+                    ? 'bg-sky-600 text-white ltr:rounded-br-lg rtl:rounded-bl-lg' 
+                    : 'bg-white border border-slate-100 dark:border-transparent dark:bg-slate-800 text-slate-800 dark:text-slate-200 ltr:rounded-bl-lg rtl:rounded-br-lg'
+                    }`}>
                    {msg.sender === 'ai' ? (
                      <>
                        <div className="markdown-content" dir="auto" dangerouslySetInnerHTML={{ __html: marked.parse(msg.text) }}/>
                        {msg.sources && msg.sources.length > 0 && (
-                           <div className="mt-3 pt-3 border-t border-white/15">
-                               <h4 className="text-xs font-bold text-slate-400 mb-2">{t.AI_CHAT.sources}</h4>
+                           <div className="mt-3 pt-3 border-t border-slate-200 dark:border-white/15">
+                               <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">{t.AI_CHAT.sources}</h4>
                                <ul className="space-y-1.5">
                                    {msg.sources.map((source, i) => (
                                        <li key={i} className="text-xs">
-                                           <a href={source.uri} target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:text-sky-300 transition-colors flex items-start gap-2 group">
-                                              <i className="fas fa-link text-slate-500 mt-0.5 group-hover:text-sky-400 transition-colors"></i>
+                                           <a href={source.uri} target="_blank" rel="noopener noreferrer" className="text-sky-600 dark:text-sky-400 hover:text-sky-500 dark:hover:text-sky-300 transition-colors flex items-start gap-2 group">
+                                              <i className="fas fa-link text-slate-400 mt-0.5 group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors"></i>
                                               <span className="underline decoration-sky-400/30 group-hover:decoration-sky-400/70">{source.title}</span>
                                            </a>
                                        </li>
@@ -238,26 +242,25 @@ const AIChatWidget: React.FC = () => {
             ))}
             {isLoading && messages.length > 0 && messages[messages.length - 1].sender === 'user' && (
               <div className="flex justify-start mb-4 animate-message-in">
-                <div className="max-w-[85%] p-3 rounded-2xl bg-slate-700 text-slate-200 ltr:rounded-bl-lg rtl:rounded-br-lg">
+                <div className="max-w-[85%] p-3 rounded-2xl bg-white border border-slate-100 dark:border-transparent dark:bg-slate-800 text-slate-800 dark:text-slate-200 ltr:rounded-bl-lg rtl:rounded-br-lg shadow-sm">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-sky-400 rounded-full animate-pulse"></span>
-                    <span className="w-2 h-2 bg-sky-400 rounded-full animate-pulse [animation-delay:0.2s]"></span>
-                    <span className="w-2 h-2 bg-sky-400 rounded-full animate-pulse [animation-delay:0.4s]"></span>
+                    <span className="w-2 h-2 bg-sky-500 dark:bg-sky-400 rounded-full animate-pulse"></span>
+                    <span className="w-2 h-2 bg-sky-500 dark:bg-sky-400 rounded-full animate-pulse [animation-delay:0.2s]"></span>
+                    <span className="w-2 h-2 bg-sky-500 dark:bg-sky-400 rounded-full animate-pulse [animation-delay:0.4s]"></span>
                   </div>
                 </div>
               </div>
             )}
              {isLoading && messages.length === 0 && !error && (
                <div className="flex justify-center items-center h-full">
-                 <p className="text-slate-400">{t.AI_CHAT.initializing}</p>
+                 <p className="text-slate-500 dark:text-slate-400">{t.AI_CHAT.initializing}</p>
                </div>
             )}
-            {error && <div className="text-red-400 text-sm bg-red-500/10 p-2 rounded-md text-center my-2">{error}</div>}
+            {error && <div className="text-red-600 dark:text-red-400 text-sm bg-red-100 dark:bg-red-500/10 p-2 rounded-md text-center my-2">{error}</div>}
             <div ref={messagesEndRef} />
           </div>
 
-          <footer className="p-4 border-t border-white/10">
-            {/* FIX: Corrected typo from handleFormSplit to handleFormSubmit */}
+          <footer className="p-4 border-t border-slate-200 dark:border-white/10 bg-white/50 dark:bg-slate-900/50 rounded-b-2xl">
             <form onSubmit={handleFormSubmit} className="flex items-center gap-2">
               <div className="relative flex-1">
                 <input
@@ -265,13 +268,13 @@ const AIChatWidget: React.FC = () => {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder={t.AI_CHAT.placeholder}
-                    className="w-full bg-slate-900/50 backdrop-blur-sm border border-slate-600 rounded-full py-2 pl-4 pr-10 text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all duration-300"
+                    className="w-full bg-white dark:bg-slate-900/50 backdrop-blur-sm border border-slate-300 dark:border-slate-600 rounded-full py-2 pl-4 pr-10 text-slate-900 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all duration-300 placeholder-slate-400"
                     disabled={isLoading || !!error}
                 />
                  <div className="absolute right-1 top-1/2 -translate-y-1/2">
                     {isMagicMenuOpen && (
-                       <div ref={magicMenuRef} className="absolute bottom-full right-0 mb-2 w-60 glass-card p-2 origin-bottom-right animate-fade-in-up" style={{animationDuration: '200ms'}}>
-                          <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider px-2.5 pb-2">{t.AI_CHAT.magicTools.title}</h4>
+                       <div ref={magicMenuRef} className="absolute bottom-full right-0 mb-2 w-60 glass-card p-2 origin-bottom-right animate-fade-in-up border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95" style={{animationDuration: '200ms'}}>
+                          <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-2.5 pb-2">{t.AI_CHAT.magicTools.title}</h4>
                            <MagicToolButton icon="fa-feather-alt" label={t.AI_CHAT.magicTools.haiku} onClick={() => handleMagicToolSelect('haiku')} />
                            <MagicToolButton icon="fa-lightbulb" label={t.AI_CHAT.magicTools.explain} onClick={() => handleMagicToolSelect('explain')} />
                            <MagicToolButton icon="fa-smile-beam" label={t.AI_CHAT.magicTools.joke} onClick={() => handleMagicToolSelect('joke')} />
@@ -280,7 +283,7 @@ const AIChatWidget: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setIsMagicMenuOpen(prev => !prev)}
-                      className="w-8 h-8 text-slate-400 hover:text-sky-400 transition-colors flex items-center justify-center rounded-full hover:bg-white/10"
+                      className="w-8 h-8 text-slate-400 hover:text-sky-500 dark:hover:text-sky-400 transition-colors flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-white/10"
                       aria-label="Open AI Magic Tools"
                       title="AI Magic Tools"
                       disabled={isLoading || !!error}
@@ -291,7 +294,7 @@ const AIChatWidget: React.FC = () => {
               </div>
               <button
                 type="submit"
-                className="w-10 h-10 bg-gradient-to-br from-sky-500 to-teal-600 text-white rounded-full flex-shrink-0 flex items-center justify-center disabled:from-slate-600 disabled:to-slate-700 disabled:cursor-not-allowed transition-all transform hover:scale-110"
+                className="w-10 h-10 bg-gradient-to-br from-sky-500 to-teal-600 text-white rounded-full flex-shrink-0 flex items-center justify-center disabled:from-slate-400 disabled:to-slate-500 disabled:cursor-not-allowed transition-all transform hover:scale-110 shadow-md"
                 disabled={isLoading || !input.trim() || !!error}
               >
                 <i className="fas fa-paper-plane"></i>

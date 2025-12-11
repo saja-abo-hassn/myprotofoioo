@@ -126,7 +126,7 @@
     <style>
       /* Base Styles */
       :root {
-        color-scheme: dark;
+        color-scheme: light dark;
       }
       
       html {
@@ -135,6 +135,12 @@
 
       body {
         font-family: 'Poppins', sans-serif;
+        background-color: #f8fafc; /* slate-50 for light mode default */
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      
+      /* Dark mode override */
+      html.dark body {
         background-color: #020617;
       }
 
@@ -143,35 +149,61 @@
         font-family: 'Cairo', sans-serif;
       }
 
-      /* Custom Scrollbar */
+      /* Custom Scrollbar - Light Mode */
       ::-webkit-scrollbar {
         width: 8px;
       }
       ::-webkit-scrollbar-track {
-        background: #0f172a; 
+        background: #f1f5f9; 
       }
       ::-webkit-scrollbar-thumb {
-        background: #334155; 
+        background: #cbd5e1; 
         border-radius: 4px;
       }
       ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8; 
+      }
+
+      /* Custom Scrollbar - Dark Mode */
+      html.dark ::-webkit-scrollbar-track {
+        background: #0f172a; 
+      }
+      html.dark ::-webkit-scrollbar-thumb {
+        background: #334155; 
+      }
+      html.dark ::-webkit-scrollbar-thumb:hover {
         background: #475569; 
       }
 
-      /* Glassmorphism Card */
+      /* Glassmorphism Card - Theme Aware */
       .glass-card {
-        background: rgba(30, 41, 59, 0.4);
+        transition: all 0.3s ease-in-out;
+        border-radius: 16px;
+        
+        /* Light Mode Default */
+        background: rgba(255, 255, 255, 0.85); /* Increased opacity for better contrast */
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 16px;
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-        transition: all 0.3s ease-in-out;
+        border: 1px solid rgba(226, 232, 240, 1); /* Solid border for better definition */
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
       }
       
       .glass-card:hover {
+        background: rgba(255, 255, 255, 0.95);
+        border-color: rgba(56, 189, 248, 0.6);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Dark Mode Glass */
+      html.dark .glass-card {
+        background: rgba(30, 41, 59, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+      
+      html.dark .glass-card:hover {
         background: rgba(30, 41, 59, 0.6);
-        border-color: rgba(56, 189, 248, 0.3); /* Sky-400 opacity */
+        border-color: rgba(56, 189, 248, 0.3);
         box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
       }
 
@@ -180,9 +212,15 @@
         background-clip: text;
         -webkit-background-clip: text;
         color: transparent;
+        background-image: linear-gradient(to right, #0ea5e9, #0d9488); /* Slightly darker for light mode readability */
+      }
+      html.dark .text-gradient {
         background-image: linear-gradient(to right, #38bdf8, #2dd4bf);
       }
       html[lang="ar"] .text-gradient {
+        background-image: linear-gradient(to left, #0ea5e9, #0d9488);
+      }
+      html.dark[lang="ar"] .text-gradient {
         background-image: linear-gradient(to left, #38bdf8, #2dd4bf);
       }
 
@@ -197,25 +235,38 @@
         transform: translateY(0);
       }
 
-      /* Markdown Content Styling */
+      /* Markdown Content Styling - Theme Aware */
       .markdown-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
       .markdown-content ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1rem; }
-      .markdown-content h1, .markdown-content h2, .markdown-content h3 { font-weight: bold; margin-top: 1rem; margin-bottom: 0.5rem; color: #f1f5f9; }
-      .markdown-content p { margin-bottom: 0.75rem; }
-      .markdown-content a { color: #38bdf8; text-decoration: underline; }
-      .markdown-content code { background-color: rgba(0,0,0,0.3); padding: 0.2rem 0.4rem; rounded: 0.25rem; font-family: monospace; font-size: 0.9em; }
-      .markdown-content pre { background-color: rgba(0,0,0,0.5); padding: 1rem; rounded: 0.5rem; overflow-x: auto; margin-bottom: 1rem; }
-      .markdown-content strong { color: #fff; font-weight: 700; }
+      .markdown-content h1, .markdown-content h2, .markdown-content h3 { font-weight: bold; margin-top: 1rem; margin-bottom: 0.5rem; color: #1e293b; }
+      .markdown-content p { margin-bottom: 0.75rem; color: #334155; }
+      html.dark .markdown-content h1, html.dark .markdown-content h2, html.dark .markdown-content h3 { color: #f1f5f9; }
+      html.dark .markdown-content p { color: #cbd5e1; }
+      
+      .markdown-content a { color: #0284c7; text-decoration: underline; }
+      html.dark .markdown-content a { color: #38bdf8; }
+      
+      .markdown-content code { background-color: rgba(0,0,0,0.05); padding: 0.2rem 0.4rem; rounded: 0.25rem; font-family: monospace; font-size: 0.9em; color: #0f172a; border: 1px solid rgba(0,0,0,0.1); }
+      html.dark .markdown-content code { background-color: rgba(0,0,0,0.3); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1); }
+
+      .markdown-content pre { background-color: #f1f5f9; color: #0f172a; padding: 1rem; rounded: 0.5rem; overflow-x: auto; margin-bottom: 1rem; border: 1px solid #e2e8f0; }
+      html.dark .markdown-content pre { background-color: #1e293b; color: #f8fafc; border: none; }
+      
+      .markdown-content strong { color: #0f172a; font-weight: 700; }
+      html.dark .markdown-content strong { color: #fff; }
 
       /* Animation Utilities */
       .typing-cursor {
         display: inline-block;
         width: 2px;
         height: 1em;
-        background-color: #38bdf8;
+        background-color: #0ea5e9;
         margin-left: 2px;
         animation: blink 1s step-end infinite;
         vertical-align: middle;
+      }
+      html.dark .typing-cursor {
+        background-color: #38bdf8;
       }
 
       @keyframes blink {
@@ -262,7 +313,7 @@
       }
     </script>
   </head>
-  <body class="antialiased overflow-x-hidden selection:bg-sky-500/30 selection:text-white">
+  <body class="antialiased overflow-x-hidden selection:bg-sky-500/30 selection:text-slate-900 dark:selection:text-white">
     <div id="root"></div>
     <script type="module" src="./index.tsx"></script>
   </body>

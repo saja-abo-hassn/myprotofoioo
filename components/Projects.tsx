@@ -3,7 +3,7 @@ import { PROJECTS_DATA } from '../constants';
 import { useLocalization } from '../hooks/useLocalization';
 
 const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
-  <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-12 text-center relative">
+  <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-12 text-center relative">
     {title}
     <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-sky-500 to-teal-500 rounded-full"></span>
   </h2>
@@ -25,7 +25,7 @@ const TechIcon: React.FC<{ tech: string }> = ({ tech }) => {
         'pm2': 'fas fa-bolt',
     };
     const iconClass = iconMap[tech.toLowerCase()] || 'fas fa-microchip';
-    return <i className={`${iconClass} text-sky-400`} title={tech}></i>;
+    return <i className={`${iconClass} text-sky-500 dark:text-sky-400`} title={tech}></i>;
 };
 
 const ProjectCard: React.FC<{
@@ -104,7 +104,7 @@ const ProjectCard: React.FC<{
       style={{ transformStyle: 'preserve-3d' }}>
       
       <div className="relative" style={{ transform: 'translateZ(30px)' }}>
-          <div className="w-full h-48 bg-slate-900 border-b border-slate-700/50 overflow-hidden relative">
+          <div className="w-full h-48 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700/50 overflow-hidden relative">
             {previewImage && !imgError ? (
                 <a href={link} target="_blank" rel="noopener noreferrer" className="block w-full h-full cursor-pointer">
                    <img 
@@ -120,28 +120,28 @@ const ProjectCard: React.FC<{
                    </div>
                 </a>
             ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 group-hover:bg-slate-800 transition-colors duration-300">
-                    <i className="fas fa-code-branch text-4xl text-slate-700 mb-2 group-hover:text-sky-500 transition-colors duration-300"></i>
-                    <span className="text-slate-500 text-xs uppercase tracking-wider group-hover:text-slate-300">Project</span>
+                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 to-slate-200 dark:from-slate-800 dark:to-slate-900 group-hover:bg-slate-100 dark:group-hover:bg-slate-800 transition-colors duration-300">
+                    <i className="fas fa-code-branch text-4xl text-slate-400 dark:text-slate-700 mb-2 group-hover:text-sky-500 transition-colors duration-300"></i>
+                    <span className="text-slate-400 dark:text-slate-500 text-xs uppercase tracking-wider group-hover:text-slate-600 dark:group-hover:text-slate-300">Project</span>
                 </div>
             )}
           </div>
       </div>
 
       <div className="p-6 flex flex-col flex-grow">
-        <h3 className="text-xl font-bold text-slate-100 mb-3">{title}</h3>
-        <p className="text-slate-300 mb-4 text-sm leading-relaxed flex-grow">{description}</p>
+        <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-3">{title}</h3>
+        <p className="text-slate-600 dark:text-slate-300 mb-4 text-sm leading-relaxed flex-grow">{description}</p>
         <div className="flex flex-wrap items-center gap-2 mb-4">
           {technologies.map(tech => (
-             <div key={tech} className="flex items-center gap-2 bg-slate-900/50 px-3 py-1 rounded-full text-xs border border-slate-700">
+             <div key={tech} className="flex items-center gap-2 bg-slate-100 dark:bg-slate-900/50 px-3 py-1 rounded-full text-xs border border-slate-200 dark:border-slate-700">
                 <TechIcon tech={tech} />
-                <span className="font-mono text-slate-300">{tech}</span>
+                <span className="font-mono text-slate-600 dark:text-slate-300">{tech}</span>
              </div>
           ))}
         </div>
         <div className="mt-auto pt-4 flex items-center justify-between">
             {link && (
-              <a href={link} target="_blank" rel="noopener noreferrer" className="text-sky-400 font-semibold hover:text-sky-300 transition-colors duration-300 group inline-flex items-center">
+              <a href={link} target="_blank" rel="noopener noreferrer" className="text-sky-600 dark:text-sky-400 font-semibold hover:text-sky-500 dark:hover:text-sky-300 transition-colors duration-300 group inline-flex items-center">
                   {isGitHubLink ? t.PROJECTS.viewOnGithub : t.PROJECTS.viewProject}
                   <i className={`ms-2 transition-transform transform group-hover:translate-x-1 ${isGitHubLink ? 'fab fa-github' : 'fas fa-external-link-alt'}`}></i>
               </a>
@@ -150,7 +150,7 @@ const ProjectCard: React.FC<{
                 <button 
                   onClick={handleShare} 
                   disabled={isSharing}
-                  className="text-slate-400 hover:text-sky-400 transition-colors duration-300 inline-flex items-center gap-2 font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="text-slate-400 hover:text-sky-500 dark:hover:text-sky-400 transition-colors duration-300 inline-flex items-center gap-2 font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     <i className={`fas w-4 text-center ${isSharing ? 'fa-spinner fa-spin' : 'fa-share-alt'}`}></i>
                     {t.PROJECTS.share}

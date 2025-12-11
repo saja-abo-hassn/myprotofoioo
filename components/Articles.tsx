@@ -3,7 +3,7 @@ import { ARTICLES_DATA } from '../constants';
 import { useLocalization } from '../hooks/useLocalization';
 
 const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
-  <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-12 text-center relative">
+  <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-12 text-center relative">
     {title}
     <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-sky-500 to-teal-500 rounded-full"></span>
   </h2>
@@ -59,7 +59,7 @@ const ArticleCard: React.FC<{
 
     return (
         <div id={`article-${id}`} className="glass-card flex flex-col overflow-hidden group h-full transition-transform transform hover:-translate-y-1">
-            <div className="relative w-full h-48 bg-slate-900 overflow-hidden">
+            <div className="relative w-full h-48 bg-slate-100 dark:bg-slate-900 overflow-hidden">
                 {!imgError ? (
                     <img 
                         src={image} 
@@ -71,22 +71,22 @@ const ArticleCard: React.FC<{
                         onError={() => setImgError(true)}
                     />
                 ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 group-hover:scale-105 transition-transform duration-300">
-                        <i className="fas fa-newspaper text-4xl text-slate-700 mb-2"></i>
-                        <span className="text-slate-500 text-xs uppercase tracking-wider">Article</span>
+                    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 to-slate-200 dark:from-slate-800 dark:to-slate-900 group-hover:scale-105 transition-transform duration-300">
+                        <i className="fas fa-newspaper text-4xl text-slate-400 dark:text-slate-700 mb-2"></i>
+                        <span className="text-slate-400 dark:text-slate-500 text-xs uppercase tracking-wider">Article</span>
                     </div>
                 )}
                 
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent transition-opacity duration-300 group-hover:opacity-0"></div>
-                <span className="absolute top-4 right-4 bg-slate-900/80 backdrop-blur-md text-xs font-semibold text-slate-300 px-3 py-1.5 rounded-full border border-slate-700 shadow-lg">
+                <span className="absolute top-4 right-4 bg-white/90 dark:bg-slate-900/80 backdrop-blur-md text-xs font-semibold text-slate-800 dark:text-slate-300 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 shadow-lg">
                     {date}
                 </span>
             </div>
             <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-xl font-bold text-slate-100 mb-3 line-clamp-2">{title}</h3>
-                <p className="text-slate-300 text-sm leading-relaxed mb-4 flex-grow line-clamp-3">{summary}</p>
+                <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-3 line-clamp-2">{title}</h3>
+                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4 flex-grow line-clamp-3">{summary}</p>
                 <div className="mt-auto flex items-center justify-between">
-                    <a href={link} target="_blank" rel="noopener noreferrer" className="text-sky-400 font-semibold hover:text-sky-300 transition-colors duration-300 inline-flex items-center group/link">
+                    <a href={link} target="_blank" rel="noopener noreferrer" className="text-sky-600 dark:text-sky-400 font-semibold hover:text-sky-500 dark:hover:text-sky-300 transition-colors duration-300 inline-flex items-center group/link">
                         {t.ARTICLES.readMore}
                         <i className="ms-2 fab fa-linkedin transition-transform group-hover/link:translate-x-1"></i>
                     </a>
@@ -94,7 +94,7 @@ const ArticleCard: React.FC<{
                          <button 
                             onClick={handleShare} 
                             disabled={isSharing}
-                            className="text-slate-400 hover:text-sky-400 transition-colors duration-300 inline-flex items-center gap-2 font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="text-slate-400 hover:text-sky-500 dark:hover:text-sky-400 transition-colors duration-300 inline-flex items-center gap-2 font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                          >
                              <i className={`fas w-4 text-center ${isSharing ? 'fa-spinner fa-spin' : 'fa-share-alt'}`}></i>
                              {t.ARTICLES.share}
