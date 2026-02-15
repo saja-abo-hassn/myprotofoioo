@@ -1,10 +1,10 @@
+
 import React, { useEffect, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import AIChatWidget from './components/AIChatWidget';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import { useOfflineStatus } from './hooks/useOfflineStatus';
 import OfflineGame from './components/OfflineGame';
@@ -86,7 +86,6 @@ const App: React.FC = () => {
           </main>
           
           <Footer />
-          <AIChatWidget />
           <ScrollToTopButton />
           {isCvModalOpen && <CVModal isOpen={isCvModalOpen} onClose={() => setIsCvModalOpen(false)} />}
         </div>
