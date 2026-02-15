@@ -22,7 +22,6 @@ export const ProjectIdeaGenerator: React.FC = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (selectedTech.length === 0) {
-            // FIX: Use translated error message.
             setError(t.PROJECT_GENERATOR.errorSelectTech);
             return;
         }
@@ -33,8 +32,6 @@ export const ProjectIdeaGenerator: React.FC = () => {
             const result = await generateProjectIdea(selectedTech, difficulty, language);
             setIdea(result);
         } catch (err) {
-            console.error(err);
-            // FIX: Use translated error message.
             setError(t.PROJECT_GENERATOR.errorGeneration);
         } finally {
             setIsLoading(false);

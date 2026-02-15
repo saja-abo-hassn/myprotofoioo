@@ -63,8 +63,8 @@ const Contact: React.FC<ContactProps> = ({ onOpenCvModal }) => {
     navigator.clipboard.writeText(email).then(() => {
       setCopySuccess(t.CONTACT.emailCopied);
       setTimeout(() => setCopySuccess(''), 2000);
-    }, (err) => {
-      console.error('Could not copy email: ', err);
+    }, () => {
+      // Handle error without console log
     });
   };
   
@@ -96,7 +96,6 @@ const Contact: React.FC<ContactProps> = ({ onOpenCvModal }) => {
         setStatus({ type: 'error', apiMessage: data.message, messageKey: 'errorMessage' });
       }
     } catch (error) {
-      console.error('Contact form submission error:', error);
       setStatus({ type: 'error', messageKey: 'errorMessage' });
     }
   };

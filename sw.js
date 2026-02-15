@@ -1,4 +1,3 @@
-
 const CACHE_NAME = 'izzedeen-portfolio-cache-v2';
 const URLS_TO_CACHE = [
   '/',
@@ -8,12 +7,11 @@ const URLS_TO_CACHE = [
   'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap',
   'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js',
-  'https://res.cloudinary.com/da7it6zox/image/upload/w_448,h_448,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png',
-  'https://res.cloudinary.com/da7it6zox/image/upload/w_384,h_384,c_fill,g_face,f_auto,q_auto/v1760084773/About_rfbodp.jpg',
+  'https://res.cloudinary.com/dum7hf1zx/image/upload/v1771148046/1769523702131_pspsi4.png',
   'https://aistudiocdn.com/react@^19.2.0',
   'https://aistudiocdn.com/react-dom@^19.2.0/',
-  'https://aistudiocdn.com/@google/genai@^1.23.0',
-  'https://cdn.jsdelivr.net/npm/marked@13.0.2/lib/marked.esm.js'
+  'https://aistudiocdn.com/@google/genai@^1.30.0',
+  'https://aistudiocdn.com/marked@^17.0.1'
 ];
 
 self.addEventListener('install', event => {
@@ -21,7 +19,6 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
-        console.log('Opened cache and caching app shell');
         return cache.addAll(URLS_TO_CACHE);
       })
   );
@@ -34,7 +31,6 @@ self.addEventListener('activate', event => {
       return Promise.all(
         cacheNames.map(cacheName => {
           if (cacheWhitelist.indexOf(cacheName) === -1) {
-            console.log('Deleting old cache:', cacheName);
             return caches.delete(cacheName);
           }
         })
@@ -46,14 +42,10 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
 
-  // CRITICAL FIX: Ignore ALL requests that are not from our own origin.
-  // This ensures YouTube, Google Fonts, Analytics, and other external resources
-  // are handled directly by the browser network stack, preventing CORS/Opaque response issues.
   if (!url.href.startsWith(self.location.origin)) {
     return;
   }
 
-  // Also ignore API calls within our own origin if they exist
   if (url.pathname.includes('/api/')) {
     return;
   }
@@ -72,7 +64,6 @@ self.addEventListener('fetch', event => {
         }
         return networkResponse;
       } catch (error) {
-        console.error('Fetch failed; returning offline fallback.', error);
         if (event.request.mode === 'navigate') {
           const fallbackResponse = await cache.match('/');
           if (fallbackResponse) {

@@ -4,7 +4,7 @@ import * as ar from '../locales/ar';
 
 const getApiKey = () => {
   try {
-    return process.env.API_KEY || 'AIzaSyCpUTlFlgqjhlgp2XXZnP55HS3NYD6m1rM';
+    return process.env.API_KEY || '';
   } catch (e) {
     return '';
   }

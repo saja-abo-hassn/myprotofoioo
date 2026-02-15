@@ -25,7 +25,29 @@
     <meta name="author" content="Izzedeen Alfarra">
     <meta name="theme-color" content="#050505">
 
-    <!-- Font Awesome CDN - Required for icons -->
+    <!-- SEO & Favicon -->
+    <link rel="canonical" href="https://itsizzedeen.netlify.app/" />
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/dum7hf1zx/image/upload/v1771148046/1769523702131_pspsi4.png" />
+    <link rel="apple-touch-icon" href="https://res.cloudinary.com/dum7hf1zx/image/upload/v1771148046/1769523702131_pspsi4.png" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://itsizzedeen.netlify.app/" />
+    <meta property="og:title" content="Izzedeen Alfarra | Elite Backend Engineer" />
+    <meta property="og:description" content="Backend Engineer & Technical Influencer. Specialized in Node.js & Nest.js. Top 20 LinkedIn JS Contributor." />
+    <meta property="og:image" content="https://res.cloudinary.com/dum7hf1zx/image/upload/v1771148046/1769523702131_pspsi4.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://itsizzedeen.netlify.app/" />
+    <meta property="twitter:title" content="Izzedeen Alfarra | Elite Backend Engineer" />
+    <meta property="twitter:description" content="Backend Engineer & Technical Influencer. Specialized in Node.js & Nest.js. Top 20 LinkedIn JS Contributor." />
+    <meta property="twitter:image" content="https://res.cloudinary.com/dum7hf1zx/image/upload/v1771148046/1769523702131_pspsi4.png" />
+
+    <!-- Security Header -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -80,7 +102,7 @@
         overflow-x: hidden;
       }
 
-      /* Safeguard for Font Awesome icons family */
+      /* Safeguard for Font Awesome icons family - prevents font-family override */
       .fas, .fab, .far, .fa-solid, .fa-brands {
         font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
         font-weight: 900 !important;
@@ -158,13 +180,12 @@
         text-shadow: 0 0 20px var(--accent-glow);
       }
 
-      /* Noise overlay should not block visibility or clicks */
       .noise-overlay {
         position: fixed;
         inset: 0;
         pointer-events: none;
         opacity: 0.03;
-        z-index: 50; /* Lowered z-index to be behind content but above background */
+        z-index: 50; 
         background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       }
 
