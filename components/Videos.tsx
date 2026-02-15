@@ -3,9 +3,8 @@ import { VIDEOS_DATA } from '../constants';
 import { useLocalization } from '../hooks/useLocalization';
 
 const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
-  <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-12 text-center relative">
+  <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tighter mb-12 text-center relative text-glow">
     {title}
-    <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-sky-500 to-teal-500 rounded-full"></span>
   </h2>
 );
 
@@ -17,10 +16,6 @@ const VideoCard: React.FC<{
 }> = ({ id, title, description, youtubeId }) => {
     const [isPlaying, setIsPlaying] = useState(false);
     
-    // We use the exact embed code structure provided, injected as raw HTML
-    // to ensure 'referrerpolicy' and 'allow' attributes are respected exactly 
-    // without React's prop sanitization interfering.
-    // Added 'autoplay=1' so the video starts immediately after the user clicks the facade.
     const embedHtml = `
       <iframe 
         width="100%" 
@@ -36,36 +31,30 @@ const VideoCard: React.FC<{
     `;
 
     return (
-        <div className="glass-card overflow-hidden flex flex-col h-full transform transition-all duration-300 hover:scale-[1.02] hover:border-sky-500/30 group">
-            {/* Browser Window Frame Effect */}
-            <div className="px-4 py-3 bg-slate-100 dark:bg-slate-900/80 border-b border-slate-200 dark:border-white/10 flex items-center gap-2">
+        <div className="bento-box overflow-hidden flex flex-col h-full transform transition-all duration-500 border border-slate-900/5 dark:border-white/5 hover:border-sky-500/30 group">
+            <div className="px-4 py-3 bg-slate-900/5 dark:bg-slate-900 border-b border-slate-900/5 dark:border-white/5 flex items-center justify-between">
                 <div className="flex gap-1.5">
-                    <div className="w-3 h-3 rounded-full bg-[#FF5F56] shadow-sm"></div>
-                    <div className="w-3 h-3 rounded-full bg-[#FFBD2E] shadow-sm"></div>
-                    <div className="w-3 h-3 rounded-full bg-[#27C93F] shadow-sm"></div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-red-500/50"></div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/50"></div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-green-500/50"></div>
                 </div>
-                <div className="ml-auto text-[10px] text-slate-500 font-mono tracking-wider opacity-60">youtube.com</div>
+                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-900/30 dark:text-white/30">Laboratory v2.6</div>
             </div>
             
-            {/* Video Container */}
-            <div className="relative aspect-video w-full bg-slate-950 border-b border-slate-200 dark:border-slate-800/50 group/video">
+            <div className="relative aspect-video w-full bg-slate-200 dark:bg-slate-950">
                 {!isPlaying ? (
                     <button 
                         onClick={() => setIsPlaying(true)}
-                        className="absolute inset-0 w-full h-full group/play focus:outline-none cursor-pointer"
-                        aria-label={`Play video: ${title}`}
+                        className="absolute inset-0 w-full h-full group/play focus:outline-none"
                     >
-                        {/* Thumbnail Image */}
                         <img 
                             src={`https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`}
                             alt={title}
-                            className="w-full h-full object-cover opacity-80 group-hover/play:opacity-100 transition-opacity duration-300"
+                            className="w-full h-full object-cover opacity-80 dark:opacity-60 group-hover/play:opacity-100 dark:group-hover/play:opacity-90 transition-all duration-700 group-hover/play:scale-105"
                             loading="lazy"
                         />
-                        
-                        {/* Play Button Overlay */}
                         <div className="absolute inset-0 flex items-center justify-center">
-                            <div className="w-16 h-16 bg-[#FF0000] rounded-full flex items-center justify-center shadow-2xl group-hover/play:scale-110 transition-transform duration-300 ring-4 ring-white/10">
+                            <div className="w-16 h-16 bg-white/20 dark:bg-white/10 backdrop-blur-xl rounded-2xl flex items-center justify-center border border-white/40 dark:border-white/20 group-hover/play:bg-sky-500 transition-all duration-300">
                                 <i className="fas fa-play text-white text-xl ml-1"></i>
                             </div>
                         </div>
@@ -79,18 +68,18 @@ const VideoCard: React.FC<{
                 )}
             </div>
             
-            <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-3 group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors">{title}</h3>
-                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4 flex-grow">{description}</p>
-                <div className="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800/50">
+            <div className="p-8 flex flex-col flex-grow">
+                <h3 className="text-xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-sky-500 transition-colors">{title}</h3>
+                <p className="text-slate-600 dark:text-slate-400 font-medium text-sm leading-relaxed mb-6 flex-grow">{description}</p>
+                <div className="mt-auto pt-6 border-t border-slate-900/5 dark:border-white/5">
                     <a 
                         href={`https://www.youtube.com/watch?v=${youtubeId}`} 
                         target="_blank" 
                         rel="noopener noreferrer" 
-                        className="inline-flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-[#FF0000] dark:hover:text-[#FF0000] font-semibold transition-colors group/link"
+                        className="btn-elite w-full justify-center text-[10px]"
                     >
-                        <i className="fab fa-youtube text-xl group-hover/link:scale-110 transition-transform"></i>
-                        <span>Watch on YouTube</span>
+                        <i className="fab fa-youtube text-lg text-red-500"></i>
+                        <span>Source Intel</span>
                     </a>
                 </div>
             </div>
@@ -102,10 +91,10 @@ const Videos: React.FC = () => {
     const { t } = useLocalization();
 
     const localizedVideos = VIDEOS_DATA.map(v => {
-        const translated = t.VIDEOS_DATA.find(tv => tv.id === v.id);
+        const translated = t.VIDEOS_DATA?.find(tv => tv.id === v.id);
         return {
             ...v,
-            title: translated?.title || '',
+            title: translated?.title || v.id,
             description: translated?.description || '',
         };
     });
@@ -132,7 +121,7 @@ const Videos: React.FC = () => {
                         href="https://www.youtube.com/@EzzAldeenDev" 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-3 bg-[#FF0000]/10 hover:bg-[#FF0000]/20 text-red-600 dark:text-red-500 font-bold py-3 px-8 rounded-full border border-red-500/30 transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-red-500/10"
+                        className="btn-elite px-10 py-5 bg-red-600/5 dark:bg-red-600/10 hover:bg-red-600 border-red-600/20 text-red-600 hover:text-white"
                     >
                         <i className="fab fa-youtube text-2xl"></i>
                         {t.VIDEOS.viewChannel}

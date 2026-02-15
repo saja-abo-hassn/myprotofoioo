@@ -5,102 +5,92 @@ import TypingAnimator from './TypingAnimator';
 const Hero: React.FC = () => {
   const { t } = useLocalization();
 
-  const triggerHapticFeedback = () => {
-    if (navigator.vibrate) {
-      navigator.vibrate(10);
-    }
-  };
-
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="home" className="min-h-[90vh] flex items-center justify-center relative section-animate pt-24 lg:pt-0">
-      
-      {/* Background Glows */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-sky-400/20 dark:bg-sky-500/20 rounded-full blur-[100px] opacity-30 pointer-events-none z-0"></div>
-      <div className="absolute top-1/3 right-1/4 w-[300px] h-[300px] bg-teal-400/20 dark:bg-teal-500/20 rounded-full blur-[80px] opacity-20 pointer-events-none z-0"></div>
+    <section id="home" className="relative min-h-screen flex flex-col items-center justify-center pt-20 px-6 overflow-hidden">
+      {/* Dynamic Aura Background */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-[50%] h-[50%] bg-sky-500/10 dark:bg-sky-500/20 blur-[150px] animate-glow-pulse"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-[50%] h-[50%] bg-teal-500/10 dark:bg-teal-500/20 blur-[150px] animate-glow-pulse" style={{ animationDelay: '2s' }}></div>
+      </div>
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+      <div className="container mx-auto relative z-10">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-16">
           
-          {/* Text Content */}
+          {/* Content Side */}
           <div className="flex-1 text-center lg:text-left order-2 lg:order-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/60 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 mb-6 backdrop-blur-sm animate-fade-in-up shadow-sm">
-               <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-               <span className="text-xs font-medium text-slate-700 dark:text-slate-300 uppercase tracking-wider">Available for work</span>
+            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 backdrop-blur-md mb-8 animate-fade-in-up">
+              <span className="flex h-3 w-3 relative">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-sky-500"></span>
+              </span>
+              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-500 dark:text-white/60">Available for Engineering Roles</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-slate-900 dark:text-slate-50 leading-[1.1] mb-6 tracking-tight">
-              <span className="block text-slate-600 dark:text-slate-300 text-2xl sm:text-3xl lg:text-4xl font-semibold mb-2">{t.HERO.greeting}</span>
-              <span className="text-gradient">{t.HERO.name}</span>
+            <h1 className="text-6xl sm:text-7xl lg:text-[100px] font-black tracking-tighter leading-[0.85] mb-10">
+              <span className="block text-slate-900 dark:text-white opacity-40 text-2xl sm:text-3xl font-medium tracking-normal mb-6">Backend Engineer</span>
+              <span className="block bg-gradient-to-r from-sky-600 via-slate-800 to-teal-600 dark:from-sky-400 dark:via-white dark:to-teal-400 bg-clip-text text-transparent drop-shadow-2xl">Izzedeen</span>
+              <span className="block text-slate-900 dark:text-white">Alfarra.</span>
             </h1>
 
-            <div className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed min-h-[60px]">
-               <TypingAnimator text={t.HERO.title} speed={40} />
+            <div className="max-w-xl text-lg sm:text-xl text-slate-600 dark:text-slate-400 font-medium leading-relaxed mb-12">
+              <TypingAnimator text={t.HERO.title} speed={25} />
             </div>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+
+            <div className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
               <button
-                onClick={() => {
-                  triggerHapticFeedback();
-                  scrollToSection('projects');
-                }}
-                className="group relative px-8 py-4 bg-gradient-to-r from-sky-500 to-teal-600 rounded-full text-white font-bold shadow-lg shadow-sky-500/25 overflow-hidden transition-all hover:scale-105 hover:shadow-sky-500/40"
+                onClick={() => scrollToSection('about')}
+                className="btn-elite btn-elite-primary text-sm tracking-widest shadow-[0_20px_40px_-15px_rgba(14,165,233,0.5)]"
               >
-                <span className="relative z-10 flex items-center gap-2">
-                   {t.NAV_LINKS.projects} <i className="fas fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
-                </span>
-                <div className="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover:animate-[shine_1s_infinite]"></div>
+                <span>About Me</span>
+                <i className="fas fa-chevron-right text-xs"></i>
               </button>
               
-              <button
-                onClick={() => {
-                  triggerHapticFeedback();
-                  scrollToSection('contact');
-                }}
-                className="px-8 py-4 bg-white/50 dark:bg-slate-800/50 backdrop-blur-md border border-slate-200 dark:border-slate-700 rounded-full text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 transition-all hover:scale-105"
+              <a
+                href="https://calendly.com/izzedeenalfarra123/30min"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-elite text-sm tracking-widest"
               >
-                {t.HERO.contactButton}
-              </button>
-            </div>
-            
-            <div className="mt-12 flex items-center justify-center lg:justify-start gap-6 text-slate-500 dark:text-slate-500">
-               <a href="https://github.com/z4dev" target="_blank" rel="noreferrer" className="hover:text-slate-900 dark:hover:text-white transition-colors text-2xl"><i className="fab fa-github"></i></a>
-               <a href="https://www.linkedin.com/in/z4dev" target="_blank" rel="noreferrer" className="hover:text-sky-600 dark:hover:text-sky-400 transition-colors text-2xl"><i className="fab fa-linkedin"></i></a>
-               <a href="https://www.youtube.com/@EzzAldeenDev" target="_blank" rel="noreferrer" className="hover:text-red-500 transition-colors text-2xl"><i className="fab fa-youtube"></i></a>
+                <i className="fas fa-calendar text-sky-500 dark:text-sky-400"></i>
+                <span>Coffee Chat</span>
+              </a>
             </div>
           </div>
 
-          {/* Image Content */}
-          <div className="flex-1 order-1 lg:order-2 flex justify-center lg:justify-end relative">
-             <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[450px] lg:h-[450px]">
-                {/* Decorative Circles */}
-                <div className="absolute inset-0 rounded-full border border-sky-500/20 animate-[spin_10s_linear_infinite]"></div>
-                <div className="absolute inset-4 rounded-full border border-teal-500/20 animate-[spin_15s_linear_infinite_reverse]"></div>
+          {/* Image Side */}
+          <div className="flex-1 flex justify-center lg:justify-end order-1 lg:order-2">
+            <div className="relative group animate-float">
+              {/* Geometric Frame Elements */}
+              <div className="absolute -inset-4 border border-slate-900/5 dark:border-white/5 rounded-[3rem] animate-spin-slow pointer-events-none"></div>
+              
+              {/* Main Image Container */}
+              <div className="relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[480px] lg:h-[480px] rounded-[2.5rem] overflow-hidden border border-slate-900/10 dark:border-white/10 shadow-2xl bg-slate-200 dark:bg-slate-900 ring-8 ring-slate-900/5 dark:ring-white/5">
+                <img 
+                  src="https://res.cloudinary.com/dum7hf1zx/image/upload/v1771148043/1769523702131_yyuzv0.png"
+                  alt="Izzedeen Alfarra Profile" 
+                  className="w-full h-full object-cover transition-all duration-700 transform group-hover:scale-105"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop";
+                  }}
+                />
                 
-                {/* Main Image */}
-                <div className="absolute inset-0 m-4 rounded-full overflow-hidden border-4 border-white/50 dark:border-slate-900 shadow-2xl bg-slate-100 dark:bg-slate-800 relative z-10 group">
-                    <img 
-                      src="https://res.cloudinary.com/da7it6zox/image/upload/w_800,h_800,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png"
-                      alt="Izzedeen Alfarra" 
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
-                      loading="eager"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                {/* Overlays */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-40 dark:opacity-60"></div>
+                <div className="absolute bottom-8 left-8 right-8 flex items-end justify-between">
+                   <div className="text-left">
+                      <p className="text-white/60 dark:text-white/40 text-[10px] uppercase tracking-widest font-black mb-1">Status</p>
+                      <p className="text-white font-bold text-sm tracking-tight">System Online v.2026</p>
+                   </div>
+                   <div className="w-12 h-12 bg-white/20 dark:bg-white/10 backdrop-blur-xl rounded-2xl flex items-center justify-center border border-white/20">
+                      <i className="fas fa-terminal text-sky-400"></i>
+                   </div>
                 </div>
-
-                {/* Floating Badges */}
-                <div className="absolute -top-4 -left-4 sm:top-10 sm:-left-4 lg:-left-10 bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200 dark:border-slate-700 p-2 sm:p-3 rounded-xl sm:rounded-2xl shadow-xl animate-float z-20 flex items-center gap-2 sm:gap-3 scale-75 sm:scale-100 origin-top-left">
-                    <i className="fab fa-node-js text-green-600 dark:text-green-500 text-lg sm:text-2xl"></i>
-                    <span className="font-bold text-slate-800 dark:text-slate-200 text-xs sm:text-base">Node.js Expert</span>
-                </div>
-                <div className="absolute -bottom-4 -right-4 sm:bottom-10 sm:-right-4 lg:right-0 bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200 dark:border-slate-700 p-2 sm:p-3 rounded-xl sm:rounded-2xl shadow-xl animate-float [animation-delay:2s] z-20 flex items-center gap-2 sm:gap-3 scale-75 sm:scale-100 origin-bottom-right">
-                    <i className="fas fa-server text-sky-600 dark:text-sky-500 text-lg sm:text-xl"></i>
-                    <span className="font-bold text-slate-800 dark:text-slate-200 text-xs sm:text-base">Scalable Systems</span>
-                </div>
-             </div>
+              </div>
+            </div>
           </div>
 
         </div>

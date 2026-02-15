@@ -1,148 +1,82 @@
-import React, { useState } from 'react';
-import type { Experience, Education } from '../types';
+import React from 'react';
 import { useLocalization } from '../hooks/useLocalization';
 
-const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
-  <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-12 text-center relative">
-    {title}
-    <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r rtl:bg-gradient-to-l from-sky-500 to-teal-500 rounded-full"></span>
-  </h2>
-);
-
-const TimelineItem: React.FC<{ item: Experience | Education, index: number }> = ({ item, index }) => {
-    const isEven = index % 2 === 0;
-    
-    // Determine the alignment classes based on the index for desktop view
-    const alignmentClasses = isEven 
-      ? 'lg:self-start lg:text-left lg:pr-12' 
-      : 'lg:self-end lg:text-right lg:pl-12';
-
-    return (
-        <div className={`relative w-full lg:w-1/2 flex ${isEven ? 'lg:justify-start' : 'lg:justify-end'} ${alignmentClasses} pl-12 lg:pl-0`}>
-
-            <div className="glass-card p-6 mb-8 transform lg:hover:-translate-y-1 lg:hover:scale-[1.02] w-full animate-fade-in-up" style={{ animationDelay: `${index * 100}ms` }}>
-                <div className="flex flex-col lg:flex-row items-start justify-between mb-3 flex-wrap gap-2">
-                    <div className="flex-1">
-                        <h4 className="text-lg md:text-xl font-bold text-slate-800 dark:text-slate-100">
-                          {'title' in item ? item.title : item.degree}
-                        </h4>
-                        <p className="text-base font-normal text-slate-600 dark:text-slate-300 mt-1">
-                            {'company' in item ? item.company : item.institution}
-                        </p>
-                    </div>
-                    <span className="text-sm font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-900/50 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 whitespace-nowrap mt-1">
-                        {item.date}
-                    </span>
-                </div>
-                
-                {Array.isArray(item.description) && (
-                  <ul className={`list-disc list-inside text-slate-600 dark:text-slate-300 space-y-2 text-sm marker:text-sky-500 pt-2 border-t border-slate-200 dark:border-slate-800/50 mt-4 ${isEven ? 'lg:text-left' : 'lg:text-right'}`}>
-                    {item.description.map((d, i) => <li key={i}>{d}</li>)}
-                  </ul>
-                )}
-            </div>
-        </div>
-    );
-};
-
 const About: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'experience' | 'education'>('experience');
   const { t } = useLocalization();
 
-  const getIconForCategory = (category: string) => {
-    const iconMap: { [key: string]: string } = {
-      // English keys
-      "Programming Languages": "fa-code",
-      "Backend Frameworks": "fa-server",
-      "Frontend Technologies": "fa-desktop",
-      "Databases": "fa-database",
-      "ORMs & ODMs": "fa-layer-group",
-      "DevOps & Tools": "fa-tools",
-      "Project Management": "fa-tasks",
-      "Data Analysis": "fa-chart-bar",
-      // Arabic keys
-      "لغات البرمجة": "fa-code",
-      "Frontend (مزايا سريعة)": "fa-desktop",
-      "قواعد البيانات": "fa-database",
-      "إدارة المشاريع": "fa-tasks",
-      "تحليل البيانات": "fa-chart-bar",
-    };
-    return iconMap[category] || 'fa-microchip'; // fallback icon
-  };
-  
-  const renderTimelineContent = () => {
-      const data = activeTab === 'experience' ? t.EXPERIENCE_DATA : t.EDUCATION_DATA;
-      return (
-          <div className="timeline-container relative w-full flex flex-col items-center">
-              {data.map((item, index) => <TimelineItem key={index} item={item} index={index} />)}
-          </div>
-      );
-  };
-  
-  const tabs = [
-      { id: 'experience', label: t.ABOUT.experienceTab },
-      { id: 'education', label: t.ABOUT.educationTab },
-  ]
-
   return (
-    <section id="about" className="py-24 section-animate">
+    <section id="about" className="py-32 relative">
       <div className="container mx-auto px-6">
-        <SectionTitle title={t.ABOUT.title} />
-        
-        <p className="text-slate-600 dark:text-slate-300 text-lg mb-16 text-center max-w-3xl mx-auto leading-relaxed">
-            {t.ABOUT.bio}
-        </p>
+        <header className="mb-20">
+          <h2 className="text-4xl sm:text-6xl font-black text-slate-900 dark:text-white tracking-tighter mb-4 text-glow">Engineering Core.</h2>
+          <p className="text-slate-500 font-bold uppercase tracking-[0.3em] text-sm">Dedicated to performance</p>
+        </header>
 
-        <div className="mb-20">
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-12 text-center">{t.ABOUT.skillsTitle}</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {t.SKILLS_DATA.skills.map(({ category, items }) => (
-                <div key={category} className="glass-card p-6 flex flex-col items-start text-left h-full transition-transform transform hover:-translate-y-2">
-                    <div className="flex items-center gap-4 mb-4">
-                        <div className="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-900/50 flex items-center justify-center border-2 border-slate-200 dark:border-slate-700 flex-shrink-0">
-                            <i className={`fas ${getIconForCategory(category)} text-sky-500 dark:text-sky-400 text-2xl`}></i>
-                        </div>
-                        <h4 className="text-lg font-bold text-slate-800 dark:text-slate-100">{category}</h4>
-                    </div>
-                    <ul className="space-y-2.5 w-full">
-                        {items.map(skill => (
-                            <li key={skill} className="flex items-center gap-3 text-slate-600 dark:text-slate-300 text-sm">
-                                <i className="fas fa-check-circle text-teal-500 text-sm opacity-80"></i>
-                                <span>{skill}</span>
-                            </li>
-                        ))}
-                    </ul>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          
+          {/* Main Bio Card */}
+          <div className="bento-box p-10 md:col-span-8 flex flex-col justify-center">
+             <i className="fas fa-microchip text-sky-500 text-3xl mb-8"></i>
+             <p className="text-2xl sm:text-3xl font-medium text-slate-800 dark:text-white leading-snug mb-8">
+               {t.ABOUT.bio}
+             </p>
+             <div className="flex flex-wrap gap-4">
+                <div className="px-4 py-2 bg-slate-900/5 dark:bg-white/5 rounded-xl border border-slate-900/10 dark:border-white/10 text-xs font-black uppercase tracking-widest text-slate-600 dark:text-white/60">Node.js</div>
+                <div className="px-4 py-2 bg-slate-900/5 dark:bg-white/5 rounded-xl border border-slate-900/10 dark:border-white/10 text-xs font-black uppercase tracking-widest text-slate-600 dark:text-white/60">TypeScript</div>
+                <div className="px-4 py-2 bg-slate-900/5 dark:bg-white/5 rounded-xl border border-slate-900/10 dark:border-white/10 text-xs font-black uppercase tracking-widest text-slate-600 dark:text-white/60">PostgreSQL</div>
+             </div>
+          </div>
+
+          {/* Stats Card - Experience */}
+          <div className="bento-box p-10 md:col-span-4 bg-gradient-to-br from-sky-500 to-teal-500 text-white flex flex-col justify-between group overflow-hidden relative border-none">
+             <div className="relative z-10">
+                <h4 className="text-sm font-black uppercase tracking-widest mb-2 opacity-70">Experience</h4>
+                <p className="text-7xl font-black mb-1 group-hover:scale-110 transition-transform duration-500">3</p>
+                <p className="text-sm font-bold opacity-80 uppercase tracking-widest">Years of Production</p>
+             </div>
+             <i className="fas fa-server text-white/10 text-[120px] absolute -bottom-6 -right-6 rotate-12 transition-transform group-hover:rotate-0 duration-700"></i>
+          </div>
+
+          {/* LinkedIn Influence Stats Card */}
+          <div className="bento-box p-10 md:col-span-4 flex flex-col justify-center group overflow-hidden relative dark:bg-slate-900">
+             <div className="relative z-10">
+                <div className="flex items-center gap-3 mb-4">
+                   <i className="fab fa-linkedin text-3xl text-sky-500"></i>
+                   <span className="px-3 py-1 bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 text-[10px] font-black uppercase rounded-full border border-sky-500/30">Top 20 JS Contributor</span>
                 </div>
-            ))}
-            </div>
-        </div>
-            
-        <div className="mt-16">
-            <div className="flex justify-center items-center gap-6 mb-12 border-b-2 border-slate-200 dark:border-slate-800 pb-4 max-w-sm mx-auto">
-                {tabs.map((tab) => (
-                    <button
-                        key={tab.id}
-                        onClick={() => setActiveTab(tab.id as any)}
-                        className={`
-                            capitalize text-lg text-center font-semibold py-2 px-4
-                            transition-colors duration-300 relative whitespace-nowrap 
-                            ${activeTab === tab.id 
-                                ? 'text-slate-900 dark:text-white' 
-                                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
-                            }
-                        `}
-                    >
-                        {tab.label}
-                        {activeTab === tab.id && (
-                             <span className="absolute bottom-[-18px] left-0 w-full h-1 bg-gradient-to-r rtl:bg-gradient-to-l from-sky-500 to-teal-500 rounded-full animate-fade-in-up"></span>
-                        )}
-                    </button>
-                ))}
-            </div>
+                <p className="text-6xl font-black mb-1 text-slate-900 dark:text-white">5K+</p>
+                <p className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Followers & Growing</p>
+             </div>
+          </div>
 
-            <div className="mt-12 min-h-[300px]">
-                {renderTimelineContent()}
+          {/* Skills Grid */}
+          {t.SKILLS_DATA.skills.map((skill, idx) => (
+            <div key={idx} className={`bento-box p-8 md:col-span-4 hover:bg-slate-900/5 dark:hover:bg-white/[0.03]`}>
+               <h4 className="text-sky-600 dark:text-sky-400 font-black text-xs uppercase tracking-widest mb-6">{skill.category}</h4>
+               <ul className="space-y-3">
+                 {skill.items.map(item => (
+                   <li key={item} className="text-slate-700 dark:text-white/80 font-bold text-sm flex items-center gap-2">
+                     <span className="w-1.5 h-1.5 rounded-full bg-slate-900/20 dark:bg-white/20"></span>
+                     {item}
+                   </li>
+                 ))}
+               </ul>
             </div>
+          ))}
+
+          {/* Large Mentorship Promo */}
+          <div className="bento-box p-10 md:col-span-12 flex flex-col md:flex-row items-center justify-between gap-10 dark:bg-slate-950 border-slate-900/5 dark:border-white/5">
+             <div className="flex-1 text-center md:text-left">
+                <h3 className="text-3xl font-black text-slate-900 dark:text-white mb-4">Sharing Knowledge, Scaling Impact.</h3>
+                <p className="text-slate-600 dark:text-slate-400 font-medium text-lg leading-relaxed max-w-2xl">
+                  {t.MENTORSHIP.description2}
+                </p>
+             </div>
+             <a href="https://calendly.com/izzedeenalfarra123/30min" className="btn-elite btn-elite-primary min-w-[240px] justify-center">
+                <span>Book A Coffee Chat</span>
+             </a>
+          </div>
+
         </div>
       </div>
     </section>

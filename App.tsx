@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
-import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import AIChatWidget from './components/AIChatWidget';
@@ -12,8 +11,8 @@ import OfflineGame from './components/OfflineGame';
 import Articles from './components/Articles';
 import Videos from './components/Videos';
 import CVModal from './components/CVModal';
+import Mentorship from './components/Mentorship';
 
-// Custom hook for scroll animations
 const useScrollAnimate = (isOffline: boolean) => {
   useEffect(() => {
     if (isOffline) return;
@@ -48,7 +47,7 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const hash = window.location.hash;
-    if (hash && (hash.startsWith('#article-') || hash.startsWith('#project-') || hash.startsWith('#videos'))) {
+    if (hash && (hash.startsWith('#article-') || hash.startsWith('#videos'))) {
       setTimeout(() => {
         const element = document.getElementById(hash.substring(1));
         if (element) {
@@ -67,9 +66,8 @@ const App: React.FC = () => {
     <div className="relative min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50 leading-relaxed overflow-x-hidden transition-colors duration-300">
       {/* Global Background Elements */}
       <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-300/20 dark:bg-indigo-900/10 rounded-full blur-[120px]"></div>
-          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-teal-300/20 dark:bg-teal-900/10 rounded-full blur-[120px]"></div>
-          <div className="absolute top-[20%] right-[10%] w-[20%] h-[20%] bg-sky-300/20 dark:bg-sky-900/10 rounded-full blur-[100px]"></div>
+          <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-sky-500/10 dark:bg-sky-500/5 rounded-full blur-[140px] animate-glow-pulse"></div>
+          <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-teal-500/10 dark:bg-teal-500/5 rounded-full blur-[140px] animate-glow-pulse" style={{ animationDelay: '1s' }}></div>
       </div>
 
       {isOffline ? (
@@ -78,10 +76,10 @@ const App: React.FC = () => {
         <div className="relative z-10 flex flex-col min-h-screen">
           <Header isModalOpen={isCvModalOpen} />
           
-          <main className="flex-grow container mx-auto px-4 sm:px-6 py-8 flex flex-col gap-20 lg:gap-32">
+          <main className="flex-grow container mx-auto px-4 sm:px-6 py-8 flex flex-col gap-20 lg:gap-40">
             <Hero />
             <About />
-            <Projects />
+            <Mentorship />
             <Videos />
             <Articles />
             <Contact onOpenCvModal={() => setIsCvModalOpen(true)} />

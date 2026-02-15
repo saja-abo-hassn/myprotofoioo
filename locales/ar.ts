@@ -1,30 +1,34 @@
-
-
 import type { Skill, Experience, Education } from '../types';
 
 export const NAV_LINKS = {
   home: "الرئيسية",
-  about: "عني",
-  projects: "المشاريع",
+  about: "عنّي",
   articles: "المقالات",
-  videos: "الفيديوهات",
+  videos: "فيديو",
   contact: "تواصل",
 };
 
 export const HERO = {
-  greeting: "يا هلا، أنا",
+  greeting: "تطوير أنظمة الـ Backend",
   name: "عز الدين الفرا",
-  title: "مهندس Back-End. ببني أنظمة قوية وقابلة للتوسع باستخدام Node.js و Nest.js، وبشارك محتوى تقني على LinkedIn و YouTube عن تجاربي العملية.",
-  aboutButton: "تعرف عليّ أكثر",
+  title: "مطور Backend متخصص في Node.js. ضمن قائمة أفضل 20 صانع محتوى لجافا سكريبت على LinkedIn وبمجتمع يضم 5000+ متابع.",
+  aboutButton: "عنّي",
   contactButton: "تواصل معي",
+  bookMeeting: "احجز جلسة قهوة تقنية",
 };
 
 export const ABOUT = {
-  title: "عنّي",
-  bio: "مهندس Back-End بخبرة عملية في JavaScript و TypeScript و Node.js و Nest.js. أتصمم وأطوّر REST APIs وقواعد بيانات قابلة للتوسع، وأشتغل على تحسين الأداء وجودة الكود واتباع أفضل الممارسات. عندي خبرة بالتعامل مع عمليات النشر، التكامل المستمر، وإدارة النسخ باستخدام Git—وأحب أشتغل ضمن فرق سريعة الحركة.",
-  skillsTitle: "المهارات",
+  title: "تطوير الأنظمة",
+  bio: "مطور Backend بخبرة 3 سنوات. بالإضافة للهندسة، أنا مؤثر تقني على LinkedIn، مصنف ضمن أفضل 20 في JavaScript، أشارك خبراتي مع مجتمع يضم أكثر من 5000 مطور ومهتم بالتقنية.",
+  skillsTitle: "المهارات التقنية",
   experienceTab: "الخبرة",
-  educationTab: "المؤهلات",
+  educationTab: "التعليم",
+};
+
+export const MENTORSHIP = {
+  title: "النمو والاستراتيجية",
+  description1: "سد الفجوة بين الكود البرمجي والنمو المهني الحقيقي.",
+  description2: "أقدم جلسات قهوة تقنية للمطورين وصناع المحتوى. سواء كان الأمر يتعلق بتصميم أنظمة Backend أو بناء حضور مهني قوي على LinkedIn، أشاركك الاستراتيجيات التي ساعدتني في الوصول لـ 5000 متابع وتصنيف الـ Top 20.",
 };
 
 export const SKILLS_DATA = {
@@ -33,64 +37,41 @@ export const SKILLS_DATA = {
   },
   skills: [
     {
-      category: "لغات البرمجة",
-      items: ["JavaScript", "TypeScript", "PHP", "Python"],
+      category: "اللغات",
+      items: ["TypeScript", "Python", "PHP", "JavaScript"],
     },
     {
-      category: "Backend Frameworks",
-      items: ["Node.js", "Express.js", "Nest.js"],
+      category: "الإطارات",
+      items: ["Nest.js", "Next.js", "Express.js"],
     },
     {
-      category: "Frontend (مزايا سريعة)",
-      items: ["React.js", "Next.js", "HTML", "CSS"],
+      category: "Cloud/DevOps",
+      items: ["AWS", "Docker", "Kubernetes"],
     },
     {
       category: "قواعد البيانات",
-      items: ["MySQL", "PostgreSQL", "MongoDB"],
-    },
-    {
-      category: "ORM / ODM",
-      items: ["TypeORM", "Prisma", "Mongoose"],
-    },
-    {
-      category: "DevOps & Tools",
-      items: ["Docker", "Git", "GitHub", "AWS", "Render"],
-    },
-    {
-      category: "إدارة المشاريع",
-      items: ["Slack", "GitHub Projects", "Agile", "Discord"],
-    },
-    {
-      category: "تحليل البيانات",
-      items: ["SQL", "Python (Pandas, NumPy, Matplotlib)"],
+      items: ["PostgreSQL", "MongoDB", "Redis", "ElasticSearch"],
     },
   ] as Skill[],
 };
 
 export const EXPERIENCE_DATA: Experience[] = [
   {
-    date: "مايو 2024 – نوفمبر 2024",
-    title: "مهندس Back-End",
-    company: "DigiFly Group — القاهرة، مصر",
+    date: "يناير 2025 – الحاضر",
+    title: "مطور Backend",
+    company: "Global Tech Solutions (عن بعد)",
     description: [
-      "طورت وحافظت على خوادم قابلة للتوسع باستخدام Node.js و Express.js لخدمة آلاف المستخدمين يومياً مع مستوى توافُر ~99.9%.",
-      "صممت وثّقت REST APIs باستخدام Swagger، وسهّلت على المطورين الجدد يتأقلموا أسرع بنحو 30%.",
-      "دمجت بوابة دفع آمنة دعمت معاملات أكثر من 1500 مستخدم وحسّنت معدل نجاح الدفع بنسبة ~25%.",
-      "حسّنت نقاط نهاية الـ API فقلّلت زمن الاستجابة من ~800ms إلى ~400ms—تحسّن واضح بأداء التطبيق.",
-      "نفّذت رفع ملفات وصور مع تخزين سحابي (Cloudinary & AWS S3)، وتعاملنا مع آلاف الرفع شهرياً.",
-      "شاركت في سير عمل Agile ودرست دورات تطوير متعددة مع التزام كامل بالمواعيد النهائية.",
-      "طبّقت ممارسات تصميم APIs وCI/CD فتناقصت تقارير الأخطاء بعد النشر بنحو 35%.",
+      "تطوير microservices لأكثر من مليون مستخدم نشط باستخدام Nest.js و Kubernetes.",
+      "تحسين أداء البنية التحتية والعمليات السحابية.",
     ],
   },
   {
-    date: "مايو 2023 – أغسطس 2023",
-    title: "متدرب هندسة برمجيات",
-    company: "Gaza Sky Geeks — غزة، فلسطين",
+    date: "مايو 2024 – نوفمبر 2024",
+    title: "مطور Backend",
+    company: "DigiFly Group — القاهرة",
     description: [
-      "طورت مهارات في React.js و Next.js ومفاهيم JavaScript المتقدمة.",
-      "بنيت واجهات سريعة الاستجابة وتعلمت أفضل ممارسات تجربة المستخدم مع توجيه الموجهين.",
-      "شاركت بمراجعات كود وتلقّيت ملاحظات من مطورين كبار حسّنت أسلوبي بالبرمجة.",
-      "استخدمت Git و GitHub للعمل التعاوني والتحكم بالإصدارات بفرق التطوير.",
+      "بناء وصيانة أنظمة التجارة الإلكترونية التي تخدم آلاف المستخدمين.",
+      "تحسين استعلامات قواعد البيانات وتنفيذ بروتوكولات أمان متقدمة.",
     ],
   },
 ];
@@ -98,197 +79,156 @@ export const EXPERIENCE_DATA: Experience[] = [
 export const EDUCATION_DATA: Education[] = [
   {
     date: "2022 – 2027",
-    degree: "بكالوريوس — هندسة برمجيات",
-    institution: "جامعة الأزهر — غزة، فلسطين",
+    degree: "بكالوريوس هندسة البرمجيات",
+    institution: "جامعة الأزهر — غزة",
     description: [
-      "مقرّرات مهمة: أنماط تصميم البرمجيات، مبادئ SOLID، Agile.",
-      "تركيز على الخوارزميات، هياكل البيانات، وأنظمة قواعد البيانات.",
-    ],
-  },
-  {
-    date: "2019 – 2022",
-    degree: "دبلوم STEM (تكنولوجيا المعلومات)",
-    institution: "مدرسة محمد النجار — غزة، فلسطين",
-    description: [
-      "تخصص بتطوير الويب (Frontend & Backend).",
-      "المعدل التراكمي: 4.0 (96%).",
+      "التركيز على تطوير البرمجيات والأنظمة الموزعة.",
     ],
   },
 ];
 
 export const PROJECTS = {
-  title: "المشاريع",
-  viewProject: "عرض المشروع",
-  viewOnGithub: "عرض على GitHub",
-  interactPreview: "اضغط للتفاعل",
+  title: "مشاريع مختارة",
+  viewProject: "زيارة الموقع",
+  viewOnGithub: "كود المصدر",
+  interactPreview: "استكشف",
   share: "مشاركة",
-  linkCopied: "تم نسخ الرابط!",
+  linkCopied: "تم النسخ!",
 };
 
 export const PROJECTS_DATA = [
   {
     id: "hawaak",
-    title: "موقع هواك بيوتي",
-    description: "مشروع فريلانس لموقع تجارة إلكترونية متخصص في مستحضرات التجميل، يتميز بتجربة مستخدم سلسة وتكامل آمن للدفع، تم بناؤه باستخدام Node.js و MongoDB.",
+    title: "منظومة هواك السحابية",
+    description: "منصة تجارة إلكترونية متطورة مع إدارة مخزون ودفع آمن.",
   },
   {
     id: "megatop",
-    title: "MegaTop Store API",
-    description: "تصميم API للتجارة الإلكترونية مع مصادقة آمنة، بوابات دفع، وتحسين استعلامات قواعد البيانات للتعامل مع حجم كبير من الطلبات.",
+    title: "MegaTop API",
+    description: "محرك تجارة إلكترونية مبني على Nest.js مع طبقات أمان متقدمة.",
   },
   {
     id: "roadapp",
-    title: "Road App API",
-    description: "خدمات خلفية لتطبيق ملاحة: تتبع المواقع، تحسين المسارات، وتكامل مع فريق واجهة المستخدم لتجربة سلسة.",
-  },
-  {
-    id: "ecommerce",
-    title: "Node.js Ecommerce API",
-    description: "بناء RESTful API بوظائف تجارة إلكترونية متقدمة، معالجة دفع آمن، وتخزين ملفات مع مصادقة قوية.",
-  },
-  {
-    id: "kayan",
-    title: "API لمستشفيات HIC (كيان)",
-    description: "API آمن وفعّال لإدارة بيانات وإجراءات المستشفيات بالتنسيق مع فريق الصحة.",
-  },
+    title: "Navi-Core",
+    description: "محرك لوجستي يعالج بيانات الموقع الجغرافي في الوقت الحقيقي.",
+  }
 ];
-
-export const ARTICLES = {
-  title: "المقالات",
-  readMore: "اقرأ على LinkedIn",
-  share: "مشاركة",
-  linkCopied: "تم نسخ الرابط!",
-};
 
 export const ARTICLES_DATA = [
   {
     id: "career-motivation",
-    title: "كيف تحافظ على شغفك كمطور؟",
-    image : "https://media.licdn.com/dms/image/v2/D4D22AQGBQuNPe2S-dw/feedshare-shrink_1280/B4DZkygtn3JQAs-/0/1757489070229?e=1763596800&v=beta&t=i9Q4axSePmI1UN_tOzOrZUpkckjgYd1-HmZTjVFsG4k",
-    summary: "نصايح عملية للحفاظ على الدافعية المهنية، وأهمية مشاركة الخبرات لتلهم غيرك.",
+    title: "الأداء في المجال التقني",
+    summary: "رؤى حول النمو المهني والتحفيز المستمر.",
   },
   {
     id: "backend-not-just-apis",
-    title: "دور مهندس Back-End أكبر من كتابة APIs",
-    image : "https://media.licdn.com/dms/image/v2/D4D22AQHt2AUO-KVw8Q/feedshare-shrink_1280/B4DZjqc_LoHsA0-/0/1756280125673?e=1763596800&v=beta&t=z50fl886wbuXx92EDi-8vU36Z2XCom80Hju0dKoOty0",
-    summary: "الـ Back-End مهندس حلول: الأداء، الأمان، والقابلية للتوسع جزء أساسي من شغله.",
-  },
-  {
-    id: "api-types-comparison",
-    title: "مقارنة أنواع الـ APIs: REST, GraphQL, WebSocket & gRPC",
-    image : "https://media.licdn.com/dms/image/v2/D4D22AQHhhwKrI0J5sQ/feedshare-shrink_2048_1536/B4DZafDRO9HQAs-/0/1746425158324?e=1763596800&v=beta&t=xOJlFDyvSuxloeu4BidhJd6qGqkjtU0tRehKG2L57VY",
-    summary: "متى تستخدم كل نوع بناءً على احتياج المشروع ومتطلبات الأداء.",
-  },
-  {
-    id: "structured-clone-deep-cloning",
-    title: "ودّع JSON.parse()، مرحباً structuredClone()!",
-    image : "https://media.licdn.com/dms/image/v2/D4D22AQF6k6q2PNjMPQ/feedshare-shrink_1280/B4DZUnPIbOHIAo-/0/1740120034036?e=1763596800&v=beta&t=nk0WshmpOnuQYwO6hbOwisOl-8XHVMVZWLxWkGJk5T8",
-    summary: "شرح مبسّط للنسخ العميق في JavaScript وكيفية التعامل مع المراجع الدائرية والمجموعات.",
-  },
-  {
-    id: "typescript-pick-omit",
-    title: "Pick و Omit في TypeScript — متى ونستخدمهم",
-    image: "https://media.licdn.com/dms/image/v2/D4D22AQFgIDtOyf100w/feedshare-shrink_1280/B4DZnH0K2vHsAs-/0/1759993967024?e=1763596800&v=beta&t=qBjSsbpdDjg9J4CnMDoBJWEezJA1ESu0OoDCG2_wm5Q",
-    summary: "أمثلة عملية لإنشاء أنواع جديدة من أنواع موجودة بطريقة بسيطة وذكية.",
+    title: "منطق هندسة الـ Backend",
+    summary: "استكشاف أمان الأنظمة وتحسين قواعد البيانات.",
   },
 ];
 
+export const ARTICLES = {
+  title: "مقالات تقنية",
+  readMore: "اقرأ المزيد",
+  share: "مشاركة",
+  linkCopied: "تم النسخ!",
+};
+
 export const VIDEOS = {
-  title: "فيديوهاتي",
-  viewChannel: "شاهد قناتي",
+  title: "مركز التعلم",
+  viewChannel: "شاهد على يوتيوب",
 };
 
 export const VIDEOS_DATA = [
   {
     id: "linkedin-guide",
-    title: "شرح LinkedIn للطلاب والخريجين",
-    description: "فيديو شامل بيشرح للطلاب كيف يضبطوا بروفايل لينكدإن ويستفيدوا منه للحصول على فرص.",
+    title: "Linkedin Master for university student",
+    description: "دليل احترافي لبناء هوية رقمية قوية على لينكد إن للطلاب والمهندسين الجدد.",
   },
   {
     id: "github-guide",
-    title: "شرح GitHub للطلاب",
-    description: "تعرف كيف تستخدم GitHub عشان تعرض مشاريعك وتبني معرض أعمال قوي.",
+    title: "git and github part 1",
+    description: "أساسيات التعامل مع Git و GitHub لإدارة المشاريع البرمجية بكفاءة.",
   }
 ];
 
 export const CONTACT = {
-  getInTouch: "خلّينا نتواصل",
-  description: "مفتوح لفرص جديدة أو مشاريع مشتركة. إذا عندك فكرة، استفسار، أو بدك نصيحة تقنية، راسلني وسأرد عليك بأسرع وقت ممكن.",
-  infoTitle: "معلومات التواصل",
+  getInTouch: "تواصل معي",
+  description: "أنا متاح لتلقي عروض العمل في هندسة الـ Backend والمشاريع التقنية المتخصصة.",
+  infoTitle: "تواصل",
   email: "البريد الإلكتروني",
   phone: "الهاتف",
   location: "الموقع",
   followMe: "تابعني",
   viewCV: "عرض السيرة الذاتية",
   downloadCV: "تحميل PDF",
-  emailCopied: "نسخت الإيميل ✅",
+  emailCopied: "تم نسخ الإيميل!",
   form: {
-    title: "أرسل لي رسالة",
-    nameLabel: "اسمك",
-    emailLabel: "بريدك الإلكتروني",
+    title: "أرسل رسالة",
+    nameLabel: "الاسم",
+    emailLabel: "البريد الإلكتروني",
     subjectLabel: "الموضوع",
     messageLabel: "الرسالة",
-    namePlaceholder: "مثلاً: جون دو",
-    emailPlaceholder: "مثلاً: john.doe@example.com",
-    subjectPlaceholder: "اختر الموضوع...",
-    messagePlaceholder: "اكتب رسالتك هنا...",
-    messageHint: "نصيحة: اضغط Ctrl + Enter للإرسال",
+    namePlaceholder: "اسمك الكريم",
+    emailPlaceholder: "example@email.com",
+    subjectPlaceholder: "ما هو موضوع رسالتك؟",
+    messagePlaceholder: "كيف يمكنني مساعدتك؟",
+    messageHint: "Ctrl+Enter للإرسال",
     subjectOptions: [
-      { value: "build-backend", label: "بناء خدمة Back-end" },
-      { value: "free-consultation", label: "استشارة مجانية" },
-      { value: "teaching", label: "تدريس طالب" },
-      { value: "other", label: "أخرى" },
+      { value: "backend", label: "هندسة Backend" },
+      { value: "mentorship", label: "جلسة استراتيجية" },
+      { value: "consultation", label: "استشارة" },
     ],
-    sendButton: "إرسال الرسالة",
+    sendButton: "إرسال",
     sendingButton: "جاري الإرسال...",
-    successTitle: "تم إرسال الرسالة!",
-    successMessage: "شكراً لك على تواصلك! لقد استلمت رسالتك، وسأعود إليك في أقرب فرصة.",
+    successTitle: "تم الإرسال بنجاح",
+    successMessage: "شكراً لتواصلك! سأرد عليك في أقرب وقت ممكن.",
     sendAnotherButton: "إرسال رسالة أخرى",
-    errorMessage: "عذراً! حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقاً.",
-    rateLimitMessage: "لقد أرسلت الكثير من الرسائل. يرجى الانتظار بضع دقائق قبل المحاولة مرة أخرى."
+    errorMessage: "حدث خطأ ما.",
+    rateLimitMessage: "محاولات كثيرة، انتظر قليلاً."
   }
 };
 
 export const FOOTER = {
-  copyright: "© 2024 عز الدين الفرا — كل الحقوق محفوظة.",
+  copyright: "© 2026 عز الدين الفرا. صُمم للموثوقية.",
 };
 
 export const AI_CHAT = {
-  title: "z4dev-ai Assistant",
-  placeholder: "اسألني أي شي...",
-  errorUnavailable: "المساعد مش متوفر حالياً.",
-  errorResponse: "صار خطأ أثناء المعالجة، جرّب مرة ثانية.",
-  initializing: "عم بتهيئ المساعد...",
+  title: "المساعد الذكي",
+  placeholder: "اسألني عن مهاراتي...",
+  errorUnavailable: "الذكاء الاصطناعي غير متاح.",
+  errorResponse: "خطأ في المعالجة.",
+  initializing: "جاري الاتصال...",
   sources: "المصادر",
   magicTools: {
-    title: "أدوات ذكية",
-    haiku: "اخلق هايكو عن تقنية",
-    explain: "فسّر مفهوم تقني",
-    joke: "نكتة للمطورين",
-    haikuPrompt: "اكتب هايكو عن {tech}.",
-    explainPrompt: "فسّر بسرعة وببساطة شو هي {tech}.",
-    jokePrompt: "قُل نكتة قصيرة للمطوّرين.",
+    title: "إجراءات سريعة",
+    haiku: "هايكو",
+    explain: "شرح مفهوم",
+    joke: "مزحة",
+    haikuPrompt: "اكتب هايكو قصير عن {tech}.",
+    explainPrompt: "اشرح تقنية {tech} باختصار.",
+    jokePrompt: "قل مزحة عن مطوري الـ Backend.",
   },
 };
 
 export const CV_MODAL = {
-  pdfPreviewTitle: "معاينة السيرة الذاتية لـ عز الدين الفرا",
-  loading: "جاري تحميل السيرة الذاتية...",
+  pdfPreviewTitle: "السيرة الذاتية - عز الدين الفرا",
+  loading: "جاري التحميل...",
 };
 
 export const PROJECT_GENERATOR = {
-  title: "مولد أفكار مشاريع بالذكاء الاصطناعي",
-  subtitle: "محتار شو تبني؟ اختر تقنياتك وخلّي الذكاء الاصطناعي يقترح عليك مشروع مميز لمعرض أعمالك.",
-  techLabel: "اختر التقنيات",
-  difficultyLabel: "اختر الصعوبة",
+  title: "مختبر الأفكار",
+  subtitle: "احصل على فكرة مشروع بناءً على مهاراتك.",
+  techLabel: "التقنيات",
+  difficultyLabel: "المستوى",
   difficulties: {
     beginner: "مبتدئ",
     intermediate: "متوسط",
     advanced: "متقدم"
   },
-  buttonText: "ولد لي فكرة",
+  buttonText: "توليد فكرة",
   generatingText: "جاري التفكير...",
-  ideaTitle: "فكرة مشروعك المقترحة",
-  errorSelectTech: "يرجى اختيار تقنية واحدة على الأقل.",
-  errorGeneration: "فشل توليد الفكرة. يرجى المحاولة مرة أخرى.",
+  ideaTitle: "فكرة المشروع",
+  errorSelectTech: "اختر تقنية واحدة على الأقل.",
+  errorGeneration: "فشل في توليد الفكرة.",
 };

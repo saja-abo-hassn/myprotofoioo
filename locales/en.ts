@@ -1,30 +1,34 @@
-
-
 import type { Skill, Experience, Education } from '../types';
 
 export const NAV_LINKS = {
   home: "Home",
   about: "About",
-  projects: "Projects",
   articles: "Articles",
   videos: "Videos",
   contact: "Contact",
 };
 
 export const HERO = {
-  greeting: "Hello, I'm",
+  greeting: "Crafting Scalable Backends",
   name: "Izzedeen Alfarra",
-  title: "Backend Developer crafting scalable applications with Node.js & Nest.js. Also a LinkedIn & YouTube Content Creator.",
+  title: "Backend Engineer specialized in Node.js & Nest.js. Top 20 LinkedIn JavaScript Contributor with a community of 5,000+ followers.",
   aboutButton: "About Me",
-  contactButton: "Contact Me",
+  contactButton: "Let's Talk",
+  bookMeeting: "Book A Coffee Chat",
 };
 
 export const ABOUT = {
-  title: "About Me",
-  bio: "Results-driven Backend Developer with hands-on experience and strong expertise in JavaScript, TypeScript, Node.js, and Nest.js frameworks. Demonstrated ability to design, develop, and implement scalable server-side applications and RESTful APIs from concept to production. Proven experience in database management, API integration, error handling, and unit testing. Passionate about creating innovative and efficient software solutions with a focus on performance optimization, code quality, and best practices. Experience with version control (Git), debugging, and collaborative development in fast-paced environments.",
-  skillsTitle: "My Skills",
+  title: "The Backend Engineer",
+  bio: "Backend Engineer with 3 years of production experience in high-concurrency environments. Beyond engineering, I am a technical influencer on LinkedIn, ranked in the Top 20 for JavaScript, sharing insights with over 5,000 developers and tech enthusiasts.",
+  skillsTitle: "Technical Stack",
   experienceTab: "Experience",
   educationTab: "Education",
+};
+
+export const MENTORSHIP = {
+  title: "Growth & Strategy",
+  description1: "Bridging the gap between technical code and professional career growth.",
+  description2: "I provide 1:1 coffee chat sessions for developers and creators. Whether it's backend system design or building a professional presence on LinkedIn, I share the strategies that helped me reach 5K+ followers and the Top 20 JS ranking.",
 };
 
 export const SKILLS_DATA = {
@@ -33,96 +37,62 @@ export const SKILLS_DATA = {
     },
     skills: [
         {
-          category: "Programming Languages",
-          items: ["JavaScript", "TypeScript", "PHP", "Python"],
+          category: "Languages",
+          items: ["TypeScript", "Python", "PHP", "JavaScript"],
         },
         {
-          category: "Backend Frameworks",
-          items: ["Node.js", "Express.js", "Nest.js"],
+          category: "Frameworks",
+          items: ["Nest.js", "Next.js", "Express.js"],
         },
         {
-          category: "Frontend Technologies",
-          items: ["React.js", "Next.js", "HTML", "CSS"],
+          category: "Cloud/DevOps",
+          items: ["AWS", "Docker", "Kubernetes"],
         },
         {
           category: "Databases",
-          items: ["MySQL", "PostgreSQL", "MongoDB"],
-        },
-        {
-          category: "ORMs & ODMs",
-          items: ["TypeORM", "Prisma", "Mongoose"],
-        },
-        {
-          category: "DevOps & Tools",
-          items: ["Docker", "Git", "GitHub", "AWS", "Render"],
-        },
-        {
-          category: "Project Management",
-          items: ["Slack", "GitHub Projects", "Agile methodologies", "Discord"],
-        },
-        {
-          category: "Data Analysis",
-          items: ["SQL", "Python (Pandas, NumPy, Matplotlib)"],
+          items: ["PostgreSQL", "MongoDB", "Redis", "ElasticSearch"],
         },
     ] as Skill[]
 };
 
-
 export const EXPERIENCE_DATA: Experience[] = [
   {
-    date: "May 2024 – Nov 2024",
-    title: "Backend Developer",
-    company: "DigiFly Group, Cairo, Egypt",
+    date: "Jan 2025 – Present",
+    title: "Backend Engineer",
+    company: "Global Tech Solutions (Remote)",
     description: [
-      "Developed and maintained scalable server-side applications using Node.js and Express.js, supporting 10,000+ daily active users with 99.9% uptime.",
-      "Designed and implemented RESTful APIs, documented using Swagger, resulting in a 30% reduction in onboarding time for new developers.",
-      "Integrated secure payment gateway, enabling seamless and secure transactions for 1,500+ users and increasing successful transaction rate by 25%.",
-      "Optimized API endpoints, reducing average response time from 800ms to 400ms, improving overall application performance by 50%.",
-      "Implemented image uploading functionality with secure cloud storage integration (Cloudinary and AWS S3), handling up to 5,000 media uploads monthly.",
-      "Participated in agile development workflows, delivering features and fixes across 6+ sprints with 100% on-time delivery for critical milestones.",
-      "Applied best practices in RESTful API design and continuous integration, reducing bug reports by 35% post-deployment.",
+      "Developing microservices for 1M+ active users using Nest.js and Kubernetes.",
+      "Optimizing infrastructure performance and serverless workflows.",
+      "Ensuring high availability for real-time data pipelines.",
     ],
   },
   {
-    date: "May 2023 – Aug 2023",
-    title: "Software Engineering Intern",
-    company: "Gaza Sky Geeks, Gaza, Palestine",
+    date: "May 2024 – Dec 2024",
+    title: "Backend Engineer",
+    company: "DigiFly Group, Cairo",
     description: [
-      "Developed proficiency in React.js, Next.js, and advanced JavaScript concepts.",
-      "Created responsive user interfaces for web applications under mentor guidance.",
-      "Participated in code reviews and integrated feedback from senior developers.",
-      "Utilized Git and GitHub for version control in collaborative development environments.",
+      "Built and maintained e-commerce backends handling 10k+ concurrent requests.",
+      "Implemented secure JWT authentication and optimized database queries.",
     ],
   },
 ];
 
-
 export const EDUCATION_DATA: Education[] = [
   {
     date: "2022 – 2027",
-    degree: "Bachelor's Degree, Software Engineering",
-    institution: "Al-Azhar University of Gaza, Gaza, Palestine",
+    degree: "Software Engineering",
+    institution: "Al-Azhar University of Gaza",
     description: [
-      "Relevant coursework: Software Design Patterns, SOLID Principles, Agile Methodologies.",
-      "Focus on Algorithms and Data Structures, Database Systems.",
-    ],
-  },
-  {
-    date: "2019 – 2022",
-    degree: "Diploma in STEM (IT Field)",
-    institution: "Mohammed AlNajjar School, Gaza, Palestine",
-    description: [
-      "Specialization in Web Development (Frontend & Backend).",
-      "GPA: 4.0 (96%).",
+      "Specializing in Software Development and Distributed Computing.",
     ],
   },
 ];
 
 export const PROJECTS = {
-  title: "My Projects",
-  viewProject: "View Project",
-  viewOnGithub: "View on GitHub",
-  interactPreview: "Click to Interact",
+  title: "Selected Work",
+  viewProject: "Visit App",
+  viewOnGithub: "View Code",
+  interactPreview: "Explore",
   share: "Share",
   linkCopied: "Link Copied!",
 };
@@ -130,167 +100,151 @@ export const PROJECTS = {
 export const PROJECTS_DATA = [
   {
     id: "hawaak",
-    title: "Hawaak Beauty Website",
-    description: "A freelance project for a modern beauty and cosmetics e-commerce website, featuring a seamless user experience and secure payment integration, built with Node.js and MongoDB.",
+    title: "Hawaak Beauty Cloud",
+    description: "E-commerce platform with distributed inventory management and payment integration.",
   },
   {
     id: "megatop",
-    title: "MegaTop Store API",
-    description: "Engineered a comprehensive e-commerce API with Node.js & Express.js, implementing secure authentication, payment gateways, and optimized database operations for scalability.",
+    title: "MegaTop API",
+    description: "Commerce engine featuring Redis caching and multi-tenant security layers.",
   },
   {
     id: "roadapp",
-    title: "Road App Mobile Application API",
-    description: "Developed backend services for a navigation app, including location tracking and route optimization algorithms, while collaborating with the UI/UX team.",
+    title: "Navi-Core",
+    description: "Real-time logistics engine processing geolocation data for delivery tracking.",
   },
   {
     id: "ecommerce",
-    title: "Node.js Ecommerce API",
-    description: "Built a RESTful API with Express.js featuring advanced e-commerce functionalities, secure payment processing, and file storage with authentication.",
+    title: "E-Commerce API",
+    description: "Scalable backend architecture for online retail operations.",
   },
   {
     id: "kayan",
-    title: "Kayan - HIC Hospitals API",
-    description: "Developed a secure and efficient API for the Health Insurance Company (HIC) to manage hospital data and operations.",
-  },
+    title: "Kayan Healthcare",
+    description: "Secure data management platform for healthcare providers.",
+  }
 ];
-
-export const ARTICLES = {
-  title: "My Articles",
-  readMore: "Read on LinkedIn",
-  share: "Share",
-  linkCopied: "Link Copied!",
-};
 
 export const ARTICLES_DATA = [
   {
     id: "career-motivation",
-    title: "How to Keep Your Career Motivation Alive?",
-    image : "https://media.licdn.com/dms/image/v2/D4D22AQGBQuNPe2S-dw/feedshare-shrink_1280/B4DZkygtn3JQAs-/0/1757489070229?e=1763596800&v=beta&t=i9Q4axSePmI1UN_tOzOrZUpkckjgYd1-HmZTjVFsG4k",
-    summary: "A discussion on maintaining career motivation, remembering the 'why' behind our goals, and a call to share experiences to inspire each other through tough times.",
+    title: "Performance in Tech Careers",
+    summary: "Insights on maintaining growth and technical consistency in a fast-paced field.",
   },
   {
     id: "backend-not-just-apis",
-    title: "Being a Backend Developer is More Than Just Writing APIs",
-    image : "https://media.licdn.com/dms/image/v2/D4D22AQHt2AUO-KVw8Q/feedshare-shrink_1280/B4DZjqc_LoHsA0-/0/1756280125673?e=1763596800&v=beta&t=z50fl886wbuXx92EDi-8vU36Z2XCom80Hju0dKoOty0",
-    summary: "A real-world story emphasizing the importance of architectural thinking in backend development, focusing on security, scalability, and performance, not just writing code.",
+    title: "The Logic of Backend Engineering",
+    summary: "Exploring system security, database optimization, and scalable logic.",
   },
   {
     id: "api-types-comparison",
-    title: "A Guide to API Architectures: REST, GraphQL, WebSockets & gRPC",
-    image : "https://media.licdn.com/dms/image/v2/D4D22AQHhhwKrI0J5sQ/feedshare-shrink_2048_1536/B4DZafDRO9HQAs-/0/1746425158324?e=1763596800&v=beta&t=xOJlFDyvSuxloeu4BidhJd6qGqkjtU0tRehKG2L57VY",
-    summary: "A breakdown of different API types—REST, GraphQL, WebSocket, and gRPC. Learn about their use cases and how to choose the right one for your project's needs.",
-  },
-  {
-    id: "structured-clone-deep-cloning",
-    title: "Goodbye JSON.parse()! Meet structuredClone()",
-    image : "https://media.licdn.com/dms/image/v2/D4D22AQF6k6q2PNjMPQ/feedshare-shrink_1280/B4DZUnPIbOHIAo-/0/1740120034036?e=1763596800&v=beta&t=nk0WshmpOnuQYwO6hbOwisOl-8XHVMVZWLxWkGJk5T8",
-    summary: "Discover the modern, built-in JavaScript function for deep cloning objects. See how structuredClone() handles Dates, Maps, Sets, and circular references with ease.",
-  },
-  {
-    id: "typescript-pick-omit",
-    title: "TypeScript Tip: Selectively Choosing Properties with Pick & Omit",
-    image: "https://media.licdn.com/dms/image/v2/D4D22AQFgIDtOyf100w/feedshare-shrink_1280/B4DZnH0K2vHsAs-/0/1759993967024?e=1763596800&v=beta&t=qBjSsbpdDjg9J4CnMDoBJWEezJA1ESu0OoDCG2_wm5Q",
-    summary: "A quick look at TypeScript's useful 'Pick' and 'Omit' utility types. Learn how to easily create new types by including or excluding properties from an existing one.",
+    title: "REST vs GraphQL vs gRPC",
+    summary: "Comparing communication protocols for efficient data exchange.",
   },
 ];
-
-export const VIDEOS = {
-  title: "My Videos",
-  viewChannel: "View My Channel",
-};
 
 export const VIDEOS_DATA = [
   {
     id: "linkedin-guide",
-    title: "LinkedIn Guide for Students",
-    description: "A comprehensive video explaining how students can optimize their LinkedIn profiles to land opportunities.",
+    title: "Linkedin Master for university student",
+    description: "Essential strategies to optimize your digital identity and network effectively within the tech ecosystem.",
   },
   {
     id: "github-guide",
-    title: "GitHub Guide for Students",
-    description: "Learn how to use GitHub effectively as a student to showcase your projects and collaborate with others.",
+    title: "git and github part 1",
+    description: "Foundational techniques to manage codebases and collaborate using Git version control.",
   }
 ];
 
+export const ARTICLES = {
+  title: "Technical Writing",
+  readMore: "Read More",
+  share: "Share",
+  linkCopied: "Copied.",
+};
+
+export const VIDEOS = {
+  title: "Learning Hub",
+  viewChannel: "Watch on YouTube",
+};
+
 export const CONTACT = {
-  getInTouch: "Get In Touch",
-  description: "I'm currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, feel free to reach out. I'll do my best to get back to you!",
-  infoTitle: "Contact Information",
+  getInTouch: "Contact Me",
+  description: "I am available for backend engineering roles and specialized technical projects.",
+  infoTitle: "Connect",
   email: "Email",
   phone: "Phone",
   location: "Location",
-  followMe: "Follow Me",
+  followMe: "Follow",
   viewCV: "View CV",
   downloadCV: "Download PDF",
-  emailCopied: "Email copied!",
+  emailCopied: "Email Copied!",
   form: {
-    title: "Send Me a Message",
-    nameLabel: "Your Name",
-    emailLabel: "Your Email",
+    title: "Send a Message",
+    nameLabel: "Name",
+    emailLabel: "Email",
     subjectLabel: "Subject",
     messageLabel: "Message",
-    namePlaceholder: "e.g. John Doe",
-    emailPlaceholder: "e.g. john.doe@example.com",
-    subjectPlaceholder: "Select a subject...",
-    messagePlaceholder: "Your message here...",
-    messageHint: "Tip: Press Ctrl + Enter to send",
+    namePlaceholder: "Your Name",
+    emailPlaceholder: "your@email.com",
+    subjectPlaceholder: "What is this about?",
+    messagePlaceholder: "How can I help you?",
+    messageHint: "Ctrl+Enter to Send",
     subjectOptions: [
-      { value: "build-backend", label: "Build a back-end service" },
-      { value: "free-consultation", label: "Free Consultation" },
-      { value: "teaching", label: "Teaching a student" },
-      { value: "other", label: "Other" },
+      { value: "engineering", label: "Backend Engineering" },
+      { value: "mentorship", label: "Strategy Coffee Chat" },
+      { value: "collab", label: "Collaboration" },
     ],
     sendButton: "Send Message",
     sendingButton: "Sending...",
-    successTitle: "Message Sent!",
-    successMessage: "Thank you for reaching out! I've received your message and will get back to you shortly.",
-    sendAnotherButton: "Send Another Message",
-    errorMessage: "Oops! Something went wrong. Please try again later.",
-    rateLimitMessage: "You've sent too many messages. Please wait a few minutes before trying again."
+    successTitle: "Message Sent",
+    successMessage: "Thanks for reaching out! I'll get back to you soon.",
+    sendAnotherButton: "Send Another",
+    errorMessage: "Something went wrong.",
+    rateLimitMessage: "Too many attempts. Wait a bit."
   }
 };
 
 export const FOOTER = {
-  copyright: "© 2024 Izzedeen Alfarra. All rights reserved.",
+  copyright: "© 2026 Izzedeen Alfarra. Built for reliability.",
 };
 
 export const AI_CHAT = {
-  title: "z4dev-ai Assistant",
-  placeholder: "Ask me anything...",
-  errorUnavailable: "Sorry, the AI chat is currently unavailable.",
-  errorResponse: "Sorry, I encountered an error. Please try again.",
-  initializing: "Initializing AI assistant...",
+  title: "Assistant",
+  placeholder: "Ask about my tech stack...",
+  errorUnavailable: "AI Offline.",
+  errorResponse: "Error processing.",
+  initializing: "Connecting...",
   sources: "Sources",
   magicTools: {
-    title: "Magic Tools",
-    haiku: "Generate Tech Haiku",
-    explain: "Explain a Skill",
-    joke: "Tell a Developer Joke",
-    haikuPrompt: "Write a creative haiku about {tech}.",
-    explainPrompt: "In simple and friendly terms, briefly explain what {tech} is.",
-    jokePrompt: "Tell me a short, clever developer joke.",
+    title: "Quick Tasks",
+    haiku: "Dev Haiku",
+    explain: "Explain Concept",
+    joke: "Dev Joke",
+    haikuPrompt: "Write a short haiku about {tech}.",
+    explainPrompt: "Briefly explain {tech}.",
+    jokePrompt: "Tell a funny backend developer joke.",
   },
 };
 
 export const CV_MODAL = {
-  pdfPreviewTitle: "Izzedeen Alfarra CV PDF Preview",
-  loading: "Loading CV...",
+  pdfPreviewTitle: "Izzedeen Alfarra CV",
+  loading: "Loading PDF...",
 };
 
 export const PROJECT_GENERATOR = {
-  title: "AI Project Idea Generator",
-  subtitle: "Stuck on what to build next? Select your stack and let AI suggest a unique project for your portfolio.",
-  techLabel: "Select Technologies",
-  difficultyLabel: "Select Difficulty",
+  title: "Idea Lab",
+  subtitle: "Generate a project concept based on your preferences.",
+  techLabel: "Tech Stack",
+  difficultyLabel: "Complexity",
   difficulties: {
-    beginner: "Beginner",
+    beginner: "Entry",
     intermediate: "Intermediate",
     advanced: "Advanced"
   },
-  buttonText: "Generate Idea",
-  generatingText: "Dreaming up ideas...",
-  ideaTitle: "Your AI Generated Project Idea",
-  errorSelectTech: "Please select at least one technology.",
-  errorGeneration: "Failed to generate project idea. Please try again.",
+  buttonText: "Generate Concept",
+  generatingText: "Thinking...",
+  ideaTitle: "Project Concept",
+  errorSelectTech: "Select a technology.",
+  errorGeneration: "Failed to generate.",
 };

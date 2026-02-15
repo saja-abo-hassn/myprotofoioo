@@ -2,31 +2,33 @@ import React, { useState } from 'react';
 import { useLocalization } from '../hooks/useLocalization';
 
 const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
-    <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-12 text-center relative">
-      {title}
-      <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-sky-500 to-teal-500 rounded-full"></span>
-    </h2>
-  );
+    <div className="mb-16 text-center">
+        <h2 className="text-4xl sm:text-6xl font-black text-white tracking-tighter mb-4 text-glow">
+            {title}
+        </h2>
+        <div className="w-24 h-1 bg-gradient-to-r from-sky-500 to-teal-400 mx-auto rounded-full"></div>
+    </div>
+);
 
 const ContactInfoItem: React.FC<{icon: string, title: string, value: string, href?: string}> = ({icon, title, value, href}) => (
-    <div className="flex items-center gap-4 glass-card p-4">
-        <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-900/50 flex items-center justify-center border-2 border-slate-200 dark:border-slate-700 flex-shrink-0">
-            <i className={`fas ${icon} text-sky-500 dark:text-sky-400 text-2xl`}></i>
+    <div className="bento-box p-6 flex items-center gap-6 border-white/5 hover:border-sky-500/30">
+        <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 flex-shrink-0 text-sky-400">
+            <i className={`fas ${icon} text-xl`}></i>
         </div>
-        <div className="text-left">
-            <h4 className="font-semibold text-slate-800 dark:text-slate-100 text-base">{title}</h4>
+        <div className="text-left overflow-hidden">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 mb-1">{title}</h4>
             {href ? (
-                <a href={href} className="text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors break-all text-sm">{value}</a>
+                <a href={href} className="text-white hover:text-sky-400 transition-colors break-all font-bold text-base truncate block">{value}</a>
             ) : (
-                <p className="text-slate-600 dark:text-slate-300 break-all text-sm">{value}</p>
+                <p className="text-white font-bold text-base truncate">{value}</p>
             )}
         </div>
     </div>
 );
 
 const SocialLink: React.FC<{href: string, icon: string, label: string}> = ({href, icon, label}) => (
-     <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-16 h-16 flex items-center justify-center glass-card text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all duration-300 transform hover:scale-110">
-        <i className={`fab ${icon} text-2xl`}></i>
+     <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-14 h-14 flex items-center justify-center bento-box border-white/5 text-slate-400 hover:text-white hover:border-sky-500/30 transition-all duration-300 transform hover:-translate-y-1">
+        <i className={`fab ${icon} text-xl`}></i>
     </a>
 )
 
@@ -102,163 +104,159 @@ const Contact: React.FC<ContactProps> = ({ onOpenCvModal }) => {
   const handleTextareaKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       e.preventDefault();
-      // Use form's built-in submit which triggers the onSubmit handler
       e.currentTarget.form?.requestSubmit();
     }
   };
   
-  const baseInputStyles = "peer w-full bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-300 dark:border-slate-600 rounded-lg py-3 text-slate-900 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500 focus:border-sky-500 transition-all duration-300";
+  const inputGroupClass = "relative group flex flex-col";
+  const baseInputStyles = "peer w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-14 text-white placeholder-transparent focus:outline-none focus:border-sky-500/50 focus:ring-4 focus:ring-sky-500/10 transition-all duration-300";
+  const iconStyles = "absolute left-5 top-[18px] text-slate-500 group-focus-within:text-sky-400 transition-colors pointer-events-none";
+  const labelStyles = "absolute left-14 top-4 text-slate-500 text-sm font-medium transition-all pointer-events-none peer-focus:-translate-y-9 peer-focus:text-sky-400 peer-focus:text-xs peer-[:not(:placeholder-shown)]:-translate-y-9 peer-[:not(:placeholder-shown)]:text-xs";
 
   return (
-    <>
-      <section id="contact" className="py-24 section-animate">
-        <div className="container mx-auto px-6">
-          <SectionTitle title={t.CONTACT.getInTouch} />
-          <p className="text-slate-600 dark:text-slate-300 mb-16 text-lg text-center max-w-3xl mx-auto">
-              {t.CONTACT.description}
-          </p>
+    <section id="contact" className="py-32 relative">
+      <div className="container mx-auto px-6">
+        <SectionTitle title={t.CONTACT.getInTouch} />
 
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
-            
-            {/* Form Column */}
-            <div className="lg:col-span-3">
-              <div className="glass-card p-6 md:p-8">
-                {status.type === 'success' ? (
-                   <div className="text-center py-8 flex flex-col items-center justify-center min-h-[500px] animate-fade-in-up">
-                      <div className="w-20 h-20 rounded-full bg-teal-500/10 flex items-center justify-center mb-6 border-2 border-teal-500/30">
-                          <i className="fas fa-paper-plane text-4xl text-teal-500"></i>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          {/* Form Side */}
+          <div className="lg:col-span-7">
+            <div className="bento-box p-8 sm:p-12 relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none">
+                 <i className="fas fa-envelope-open-text text-9xl"></i>
+              </div>
+
+              {status.type === 'success' ? (
+                 <div className="text-center py-20 animate-fade-in-up">
+                    <div className="w-20 h-20 rounded-full bg-teal-500/20 flex items-center justify-center mb-8 mx-auto border border-teal-500/30">
+                        <i className="fas fa-check text-3xl text-teal-400"></i>
+                    </div>
+                    <h3 className="text-3xl font-black text-white mb-4">{t.CONTACT.form.successTitle}</h3>
+                    <p className="text-slate-400 mb-10 max-w-xs mx-auto">{t.CONTACT.form.successMessage}</p>
+                    <button onClick={resetForm} className="btn-elite text-xs tracking-widest">
+                        <span>{t.CONTACT.form.sendAnotherButton}</span>
+                    </button>
+                </div>
+              ) : (
+                <>
+                  <header className="mb-12">
+                    <h3 className="text-2xl font-black text-white mb-2">{t.CONTACT.form.title}</h3>
+                    <p className="text-slate-500 text-sm font-medium">{t.CONTACT.description}</p>
+                  </header>
+
+                  <form onSubmit={handleSubmit} className="space-y-10">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                      <div className={inputGroupClass}>
+                        <i className={`fas fa-user ${iconStyles}`}></i>
+                        <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} className={baseInputStyles} placeholder="Name" required />
+                        <label htmlFor="name" className={labelStyles}>{t.CONTACT.form.nameLabel}</label>
                       </div>
-                      <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{t.CONTACT.form.successTitle}</h3>
-                      <p className="text-slate-600 dark:text-slate-300 mb-8 max-w-xs mx-auto">{t.CONTACT.form.successMessage}</p>
-                      <button
-                          onClick={resetForm}
-                          className="bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-100 font-bold py-3 px-8 rounded-full border border-slate-200 dark:border-white/10 hover:bg-slate-200 dark:hover:bg-white/10 transition-all duration-300 transform hover:scale-105"
+                      <div className={inputGroupClass}>
+                        <i className={`fas fa-at ${iconStyles}`}></i>
+                        <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} className={baseInputStyles} placeholder="Email" required />
+                        <label htmlFor="email" className={labelStyles}>{t.CONTACT.form.emailLabel}</label>
+                      </div>
+                    </div>
+                    
+                    <div className={inputGroupClass}>
+                      <i className={`fas fa-hashtag ${iconStyles}`}></i>
+                      <select
+                          id="subject"
+                          name="subject"
+                          value={formData.subject}
+                          onChange={handleChange}
+                          className={`${baseInputStyles} appearance-none cursor-pointer`}
+                          required
                       >
-                          {t.CONTACT.form.sendAnotherButton}
-                      </button>
-                  </div>
-                ) : (
-                  <>
-                    <h3 className="text-2xl font-bold text-center mb-8 text-slate-900 dark:text-slate-100">{t.CONTACT.form.title}</h3>
-                    <form onSubmit={handleSubmit} className="space-y-8">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        {/* Name Input */}
-                        <div className="relative">
-                          <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} className={`${baseInputStyles} px-4 pl-11`} placeholder=" " required />
-                          <label htmlFor="name" className="absolute text-slate-500 dark:text-slate-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] rtl:origin-[100%] start-11 peer-focus:text-sky-500 peer-focus:dark:text-sky-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4">{t.CONTACT.form.nameLabel}</label>
-                          <i className="fas fa-user absolute top-3.5 left-4 text-slate-400 peer-focus:text-sky-500 peer-focus:dark:text-sky-400 transition-colors duration-300 pointer-events-none"></i>
-                        </div>
-                        {/* Email Input */}
-                        <div className="relative">
-                          <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} className={`${baseInputStyles} px-4 pl-11`} placeholder=" " required />
-                          <label htmlFor="email" className="absolute text-slate-500 dark:text-slate-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] rtl:origin-[100%] start-11 peer-focus:text-sky-500 peer-focus:dark:text-sky-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4">{t.CONTACT.form.emailLabel}</label>
-                          <i className="fas fa-envelope absolute top-3.5 left-4 text-slate-400 peer-focus:text-sky-500 peer-focus:dark:text-sky-400 transition-colors duration-300 pointer-events-none"></i>
-                        </div>
-                      </div>
-                      {/* Subject Select */}
-                      <div className="relative">
-                        <select
-                            id="subject"
-                            name="subject"
-                            value={formData.subject}
-                            onChange={handleChange}
-                            className={`${baseInputStyles} px-4 pl-11 appearance-none cursor-pointer truncate ${!formData.subject ? 'text-slate-500 dark:text-slate-400' : 'text-slate-900 dark:text-slate-200'}`}
-                            required
-                        >
-                            <option value="" disabled>
-                              {t.CONTACT.form.subjectPlaceholder}
-                            </option>
-                            {t.CONTACT.form.subjectOptions.map((option) => (
-                                <option key={option.value} value={option.label}>
-                                    {option.label}
-                                </option>
-                            ))}
-                        </select>
-                        <i className="fas fa-pen absolute top-3.5 left-4 text-slate-400 peer-focus:text-sky-500 peer-focus:dark:text-sky-400 transition-colors duration-300 pointer-events-none"></i>
-                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400">
-                            <i className="fas fa-chevron-down text-xs"></i>
-                        </div>
-                      </div>
-                      {/* Message Input */}
-                      <div>
-                        <div className="relative">
-                            <textarea id="message" name="message" value={formData.message} onChange={handleChange} onKeyDown={handleTextareaKeyDown} rows={5} className={`${baseInputStyles} px-4 pl-11 pt-3`} placeholder=" " required></textarea>
-                            <label htmlFor="message" className="absolute text-slate-500 dark:text-slate-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] rtl:origin-[100%] start-11 peer-focus:text-sky-500 peer-focus:dark:text-sky-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4">{t.CONTACT.form.messageLabel}</label>
-                            <i className="fas fa-comment-dots absolute top-4 left-4 text-slate-400 peer-focus:text-sky-500 peer-focus:dark:text-sky-400 transition-colors duration-300 pointer-events-none"></i>
-                        </div>
-                        <p className="text-xs text-slate-500 text-end px-2 mt-2">{t.CONTACT.form.messageHint}</p>
-                      </div>
+                          <option value="" disabled>{t.CONTACT.form.subjectPlaceholder}</option>
+                          {t.CONTACT.form.subjectOptions.map((option) => (
+                              <option key={option.value} value={option.label} className="bg-slate-900">{option.label}</option>
+                          ))}
+                      </select>
+                      <i className="fas fa-chevron-down absolute right-5 top-[18px] text-slate-500 text-xs pointer-events-none"></i>
+                    </div>
 
-                      {status.type === 'error' && (
-                        <div className="text-center p-3 rounded-lg text-sm bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-400">
-                          {status.apiMessage || (status.messageKey && t.CONTACT.form[status.messageKey])}
-                        </div>
-                      )}
+                    <div className={inputGroupClass}>
+                        <i className={`fas fa-message ${iconStyles} !top-6`}></i>
+                        <textarea id="message" name="message" value={formData.message} onChange={handleChange} onKeyDown={handleTextareaKeyDown} rows={5} className={`${baseInputStyles} !pt-5 !h-40`} placeholder="Message" required></textarea>
+                        <label htmlFor="message" className={`${labelStyles} !top-5`}>{t.CONTACT.form.messageLabel}</label>
+                        <p className="mt-4 text-[10px] text-slate-600 font-bold uppercase tracking-widest flex items-center gap-2">
+                          <i className="fas fa-keyboard"></i>
+                          {t.CONTACT.form.messageHint}
+                        </p>
+                    </div>
 
-                      <div className="text-center pt-2">
-                        <button type="submit" disabled={isLoading} className="bg-gradient-to-r from-sky-500 to-teal-600 text-white font-bold py-3 px-10 rounded-full w-full sm:w-auto hover:from-sky-600 hover:to-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-500/20 disabled:opacity-50 disabled:cursor-not-allowed">
-                           {isLoading ? (
-                              <span className="flex items-center justify-center">
-                                <i className="fas fa-spinner fa-spin me-3"></i>
-                                {t.CONTACT.form.sendingButton}
-                              </span>
-                            ) : (
-                              t.CONTACT.form.sendButton
-                            )}
-                        </button>
+                    {status.type === 'error' && (
+                      <div className="p-4 rounded-xl text-xs bg-red-500/10 border border-red-500/20 text-red-400 font-bold flex items-center gap-3">
+                        <i className="fas fa-triangle-exclamation"></i>
+                        {status.apiMessage || (status.messageKey && t.CONTACT.form[status.messageKey])}
                       </div>
-                    </form>
-                  </>
-                )}
-              </div>
+                    )}
+
+                    <button type="submit" disabled={isLoading} className="btn-elite btn-elite-primary w-full justify-center py-5">
+                       {isLoading ? (
+                         <span className="flex items-center gap-3">
+                           <i className="fas fa-circle-notch fa-spin"></i>
+                           {t.CONTACT.form.sendingButton}
+                         </span>
+                       ) : (
+                         <span className="flex items-center gap-3">
+                           <span>{t.CONTACT.form.sendButton}</span>
+                           <i className="fas fa-paper-plane text-xs"></i>
+                         </span>
+                       )}
+                    </button>
+                  </form>
+                </>
+              )}
             </div>
-
-            {/* Info Column */}
-            <div className="lg:col-span-2 flex flex-col gap-6">
-              <h3 className="text-2xl font-bold text-center text-slate-900 dark:text-slate-100">{t.CONTACT.infoTitle}</h3>
-              
-              <div className="relative glass-card p-4 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-900/50 flex items-center justify-center border-2 border-slate-200 dark:border-slate-700 flex-shrink-0">
-                      <i className={`fas fa-envelope text-sky-500 dark:text-sky-400 text-2xl`}></i>
-                  </div>
-                  <div className="text-left flex-grow">
-                      <h4 className="font-semibold text-slate-800 dark:text-slate-100 text-base">{t.CONTACT.email}</h4>
-                      <a href="mailto:izzedeenalfarra123@gmail.com" className="text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors break-all text-sm min-w-0">izzedeenalfarra123@gmail.com</a>
-                      {copySuccess && <p className="text-sky-600 dark:text-sky-300 text-xs mt-1 transition-opacity duration-300 opacity-100">{copySuccess}</p>}
-                  </div>
-                  <button onClick={handleCopyEmail} className="flex-shrink-0 text-slate-400 hover:text-sky-500 dark:hover:text-sky-400 transition-colors text-lg p-2" aria-label="Copy email" title="Copy email">
-                      <i className="far fa-copy"></i>
-                  </button>
-              </div>
-
-              <ContactInfoItem icon="fa-phone" title={t.CONTACT.phone} value="+20 1018055912" href="tel:+201018055912"/>
-              <ContactInfoItem icon="fa-map-marker-alt" title={t.CONTACT.location} value="Cairo, Egypt" />
-              
-              <div className="pt-4">
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4 text-center">{t.CONTACT.followMe}</h3>
-                  <div className="flex justify-center gap-4">
-                      <SocialLink href="https://github.com/z4dev" icon="fa-github" label="GitHub Profile" />
-                      <SocialLink href="https://www.linkedin.com/in/z4dev" icon="fa-linkedin" label="LinkedIn Profile" />
-                      <SocialLink href="https://discordapp.com/users/993778906010226749" icon="fa-discord" label="Discord Profile" />
-                      <SocialLink href="https://www.instagram.com/z4dev" icon="fa-instagram" label="Instagram Profile" />
-                  </div>
-              </div>
-
-              <div className="mt-6 text-center">
-                  <button 
-                    onClick={onOpenCvModal}
-                    className="block w-full bg-transparent text-sky-600 dark:text-sky-400 font-bold py-3 px-8 rounded-full border-2 border-sky-600 dark:border-sky-400 hover:bg-sky-500/10 dark:hover:bg-sky-400/10 transition-all duration-300 transform hover:scale-105"
-                  >
-                  {t.CONTACT.viewCV}
-                  </button>
-              </div>
-
-            </div>
-
           </div>
+
+          {/* Info Side */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            <div className="bento-box p-8 bg-gradient-to-br from-sky-500/10 to-teal-500/10 border-sky-500/20 group">
+               <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-sky-400 mb-6">Schedule Interface</h4>
+               <a 
+                href="https://calendly.com/izzedeenalfarra123/30min" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center justify-between group/link"
+              >
+                <div>
+                   <h3 className="text-2xl font-black text-white mb-2 group-hover:text-sky-400 transition-colors">Book A Coffee Chat</h3>
+                   <p className="text-slate-400 text-sm font-medium">Direct access to my production calendar.</p>
+                </div>
+                <div className="w-14 h-14 rounded-2xl bg-sky-500 text-white flex items-center justify-center shadow-lg group-hover/link:scale-110 transition-transform">
+                   <i className="fas fa-calendar-alt text-xl"></i>
+                </div>
+              </a>
+            </div>
+
+            <div className="space-y-4">
+              <ContactInfoItem icon="fa-envelope" title={t.CONTACT.email} value="izzedeenalfarra123@gmail.com" href="mailto:izzedeenalfarra123@gmail.com" />
+              <ContactInfoItem icon="fa-phone" title={t.CONTACT.phone} value="+20 1018055912" href="tel:+201018055912" />
+              <ContactInfoItem icon="fa-location-dot" title={t.CONTACT.location} value="Cairo, Egypt" />
+            </div>
+
+            <div className="bento-box p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div>
+                   <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40 mb-2">Digital Dossier</h4>
+                   <button onClick={onOpenCvModal} className="text-white font-bold hover:text-sky-400 transition-colors flex items-center gap-2">
+                      <span>View Engineering CV</span>
+                      <i className="fas fa-file-pdf"></i>
+                   </button>
+                </div>
+                <div className="flex gap-3">
+                    <SocialLink href="https://github.com/z4dev" icon="fa-github" label="GitHub" />
+                    <SocialLink href="https://linkedin.com/in/z4dev" icon="fa-linkedin" label="LinkedIn" />
+                </div>
+            </div>
+          </div>
+
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

@@ -48,13 +48,13 @@ const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
         <header className="flex-shrink-0 p-3 sm:p-4 border-b border-white/10 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
               <img 
-                src="https://res.cloudinary.com/da7it6zox/image/upload/w_96,h_96,c_fill,g_face,f_auto,q_auto/v1760084789/heroSection_a91vk1.png"
+                src="https://res.cloudinary.com/dum7hf1zx/image/upload/v1771148043/1769523702131_yyuzv0.png"
                 alt={t.HERO.name}
-                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-slate-700 flex-shrink-0"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-slate-700 object-cover flex-shrink-0"
               />
               <div className="min-w-0">
                   <h2 id="cv-title" className="text-base sm:text-xl font-bold text-white truncate">{t.HERO.name}</h2>
-                  <p className="text-slate-400 text-xs sm:text-sm truncate">Backend Web Developer | Node.js Developer</p>
+                  <p className="text-slate-400 text-xs sm:text-sm truncate">Backend Engineer</p>
               </div>
           </div>
 
