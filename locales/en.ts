@@ -108,21 +108,6 @@ export const PROJECTS_DATA = [
     title: "MegaTop API",
     description: "Commerce engine featuring Redis caching and multi-tenant security layers.",
   },
-  {
-    id: "roadapp",
-    title: "Navi-Core",
-    description: "Real-time logistics engine processing geolocation data for delivery tracking.",
-  },
-  {
-    id: "ecommerce",
-    title: "E-Commerce API",
-    description: "Scalable backend architecture for online retail operations.",
-  },
-  {
-    id: "kayan",
-    title: "Kayan Healthcare",
-    description: "Secure data management platform for healthcare providers.",
-  }
 ];
 
 export const ARTICLES_DATA = [
@@ -135,11 +120,6 @@ export const ARTICLES_DATA = [
     id: "backend-not-just-apis",
     title: "The Logic of Backend Engineering",
     summary: "Exploring system security, database optimization, and scalable logic.",
-  },
-  {
-    id: "api-types-comparison",
-    title: "REST vs GraphQL vs gRPC",
-    summary: "Comparing communication protocols for efficient data exchange.",
   },
 ];
 

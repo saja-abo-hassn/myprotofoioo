@@ -1,32 +1,20 @@
 import { GoogleGenAI, Chat } from "@google/genai";
 import * as en from '../locales/en';
 import * as ar from '../locales/ar';
-import { PROJECTS_DATA } from '../constants';
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+const getApiKey = () => {
+  try {
+    return process.env.API_KEY || '';
+  } catch (e) {
+    return '';
+  }
+};
+
+const ai = new GoogleGenAI({ apiKey: getApiKey() });
 let chat: Chat | null = null;
 
 const getPortfolioData = (language: 'en' | 'ar') => {
   const t = language === 'ar' ? ar : en;
-
-  const projectList = t.PROJECTS_DATA.map(proj => {
-    const details = PROJECTS_DATA.find(p => p.id === proj.id);
-    const tech = details?.technologies ? details.technologies.join(', ') : 'N/A';
-    const link = details?.link ? details.link : 'N/A';
-    
-    let type = '';
-    if (proj.id === 'hawaak') type = language === 'ar' ? 'عمل حر' : 'Freelance';
-    else if (['megatop', 'roadapp'].includes(proj.id)) type = language === 'ar' ? 'مشروع احترافي' : 'Professional';
-    else type = language === 'ar' ? 'مشروع شخصي' : 'Self-learning';
-
-    return `
-### ${proj.title}
-- Description: ${proj.description}
-- Tech: ${tech}
-- Type: ${type}
-- Link: ${link}
-`;
-  }).join('\n');
 
   return `
 ## Bio
@@ -35,8 +23,10 @@ ${t.ABOUT.bio}
 ## Skills
 ${t.SKILLS_DATA.skills.map(s => `### ${s.category}\n- ${s.items.join(', ')}`).join('\n')}
 
-## Projects
-${projectList}
+## Influence
+Ranked Top 20 for JavaScript on LinkedIn.
+Community of over 5,000 followers.
+Provides mentorship in backend architecture and LinkedIn strategy.
 `;
 };
 
