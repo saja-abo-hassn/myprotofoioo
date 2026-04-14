@@ -9,17 +9,16 @@ export const NAV_LINKS = {
 };
 
 export const HERO = {
-  greeting: "تطوير أنظمة الـ Backend",
-  name: "عز الدين الفرا",
-  title: "مطور Backend متخصص في Node.js. ضمن قائمة أفضل 20 صانع محتوى لجافا سكريبت على LinkedIn وبمجتمع يضم 5000+ متابع.",
+  greeting: "تطوير واجهات المستخدم",
+  name: "سجى أبو حسن",
+  title: "مطورة Frontend متخصصة في React.js و Next.js. بخبرة 3 سنوات في بناء تطبيقات ويب عالية الأداء وواجهات مستخدم استثنائية.",
   aboutButton: "عنّي",
   contactButton: "تواصل معي",
-  bookMeeting: "احجز جلسة قهوة تقنية",
 };
 
 export const ABOUT = {
-  title: "تطوير الأنظمة",
-  bio: "مطور Backend بخبرة 3 سنوات. بالإضافة للهندسة، أنا مؤثر تقني على LinkedIn، مصنف ضمن أفضل 20 في JavaScript، أشارك خبراتي مع مجتمع يضم أكثر من 5000 مطور ومهتم بالتقنية.",
+  title: "بناء الواجهات",
+  bio: "مطورة Frontend بخبرة 3 سنوات في بناء تطبيقات ويب قابلة للتوسع وعالية الأداء. خبيرة في الهندسة الحديثة وتحسين الأداء، مع تركيز عميق على صياغة تجارب مستخدم استثنائية. أستفيد من أدوات الذكاء الاصطناعي المتطورة لتبسيط سير العمل وتقديم حلول مبتكرة.",
   skillsTitle: "المهارات التقنية",
   experienceTab: "الخبرة",
   educationTab: "التعليم",
@@ -28,7 +27,7 @@ export const ABOUT = {
 export const MENTORSHIP = {
   title: "النمو والاستراتيجية",
   description1: "سد الفجوة بين الكود البرمجي والنمو المهني الحقيقي.",
-  description2: "أقدم جلسات قهوة تقنية للمطورين وصناع المحتوى. سواء كان الأمر يتعلق بتصميم أنظمة Backend أو بناء حضور مهني قوي على LinkedIn، أشاركك الاستراتيجيات التي ساعدتني في الوصول لـ 5000 متابع وتصنيف الـ Top 20.",
+  description2: "أقدم جلسات إرشاد للمطورين والمطورات. سواء كان الأمر يتعلق ببناء واجهات Frontend قوية أو تطوير حضور مهني قوي على LinkedIn، أشاركك الاستراتيجيات التي ساعدتني في تحقيق نجاحي.",
 };
 
 export const SKILLS_DATA = {
@@ -38,19 +37,19 @@ export const SKILLS_DATA = {
   skills: [
     {
       category: "اللغات",
-      items: ["TypeScript", "Python", "PHP", "JavaScript"],
+      items: ["JavaScript", "TypeScript", "HTML5", "CSS3"],
     },
     {
       category: "الإطارات",
-      items: ["Nest.js", "Next.js", "Express.js"],
+      items: ["React.js", "Next.js", "Tailwind CSS"],
     },
     {
-      category: "Cloud/DevOps",
-      items: ["AWS", "Docker", "Kubernetes"],
+      category: "أدوات وأنظمة",
+      items: ["Git", "GitHub", "Vite", "npm"],
     },
     {
-      category: "قواعد البيانات",
-      items: ["PostgreSQL", "MongoDB", "Redis", "ElasticSearch"],
+      category: "الذكاء الاصطناعي",
+      items: ["Claude", "Gemini", "v0.dev", "Antigravity"],
     },
   ] as Skill[],
 };
@@ -58,20 +57,20 @@ export const SKILLS_DATA = {
 export const EXPERIENCE_DATA: Experience[] = [
   {
     date: "يناير 2025 – الحاضر",
-    title: "مطور Backend",
-    company: "Global Tech Solutions (عن بعد)",
+    title: "مطورة Frontend",
+    company: "Studio Digital (عن بعد)",
     description: [
-      "تطوير microservices لأكثر من مليون مستخدم نشط باستخدام Nest.js و Kubernetes.",
-      "تحسين أداء البنية التحتية والعمليات السحابية.",
+      "تطوير واجهات مستخدم استثنائية باستخدام React.js و Next.js.",
+      "تحسين أداء التطبيقات وتجربة المستخدم بشكل مستمر.",
     ],
   },
   {
     date: "مايو 2024 – نوفمبر 2024",
-    title: "مطور Backend",
-    company: "DigiFly Group — القاهرة",
+    title: "مطورة Frontend",
+    company: "Pixel Agency — العاصمة",
     description: [
-      "بناء وصيانة أنظمة التجارة الإلكترونية التي تخدم آلاف المستخدمين.",
-      "تحسين استعلامات قواعد البيانات وتنفيذ بروتوكولات أمان متقدمة.",
+      "بناء وصيانة تطبيقات ويب قابلة للتوسع للعملاء الكبار.",
+      "تحسين أداء الـ CSS والـ JavaScript وتطبيق أفضل الممارسات.",
     ],
   },
 ];
@@ -79,10 +78,10 @@ export const EXPERIENCE_DATA: Experience[] = [
 export const EDUCATION_DATA: Education[] = [
   {
     date: "2022 – 2027",
-    degree: "بكالوريوس هندسة البرمجيات",
-    institution: "جامعة الأزهر — غزة",
+    degree: "بكالوريوس علوم الحاسب",
+    institution: "جامعة الملك عبد العزيز — الرياض",
     description: [
-      "التركيز على تطوير البرمجيات والأنظمة الموزعة.",
+      "التركيز على تطوير الويب وواجهات المستخدم.",
     ],
   },
 ];
@@ -98,19 +97,34 @@ export const PROJECTS = {
 
 export const PROJECTS_DATA = [
   {
-    id: "hawaak",
-    title: "منظومة هواك السحابية",
-    description: "منصة تجارة إلكترونية متطورة مع إدارة مخزون ودفع آمن.",
+    id: "tec-store",
+    title: "متجر Tec",
+    description: "متجر إلكتروني عصري للأجهزة الإلكترونية والتقنية مع تجربة مستخدم سلسة.",
   },
   {
-    id: "megatop",
-    title: "MegaTop API",
-    description: "محرك تجارة إلكترونية مبني على Nest.js مع طبقات أمان متقدمة.",
+    id: "pomodoro-garden",
+    title: "حديقة البومودورو",
+    description: "تطبيق إنتاجية يجمع بين مؤقت البومودورو وبناء حديقة افتراضية لتحفيز التركيز.",
   },
   {
-    id: "roadapp",
-    title: "Navi-Core",
-    description: "محرك لوجستي يعالج بيانات الموقع الجغرافي في الوقت الحقيقي.",
+    id: "interiority",
+    title: "إنتيريوريتي (Interiority)",
+    description: "صفحة هبوط احترافية لاستوديو تصميم داخلي تركز على الجمالية والبساطة.",
+  },
+  {
+    id: "restaurant-landing",
+    title: "فود لوفر (Food Lover)",
+    description: "موقع لمطعم يعرض القائمة بتصميم حيوي وجذاب مع خيارات الحجز.",
+  },
+  {
+    id: "hotel-service",
+    title: "فندق HBS",
+    description: "منصة متكاملة لخدمات الفنادق وحجز الغرف مع واجهة مستخدم متطورة.",
+  },
+  {
+    id: "apple-store",
+    title: "متجر آبل (نسخة مطورة)",
+    description: "استنساخ دقيق لمتجر آبل الإلكتروني يبرز مهارات التصميم التفاعلي والرسوم المتحركة.",
   }
 ];
 
@@ -154,7 +168,7 @@ export const VIDEOS_DATA = [
 
 export const CONTACT = {
   getInTouch: "تواصل معي",
-  description: "أنا متاح لتلقي عروض العمل في هندسة الـ Backend والمشاريع التقنية المتخصصة.",
+  description: "أنا متاحة لتلقي عروض العمل في هندسة الـ Frontend والمشاريع التقنية المتخصصة المثيرة للاهتمام.",
   infoTitle: "تواصل",
   email: "البريد الإلكتروني",
   phone: "الهاتف",
@@ -175,8 +189,8 @@ export const CONTACT = {
     messagePlaceholder: "كيف يمكنني مساعدتك؟",
     messageHint: "Ctrl+Enter للإرسال",
     subjectOptions: [
-      { value: "backend", label: "هندسة Backend" },
-      { value: "mentorship", label: "جلسة استراتيجية" },
+      { value: "frontend", label: "هندسة Frontend" },
+      { value: "mentorship", label: "إرشاد" },
       { value: "consultation", label: "استشارة" },
     ],
     sendButton: "إرسال",
@@ -190,7 +204,7 @@ export const CONTACT = {
 };
 
 export const FOOTER = {
-  copyright: "© 2026 عز الدين الفرا. صُمم للموثوقية.",
+  copyright: "© 2026 سجى أبو حسن. صُمم للموثوقية.",
 };
 
 export const AI_CHAT = {
@@ -212,7 +226,7 @@ export const AI_CHAT = {
 };
 
 export const CV_MODAL = {
-  pdfPreviewTitle: "السيرة الذاتية - عز الدين الفرا",
+  pdfPreviewTitle: "السيرة الذاتية - سجى أبو حسن",
   loading: "جاري التحميل...",
 };
 

@@ -4,35 +4,44 @@ import type { Project, Article, Video } from './types';
 
 export const PROJECTS_DATA: Project[] = [
   {
-    id: "hawaak",
-    link: "https://m-hawaak.com",
-    technologies: ["Node.js", "Express.js", "MongoDB", "Payment Gateway", "Linux VPS", "PM2"],
-    previewImage: "https://images.unsplash.com/photo-1596462502278-27bfdd403348?w=800&q=80"
+    id: "tec-store",
+    link: "https://ecommretec.netlify.app/",
+    technologies: ["React.js", "Tailwind CSS", "Framer Motion"],
+    previewImage: "https://i.postimg.cc/MTDJgCyR/589a97fc8440211a5969d5404370b8c2.jpg"
   },
   {
-    id: "megatop",
-    link: "https://megatop.com.eg/en",
-    technologies: ["Node.js", "Express.js", "MongoDB", "JWT", "Stripe API"],
-    previewImage: "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&q=80"
+    id: "pomodoro-garden",
+    link: "https://pomoodroo.netlify.app/",
+    technologies: ["React.js", "CSS Modules", "LocalStorage"],
+    previewImage: "https://i.postimg.cc/gkLBh9nM/f05b9b0938648bf8ec91aca145f6496f.jpg"
+
   },
   {
-    id: "roadapp",
-    technologies: ["Node.js", "Express.js",  "PostgreSQL", "WebSockets"],
-    previewImage: "https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?w=800&q=80"
+    id: "interiority",
+    link: "https://staticwebs.netlify.app/",
+    technologies: ["HTML5", "CSS3", "JavaScript"],
+    previewImage: "https://i.postimg.cc/qBFp0Tfp/d338d81a4ce3c6a557658b1793f92f1d.jpg"
   },
   {
-    id: "ecommerce",
-    link: "https://github.com/z4dev/e-commerce-api",
-    technologies: ["Node.js", "Express.js", "Mongoose", "Cloudinary", "Swagger"],
-    previewImage: "https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?w=800&q=80"
+    id: "restaurant-landing",
+    link: "https://restaurantt-landing-page.netlify.app/",
+    technologies: ["React.js", "Tailwind CSS", "Lucide Icons"],
+    previewImage: "https://i.postimg.cc/fRCwG0Dy/7fae1cf794acd41a83f6c77d9332efa6.jpg"
   },
   {
-    id: "kayan",
-    link: "https://github.com/z4dev/kayan-api",
-    technologies: ["Node.js", "Express.js", "MongoDB"],
-    previewImage: "https://images.unsplash.com/photo-1538108149393-fbbd8189718c?w=800&q=80"
+    id: "hotel-service",
+    link: "https://hotelsurvice.netlify.app/",
+    technologies: ["React.js", "Styled Components", "Axios"],
+    previewImage: "https://i.postimg.cc/9FPgbdYk/99257d29b26c3eeea700c8054fdd42c7.jpg"
+  },
+  {
+    id: "apple-store",
+    link: "https://appell-store.netlify.app/",
+    technologies: ["React.js", "Next.js", "Framer Motion"],
+    previewImage: "https://i.postimg.cc/mZJmBd85/iphone-cover-bg.png"
   }
 ];
+
 export const ARTICLES_DATA: Article[] = [
   {
     id: "career-motivation",

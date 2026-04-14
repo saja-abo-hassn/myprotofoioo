@@ -6,19 +6,19 @@ const SectionTitle: React.FC<{ title: string }> = ({ title }) => (
         <h2 className="text-4xl sm:text-6xl font-black text-white tracking-tighter mb-4 text-glow">
             {title}
         </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-sky-500 to-teal-400 mx-auto rounded-full"></div>
+        <div className="w-24 h-1 bg-gradient-to-r from-rose-400 to-amber-200 mx-auto rounded-full"></div>
     </div>
 );
 
 const ContactInfoItem: React.FC<{icon: string, title: string, value: string, href?: string}> = ({icon, title, value, href}) => (
-    <div className="bento-box p-6 flex items-center gap-6 border-white/5 hover:border-sky-500/30">
-        <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 flex-shrink-0 text-sky-400">
+<div className="bento-box p-6 flex items-center gap-6 border-white/5 hover:border-rose-400/30">
+        <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 flex-shrink-0 text-rose-300">
             <i className={`fas ${icon} text-xl`}></i>
         </div>
         <div className="text-left overflow-hidden">
             <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 mb-1">{title}</h4>
             {href ? (
-                <a href={href} className="text-white hover:text-sky-400 transition-colors break-all font-bold text-base truncate block">{value}</a>
+                <a href={href} className="text-white hover:text-rose-300 transition-colors break-all font-bold text-base truncate block">{value}</a>
             ) : (
                 <p className="text-white font-bold text-base truncate">{value}</p>
             )}
@@ -27,7 +27,7 @@ const ContactInfoItem: React.FC<{icon: string, title: string, value: string, hre
 );
 
 const SocialLink: React.FC<{href: string, icon: string, label: string}> = ({href, icon, label}) => (
-     <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-14 h-14 flex items-center justify-center bento-box border-white/5 text-slate-400 hover:text-white hover:border-sky-500/30 transition-all duration-300 transform hover:-translate-y-1">
+     <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-14 h-14 flex items-center justify-center bento-box border-white/5 text-slate-400 hover:text-white hover:border-rose-400/30 transition-all duration-300 transform hover:-translate-y-1">
         <i className={`fab ${icon} text-xl`}></i>
     </a>
 )
@@ -59,7 +59,7 @@ const Contact: React.FC<ContactProps> = ({ onOpenCvModal }) => {
   };
   
   const handleCopyEmail = () => {
-    const email = 'izzedeenalfarra123@gmail.com';
+    const email = 'sajatab0@gmail.com';
     navigator.clipboard.writeText(email).then(() => {
       setCopySuccess(t.CONTACT.emailCopied);
       setTimeout(() => setCopySuccess(''), 2000);
@@ -78,28 +78,30 @@ const Contact: React.FC<ContactProps> = ({ onOpenCvModal }) => {
     setStatus({ type: 'loading' });
 
     try {
-      const response = await fetch('https://api-izzedeenalfarra.onrender.com/api/v1/email/send', {
+      const response = await fetch('https://formspree.io/f/xyklygko', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Accept': 'application/json'
         },
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
-
       if (response.ok) {
         setStatus({ type: 'success' });
-      } else if (response.status === 429) {
-        setStatus({ type: 'error', apiMessage: data.message, messageKey: 'rateLimitMessage' });
+        resetForm();
       } else {
-        setStatus({ type: 'error', apiMessage: data.message, messageKey: 'errorMessage' });
+        const errorData = await response.json();
+        setStatus({ 
+          type: 'error', 
+          messageKey: 'errorMessage',
+          apiMessage: errorData.errors ? errorData.errors.map((e: any) => e.message).join(', ') : undefined
+        });
       }
     } catch (error) {
       setStatus({ type: 'error', messageKey: 'errorMessage' });
     }
   };
-
   const handleTextareaKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       e.preventDefault();
@@ -108,9 +110,9 @@ const Contact: React.FC<ContactProps> = ({ onOpenCvModal }) => {
   };
   
   const inputGroupClass = "relative group flex flex-col";
-  const baseInputStyles = "peer w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-14 text-white placeholder-transparent focus:outline-none focus:border-sky-500/50 focus:ring-4 focus:ring-sky-500/10 transition-all duration-300";
-  const iconStyles = "absolute left-5 top-[18px] text-slate-500 group-focus-within:text-sky-400 transition-colors pointer-events-none";
-  const labelStyles = "absolute left-14 top-4 text-slate-500 text-sm font-medium transition-all pointer-events-none peer-focus:-translate-y-9 peer-focus:text-sky-400 peer-focus:text-xs peer-[:not(:placeholder-shown)]:-translate-y-9 peer-[:not(:placeholder-shown)]:text-xs";
+const baseInputStyles = "peer w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-14 text-white placeholder-transparent focus:outline-none focus:border-rose-400/50 focus:ring-4 focus:ring-rose-400/10 transition-all duration-300";
+  const iconStyles = "absolute left-5 top-[18px] text-slate-500 group-focus-within:text-rose-300 transition-colors pointer-events-none";
+  const labelStyles = "absolute left-14 top-4 text-slate-500 text-sm font-medium transition-all pointer-events-none peer-focus:-translate-y-9 peer-focus:text-rose-300 peer-focus:text-xs peer-[:not(:placeholder-shown)]:-translate-y-9 peer-[:not(:placeholder-shown)]:text-xs";
 
   return (
     <section id="contact" className="py-32 relative">
@@ -128,8 +130,8 @@ const Contact: React.FC<ContactProps> = ({ onOpenCvModal }) => {
 
               {status.type === 'success' ? (
                  <div className="text-center py-20 animate-fade-in-up">
-                    <div className="w-20 h-20 rounded-full bg-teal-500/20 flex items-center justify-center mb-8 mx-auto border border-teal-500/30">
-                        <i className="fas fa-check text-3xl text-teal-400"></i>
+<div className="w-20 h-20 rounded-full bg-rose-400/20 flex items-center justify-center mb-8 mx-auto border border-rose-400/30">
+                        <i className="fas fa-check text-3xl text-rose-300"></i>
                     </div>
                     <h3 className="text-3xl font-black text-white mb-4">{t.CONTACT.form.successTitle}</h3>
                     <p className="text-slate-400 mb-10 max-w-xs mx-auto">{t.CONTACT.form.successMessage}</p>
@@ -141,7 +143,7 @@ const Contact: React.FC<ContactProps> = ({ onOpenCvModal }) => {
                 <>
                   <header className="mb-12">
                     <h3 className="text-2xl font-black text-white mb-2">{t.CONTACT.form.title}</h3>
-                    <p className="text-slate-500 text-sm font-medium">{t.CONTACT.description}</p>
+                    <p className="text-slate-500 text-sm font-medium">I am available for frontend engineering roles and specialized technical projects.</p>
                   </header>
 
                   <form onSubmit={handleSubmit} className="space-y-10">
@@ -214,41 +216,23 @@ const Contact: React.FC<ContactProps> = ({ onOpenCvModal }) => {
 
           {/* Info Side */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="bento-box p-8 bg-gradient-to-br from-sky-500/10 to-teal-500/10 border-sky-500/20 group">
-               <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-sky-400 mb-6">Schedule Interface</h4>
-               <a 
-                href="https://calendly.com/izzedeenalfarra123/30min" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center justify-between group/link"
-              >
-                <div>
-                   <h3 className="text-2xl font-black text-white mb-2 group-hover:text-sky-400 transition-colors">Book A Coffee Chat</h3>
-                   <p className="text-slate-400 text-sm font-medium">Direct access to my production calendar.</p>
-                </div>
-                <div className="w-14 h-14 rounded-2xl bg-sky-500 text-white flex items-center justify-center shadow-lg group-hover/link:scale-110 transition-transform">
-                   <i className="fas fa-calendar-alt text-xl"></i>
-                </div>
-              </a>
-            </div>
-
             <div className="space-y-4">
-              <ContactInfoItem icon="fa-envelope" title={t.CONTACT.email} value="izzedeenalfarra123@gmail.com" href="mailto:izzedeenalfarra123@gmail.com" />
-              <ContactInfoItem icon="fa-phone" title={t.CONTACT.phone} value="+20 1018055912" href="tel:+201018055912" />
-              <ContactInfoItem icon="fa-location-dot" title={t.CONTACT.location} value="Cairo, Egypt" />
+              <ContactInfoItem icon="fa-envelope" title={t.CONTACT.email} value="sajatab0@gmail.com" href="mailto:sajatab0@gmail.com" />
+              <ContactInfoItem icon="fa-phone" title={t.CONTACT.phone} value="+972 594334334" href="tel:+972594334334" />
+              <ContactInfoItem icon="fa-location-dot" title={t.CONTACT.location} value="Gaza, Palestine" />
             </div>
 
             <div className="bento-box p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
                 <div>
                    <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40 mb-2">Digital Dossier</h4>
-                   <button onClick={onOpenCvModal} className="text-white font-bold hover:text-sky-400 transition-colors flex items-center gap-2">
+                   <button onClick={onOpenCvModal} className="text-white font-bold hover:text-rose-300 transition-colors flex items-center gap-2">
                       <span>View Engineering CV</span>
                       <i className="fas fa-file-pdf"></i>
                    </button>
                 </div>
                 <div className="flex gap-3">
-                    <SocialLink href="https://github.com/z4dev" icon="fa-github" label="GitHub" />
-                    <SocialLink href="https://linkedin.com/in/z4dev" icon="fa-linkedin" label="LinkedIn" />
+                    <SocialLink href="https://github.com/saja-abo-hassn" icon="fa-github" label="GitHub" />
+                    <SocialLink href="https://linkedin.com/in/saja-abo-hassn-259545374" icon="fa-linkedin" label="LinkedIn" />
                 </div>
             </div>
           </div>

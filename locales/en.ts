@@ -9,17 +9,16 @@ export const NAV_LINKS = {
 };
 
 export const HERO = {
-  greeting: "Crafting Scalable Backends",
-  name: "Izzedeen Alfarra",
-  title: "Backend Engineer specialized in Node.js & Nest.js. Top 20 LinkedIn JavaScript Contributor with a community of 5,000+ followers.",
+  greeting: "Crafting Beautiful Interfaces",
+  name: "Saja Abu Hasan",
+  title: "Frontend Engineer specialized in React.js & Next.js. With 3 years of production experience building exceptional web applications and user interfaces.",
   aboutButton: "About Me",
   contactButton: "Let's Talk",
-  bookMeeting: "Book A Coffee Chat",
 };
 
 export const ABOUT = {
-  title: "The Backend Engineer",
-  bio: "Backend Engineer with 3 years of production experience in high-concurrency environments. Beyond engineering, I am a technical influencer on LinkedIn, ranked in the Top 20 for JavaScript, sharing insights with over 5,000 developers and tech enthusiasts.",
+  title: "Frontend Excellence",
+  bio: "Frontend Engineer with 3 years of production experience building scalable, high-performance web applications. Expert in modern architecture and performance optimization, with a deep focus on crafting exceptional user experiences. I leverage cutting-edge AI tools to streamline development workflows and deliver innovative solutions.",
   skillsTitle: "Technical Stack",
   experienceTab: "Experience",
   educationTab: "Education",
@@ -28,7 +27,7 @@ export const ABOUT = {
 export const MENTORSHIP = {
   title: "Growth & Strategy",
   description1: "Bridging the gap between technical code and professional career growth.",
-  description2: "I provide 1:1 coffee chat sessions for developers and creators. Whether it's backend system design or building a professional presence on LinkedIn, I share the strategies that helped me reach 5K+ followers and the Top 20 JS ranking.",
+  description2: "I provide mentorship sessions for developers. Whether it's building robust Frontend solutions or developing a professional presence on LinkedIn, I share the strategies that have helped me succeed in the tech industry.",
 };
 
 export const SKILLS_DATA = {
@@ -38,19 +37,19 @@ export const SKILLS_DATA = {
     skills: [
         {
           category: "Languages",
-          items: ["TypeScript", "Python", "PHP", "JavaScript"],
+          items: ["JavaScript", "TypeScript", "HTML5", "CSS3"],
         },
         {
           category: "Frameworks",
-          items: ["Nest.js", "Next.js", "Express.js"],
+          items: ["React.js", "Next.js", "Tailwind CSS"],
         },
         {
-          category: "Cloud/DevOps",
-          items: ["AWS", "Docker", "Kubernetes"],
+          category: "Tools & Technologies",
+          items: ["Git", "GitHub", "Vite", "npm"],
         },
         {
-          category: "Databases",
-          items: ["PostgreSQL", "MongoDB", "Redis", "ElasticSearch"],
+          category: "AI Assisted Development",
+          items: ["Claude", "Gemini", "v0.dev", "Antigravity"],
         },
     ] as Skill[]
 };
@@ -58,21 +57,20 @@ export const SKILLS_DATA = {
 export const EXPERIENCE_DATA: Experience[] = [
   {
     date: "Jan 2025 – Present",
-    title: "Backend Engineer",
-    company: "Global Tech Solutions (Remote)",
+    title: "Frontend Engineer",
+    company: "Studio Digital (Remote)",
     description: [
-      "Developing microservices for 1M+ active users using Nest.js and Kubernetes.",
-      "Optimizing infrastructure performance and serverless workflows.",
-      "Ensuring high availability for real-time data pipelines.",
+      "Developing beautiful user interfaces using React.js and Next.js.",
+      "Continuously optimizing application performance and user experience.",
     ],
   },
   {
     date: "May 2024 – Dec 2024",
-    title: "Backend Engineer",
-    company: "DigiFly Group, Cairo",
+    title: "Frontend Engineer",
+    company: "Pixel Agency, Capital",
     description: [
-      "Built and maintained e-commerce backends handling 10k+ concurrent requests.",
-      "Implemented secure JWT authentication and optimized database queries.",
+      "Built and maintained scalable web applications for major clients.",
+      "Improved CSS and JavaScript performance following best practices.",
     ],
   },
 ];
@@ -80,10 +78,10 @@ export const EXPERIENCE_DATA: Experience[] = [
 export const EDUCATION_DATA: Education[] = [
   {
     date: "2022 – 2027",
-    degree: "Software Engineering",
-    institution: "Al-Azhar University of Gaza",
+    degree: "Bachelor in Computer Science",
+    institution: "King Abdulaziz University, Riyadh",
     description: [
-      "Specializing in Software Development and Distributed Computing.",
+      "Specializing in Web Development and User Interfaces.",
     ],
   },
 ];
@@ -99,15 +97,35 @@ export const PROJECTS = {
 
 export const PROJECTS_DATA = [
   {
-    id: "hawaak",
-    title: "Hawaak Beauty Cloud",
-    description: "E-commerce platform with distributed inventory management and payment integration.",
+    id: "tec-store",
+    title: "Tec Store",
+    description: "A modern e-commerce platform for electronic devices and tech gadgets with a seamless user experience.",
   },
   {
-    id: "megatop",
-    title: "MegaTop API",
-    description: "Commerce engine featuring Redis caching and multi-tenant security layers.",
+    id: "pomodoro-garden",
+    title: "Pomodoro Garden",
+    description: "A productivity app that combines a Pomodoro timer with a virtual garden to boost focus.",
   },
+  {
+    id: "interiority",
+    title: "Interiority Design",
+    description: "A professional landing page for an interior design studio focusing on aesthetics and minimalism.",
+  },
+  {
+    id: "restaurant-landing",
+    title: "Food Lover",
+    description: "A vibrant restaurant website featuring a modern menu display and reservation options.",
+  },
+  {
+    id: "hotel-service",
+    title: "Hotel HBS",
+    description: "A comprehensive platform for hotel services and room bookings with an advanced UI.",
+  },
+  {
+    id: "apple-store",
+    title: "Apple Store Clone",
+    description: "A high-fidelity clone of the Apple Store web interface demonstrating interactive design and animation skills.",
+  }
 ];
 
 export const ARTICLES_DATA = [
@@ -150,7 +168,7 @@ export const VIDEOS = {
 
 export const CONTACT = {
   getInTouch: "Contact Me",
-  description: "I am available for backend engineering roles and specialized technical projects.",
+  description: "I am available for frontend engineering roles and exciting specialized technical projects.",
   infoTitle: "Connect",
   email: "Email",
   phone: "Phone",
@@ -171,8 +189,8 @@ export const CONTACT = {
     messagePlaceholder: "How can I help you?",
     messageHint: "Ctrl+Enter to Send",
     subjectOptions: [
-      { value: "engineering", label: "Backend Engineering" },
-      { value: "mentorship", label: "Strategy Coffee Chat" },
+      { value: "engineering", label: "Frontend Engineering" },
+      { value: "mentorship", label: "Mentorship" },
       { value: "collab", label: "Collaboration" },
     ],
     sendButton: "Send Message",
@@ -186,7 +204,7 @@ export const CONTACT = {
 };
 
 export const FOOTER = {
-  copyright: "© 2026 Izzedeen Alfarra. Built for reliability.",
+  copyright: "© 2026 Saja Abu Hasan. Built for reliability.",
 };
 
 export const AI_CHAT = {

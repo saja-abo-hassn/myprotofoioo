@@ -13,11 +13,11 @@ const Header: React.FC<HeaderProps> = ({ isModalOpen }) => {
   const { language, setLanguage, t } = useLocalization();
 
   const navItems = useMemo(() => [
-    { id: 'home', label: t.NAV_LINKS.home },
-    { id: 'about', label: t.NAV_LINKS.about },
-    { id: 'videos', label: t.NAV_LINKS.videos },
-    { id: 'articles', label: t.NAV_LINKS.articles },
-    { id: 'contact', label: t.NAV_LINKS.contact },
+    { id: 'home', label: t.NAV_LINKS?.home || 'Home' },
+    { id: 'about', label: t.NAV_LINKS?.about || 'About' },
+    { id: 'experience', label: t.NAV_LINKS?.experience || 'Experience' },
+    { id: 'projects', label: t.NAV_LINKS?.projects || 'Projects' },
+    { id: 'contact', label: t.NAV_LINKS?.contact || 'Contact' },
   ], [t.NAV_LINKS]);
 
   useEffect(() => {
@@ -27,24 +27,40 @@ const Header: React.FC<HeaderProps> = ({ isModalOpen }) => {
       const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       setScrollProgress(windowHeight === 0 ? 0 : totalScroll / windowHeight);
 
-      const offset = 200; 
-      let currentSection = 'home';
-      for (const item of navItems) {
-        const element = document.getElementById(item.id);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= offset && rect.bottom >= offset) {
-            currentSection = item.id;
+      // Scroll Spy Logic
+      const offset = 200;
+      let foundSection = 'home';
+
+      // Detect if we are at the bottom of the page
+      const isAtBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 100);
+
+      if (isAtBottom) {
+        foundSection = 'contact';
+      } else {
+        // Iterate through sections and find the last one that has passed the offset point
+        for (const item of navItems) {
+          const element = document.getElementById(item.id);
+          if (element) {
+            const rect = element.getBoundingClientRect();
+            if (rect.top <= offset) {
+              foundSection = item.id;
+            }
           }
         }
       }
-      setActiveSection(currentSection);
+
+      if (foundSection !== activeSection) {
+        setActiveSection(foundSection);
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [navItems]);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [navItems, activeSection]);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -73,8 +89,8 @@ const Header: React.FC<HeaderProps> = ({ isModalOpen }) => {
         <div className="container mx-auto px-6 flex justify-between items-center relative">
           <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home'); }} className="relative z-[110] group">
             <span className="text-2xl font-black tracking-tighter text-white flex items-center" dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'bidi-override' }}>
-              Z4<span className="text-sky-500 transition-colors duration-700 mx-0.5">DEV</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-500 ml-1 animate-pulse"></span>
+              Eng.<span className="text-rose-300 transition-colors duration-700 mx-0.5">SAJA</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-300 ml-1 animate-pulse"></span>
             </span>
           </a>
 
@@ -91,7 +107,7 @@ const Header: React.FC<HeaderProps> = ({ isModalOpen }) => {
                   }`}
                 >
                   {item.label}
-                  <span className={`absolute -bottom-1 left-0 w-full h-0.5 bg-sky-500 transition-transform duration-500 ${activeSection === item.id ? 'scale-x-100' : 'scale-x-0'}`}></span>
+                  <span className={`absolute -bottom-1 left-0 w-full h-0.5 bg-rose-300 transition-transform duration-500 ${activeSection === item.id ? 'scale-x-100' : 'scale-x-0'}`}></span>
                 </a>
               ))}
             </div>
@@ -127,7 +143,7 @@ const Header: React.FC<HeaderProps> = ({ isModalOpen }) => {
               onClick={(e) => { e.preventDefault(); scrollToSection(item.id); }}
               className={`text-5xl font-black tracking-tighter transition-all duration-700 ${
                 isOpen ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-              } ${activeSection === item.id ? 'text-sky-500' : 'text-white/40'}`}
+              } ${activeSection === item.id ? 'text-rose-300' : 'text-white/40'}`}
               style={{ transitionDelay: `${idx * 100}ms` }}
             >
               {item.label}

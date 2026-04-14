@@ -1,4 +1,4 @@
-const CACHE_NAME = 'izzedeen-portfolio-cache-v2';
+const CACHE_NAME = 'saja-portfolio-cache-v1';
 const URLS_TO_CACHE = [
   '/',
   '/index.html',

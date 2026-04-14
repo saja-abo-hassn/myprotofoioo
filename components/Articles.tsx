@@ -36,7 +36,7 @@ const ArticleCard: React.FC<{
     };
 
     return (
-        <article id={`article-${id}`} className="bento-box flex flex-col overflow-hidden group h-full transition-all border border-slate-900/5 dark:border-white/5 hover:border-sky-500/20">
+        <article id={`article-${id}`} className="bento-box flex flex-col overflow-hidden group h-full transition-all border border-slate-900/5 dark:border-white/5 hover:border-rose-500/20">
             <div className="relative w-full h-56 bg-slate-200 dark:bg-slate-900 overflow-hidden">
                 {!imgError ? (
                     <img 
@@ -51,12 +51,12 @@ const ArticleCard: React.FC<{
                         <i className="fas fa-newspaper text-4xl text-slate-400 dark:text-slate-700"></i>
                     </div>
                 )}
-                <div className="absolute top-4 right-4 bg-sky-500 text-[10px] font-black uppercase tracking-widest text-white px-3 py-1.5 rounded-lg shadow-xl">
+                <div className="absolute top-4 right-4 bg-rose-500 text-[10px] font-black uppercase tracking-widest text-white px-3 py-1.5 rounded-lg shadow-xl">
                     {date}
                 </div>
             </div>
             <div className="p-8 flex flex-col flex-grow">
-                <h3 className="text-xl font-black text-slate-900 dark:text-white mb-4 line-clamp-2 group-hover:text-sky-500 transition-colors">{title}</h3>
+                <h3 className="text-xl font-black text-slate-900 dark:text-white mb-4 line-clamp-2 group-hover:text-rose-500 transition-colors">{title}</h3>
                 <p className="text-slate-600 dark:text-slate-400 font-medium text-sm leading-relaxed mb-6 flex-grow line-clamp-3">{summary}</p>
                 <div className="mt-auto flex items-center justify-between">
                     <a href={link} target="_blank" rel="noopener noreferrer" className="btn-elite py-2 px-4 text-[10px] tracking-[0.2em]">

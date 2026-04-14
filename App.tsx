@@ -3,13 +3,12 @@ import React, { useEffect, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
+import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import { useOfflineStatus } from './hooks/useOfflineStatus';
 import OfflineGame from './components/OfflineGame';
-import Articles from './components/Articles';
-import Videos from './components/Videos';
 import CVModal from './components/CVModal';
 import Mentorship from './components/Mentorship';
 
@@ -64,12 +63,6 @@ const App: React.FC = () => {
 
   return (
     <div className="relative min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50 leading-relaxed overflow-x-hidden transition-colors duration-300">
-      {/* Global Background Elements */}
-      <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-          <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-sky-500/10 dark:bg-sky-500/5 rounded-full blur-[140px] animate-glow-pulse"></div>
-          <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-teal-500/10 dark:bg-teal-500/5 rounded-full blur-[140px] animate-glow-pulse" style={{ animationDelay: '1s' }}></div>
-      </div>
-
       {isOffline ? (
         <OfflineGame />
       ) : (
@@ -80,8 +73,7 @@ const App: React.FC = () => {
             <Hero />
             <About />
             <Mentorship />
-            <Videos />
-            <Articles />
+            <Projects />
             <Contact onOpenCvModal={() => setIsCvModalOpen(true)} />
           </main>
           

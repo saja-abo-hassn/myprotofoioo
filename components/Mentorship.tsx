@@ -1,83 +1,121 @@
-import React from 'react';
-import { useLocalization } from '../hooks/useLocalization';
+import React, { useState } from 'react';
+
+interface ExperienceItem {
+  id: string;
+  title: string;
+  company: string;
+  period: string;
+  description: string[];
+}
+
+const experiences: ExperienceItem[] = [
+  {
+    id: "job-1",
+    title: "Front-End Development Course",
+    company: "Learn More Foundation",
+    period: "60 Hours",
+    description: [
+      "Completed comprehensive training in frontend fundamentals and modern styling techniques under international accreditation standards.",
+      "Accredited by The Canadian Board & Palestinian ISO.",
+    ],
+  },
+  {
+    id: "job-2",
+    title: "React Development Trainee",
+    company: "Gaza Sky Geeks",
+    period: "120 Hours",
+    description: [
+      "Focused on building scalable web applications using React.js, managing state, and integrating modern frontend workflows.",
+    ],
+  },
+  {
+    id: "job-3",
+    title: "React Development Trainee",
+    company: "Gaza Tech Builders",
+    period: "120 Hours",
+    description: [
+      "Advanced training in component-based architecture and developing responsive user interfaces.",
+    ],
+  },
+  {
+    id: "job-4",
+    title: "Web Development Intern",
+    company: "Aristo Software Company",
+    period: "Khareejan Qader",
+    description: [
+      "Part of the \"Capable Graduate\" (Khareejan Qader) Program.",
+      "Gained hands-on experience in a professional software environment, contributing to web development projects and local software solutions.",
+    ],
+  },
+  {
+    id: "job-5",
+    title: "Technical Intern",
+    company: "Nasser Hospital",
+    period: "Field Training",
+    description: [
+      "Provided technical support and assisted in maintaining IT infrastructure within a high-pressure healthcare environment.",
+    ],
+  },
+];
 
 const Mentorship: React.FC = () => {
-  const { t } = useLocalization();
+  const [openItem, setOpenItem] = useState<string | null>(null);
+
+  const toggle = (id: string) => {
+    setOpenItem(openItem === id ? null : id);
+  };
 
   return (
-    <section id="mentorship" className="py-24 section-animate">
+    <section id="experience" className="py-40 relative section-animate">
       <div className="container mx-auto px-6">
-        <div className="glass-card overflow-hidden rounded-[2.5rem] border border-white/5 shadow-2xl transition-all hover:shadow-sky-500/10">
-          <div className="flex flex-col lg:flex-row">
-            
-            {/* Image/Visual Side */}
-            <div className="lg:w-2/5 relative h-80 lg:h-auto overflow-hidden">
-                <img 
-                  src="https://res.cloudinary.com/dum7hf1zx/image/upload/v1771148707/1741818793235_mxa1bt.jpg" 
-                  alt="Professional Coffee Chat" 
-                  className="w-full h-full object-cover grayscale opacity-60 hover:scale-110 transition-transform duration-[2s]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/40 to-transparent flex items-center p-12">
-                   <div className="space-y-4">
-                      <div className="w-16 h-1 bg-sky-500 transition-colors"></div>
-                      <h3 className="text-4xl font-black text-white leading-tight tracking-tighter">
-                         Growth <br/> & Influence <br/> Strategy
-                      </h3>
-                   </div>
+        <header className="mb-16">
+          <h2 className="text-5xl sm:text-8xl font-black text-white tracking-tighter mb-6 text-glow">
+            My Experience.
+          </h2>
+          <p className="text-slate-500 font-black uppercase tracking-[0.5em] text-xs">
+            Professional Journey
+          </p>
+        </header>
+
+        <div className="max-w-4xl mx-auto space-y-4">
+          {experiences.map((exp) => (
+            <div
+              key={exp.id}
+              className={`bento-box px-6 transition-all duration-300 ${openItem === exp.id ? 'bg-white/[0.08]' : ''}`}
+            >
+              <button
+                onClick={() => toggle(exp.id)}
+                className="w-full py-6 group"
+              >
+                <div className="flex items-center gap-4 w-full">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-pink-500 flex items-center justify-center shadow-lg shadow-pink-500/20 group-hover:scale-110 transition-transform duration-300 shrink-0">
+                    <i className="fas fa-briefcase text-white"></i>
+                  </div>
+                  <div className="flex-1 text-left">
+                    <h3 className="text-xl font-bold text-white group-hover:text-pink-300 transition-colors">
+                      {exp.title}
+                    </h3>
+                    <p className="text-sm text-slate-400">{exp.company}</p>
+                  </div>
+                  <span className="hidden sm:block px-4 py-2 bg-pink-500/10 text-pink-300 rounded-full text-sm font-semibold border border-pink-500/20 shrink-0">
+                    {exp.period}
+                  </span>
+                  <i className={`fas fa-chevron-down text-slate-400 transition-transform duration-300 shrink-0 ${openItem === exp.id ? 'rotate-180' : ''}`}></i>
                 </div>
-            </div>
+              </button>
 
-            {/* Content Side */}
-            <div className="lg:w-3/5 p-10 lg:p-20 flex flex-col justify-center">
-              <div className="flex items-center gap-4 mb-8">
-                 <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tighter">
-                    {t.MENTORSHIP.title}
-                 </h2>
-                 <span className="hidden sm:block h-px flex-1 bg-white/10"></span>
-              </div>
-              
-              <div className="space-y-6 text-lg text-slate-400 font-medium leading-relaxed">
-                <p>{t.MENTORSHIP.description1}</p>
-                <p>{t.MENTORSHIP.description2}</p>
-              </div>
-
-              <div className="mt-12 flex flex-wrap gap-4">
-                 <div className="flex items-center gap-3 px-5 py-3 bg-white/5 rounded-2xl border border-white/10 hover:border-sky-500/50 transition-colors">
-                    <i className="fas fa-chart-line text-sky-500 transition-colors"></i>
-                    <span className="text-sm font-black text-slate-300">LinkedIn Branding</span>
-                 </div>
-                 <div className="flex items-center gap-3 px-5 py-3 bg-white/5 rounded-2xl border border-white/10 hover:border-sky-500/50 transition-colors">
-                    <i className="fas fa-code text-teal-500 transition-colors"></i>
-                    <span className="text-sm font-black text-slate-300">Backend Mastery</span>
-                 </div>
-                 <div className="flex items-center gap-3 px-5 py-3 bg-white/5 rounded-2xl border border-white/10 hover:border-sky-500/50 transition-colors">
-                    <i className="fas fa-briefcase text-indigo-500 transition-colors"></i>
-                    <span className="text-sm font-black text-slate-300">Career Mentorship</span>
-                 </div>
-              </div>
-
-              <div className="mt-14 flex flex-col sm:flex-row items-center gap-8">
-                <a 
-                  href="https://calendly.com/izzedeenalfarra123/30min" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-4 px-10 py-5 bg-gradient-to-r from-sky-500 to-teal-500 text-white font-black rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition-all group"
-                >
-                  <span>{t.HERO.bookMeeting}</span>
-                  <i className="fas fa-coffee text-sm group-hover:rotate-12 transition-transform"></i>
-                </a>
-                <div className="flex items-center gap-4 text-slate-500">
-                   <div className="flex -space-x-3">
-                      <div className="w-9 h-9 rounded-full border-2 border-slate-900 bg-slate-700 shadow-xl"></div>
-                      <div className="w-9 h-9 rounded-full border-2 border-slate-900 bg-slate-600 shadow-xl"></div>
-                      <div className="w-9 h-9 rounded-full border-2 border-slate-900 bg-slate-500 shadow-xl"></div>
-                   </div>
-                   <span className="text-[10px] font-black uppercase tracking-[0.2em]">Join 100+ Sessions</span>
-                </div>
+              <div className={`overflow-hidden transition-all duration-300 ${openItem === exp.id ? 'max-h-96 pb-6' : 'max-h-0'}`}>
+                <ul className="space-y-3 pl-4 sm:pl-16">
+                  {exp.description.map((item, index) => (
+                    <li key={index} className="flex items-start gap-3 text-slate-300">
+                      <span className="w-2 h-2 rounded-full bg-pink-400 mt-2 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-
-          </div>
+          ))}
         </div>
       </div>
     </section>

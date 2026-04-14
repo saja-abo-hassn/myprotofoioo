@@ -47,14 +47,15 @@ const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
       >
         <header className="flex-shrink-0 p-3 sm:p-4 border-b border-white/10 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+              {/* صورتك الشخصية */}
               <img 
-                src="https://res.cloudinary.com/dum7hf1zx/image/upload/v1771148043/1769523702131_yyuzv0.png"
-                alt={t.HERO.name}
+                src="https://i.postimg.cc/ZKxwVvQL/sjy.png"
+                alt="Saja Mohammed Abu Hasan"
                 className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-slate-700 object-cover flex-shrink-0"
               />
               <div className="min-w-0">
-                  <h2 id="cv-title" className="text-base sm:text-xl font-bold text-white truncate">{t.HERO.name}</h2>
-                  <p className="text-slate-400 text-xs sm:text-sm truncate">Backend Engineer</p>
+                  <h2 id="cv-title" className="text-base sm:text-xl font-bold text-white truncate">Saja Mohammed Abu Hasan</h2>
+                  <p className="text-slate-400 text-xs sm:text-sm truncate">Front-end Developer</p>
               </div>
           </div>
 
@@ -75,20 +76,20 @@ const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
                     </div>
                  )}
                  <iframe 
-                    src="https://drive.google.com/file/d/1Q62e1fiW8rlIoHNzHuB-pK2Dw2OwMaZm/preview"
+                    src="https://drive.google.com/file/d/1ewGGjH2hIu2e92PkuAd3CWFfeIfDrYS2/preview"
                     className={`w-full h-full border-0 transition-opacity duration-300 ${isPdfLoading ? 'opacity-0' : 'opacity-100'}`}
-                    title={t.CV_MODAL.pdfPreviewTitle}
-                    aria-label={t.CV_MODAL.pdfPreviewTitle}
+                    title="Saja Abu Hasan CV Preview"
+                    aria-label="Saja Abu Hasan CV Preview"
                     onLoad={() => setIsPdfLoading(false)}
                  ></iframe>
         </main>
 
         <footer className="flex-shrink-0 p-3 sm:p-4 border-t border-white/10 flex items-center justify-center">
             <a 
-              href="https://drive.google.com/file/d/1Q62e1fiW8rlIoHNzHuB-pK2Dw2OwMaZm/view?usp=sharing" 
+              href="https://drive.google.com/file/d/1ewGGjH2hIu2e92PkuAd3CWFfeIfDrYS2/view?usp=sharing" 
               target="_blank" 
               rel="noopener noreferrer"
-              download="Izzedeen_Alfarra_CV.pdf"
+              download="Saja_Abu_Hasan_CV.pdf"
               className="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-teal-600 text-white font-bold py-2.5 px-6 rounded-full hover:from-sky-600 hover:to-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-500/20 inline-flex items-center justify-center gap-2"
             >
               <i className="fas fa-download"></i>
