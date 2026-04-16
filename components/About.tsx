@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocalization } from '../hooks/useLocalization';
 
 const About: React.FC = () => {
-  const { t } = useLocalization();
+  const { language, t } = useLocalization();
   const skillsRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -25,7 +25,7 @@ const About: React.FC = () => {
 
   const skillCategories = [
     {
-      title: 'Languages',
+      title: t.SKILLS_DATA.skills[0].category,
       skills: [
         { name: 'TypeScript', icon: 'TS', gradient: 'from-rose-500 to-pink-600', shadow: 'shadow-rose-500/20', textColor: 'text-white' },
         { name: 'JavaScript', icon: 'JS', gradient: 'from-yellow-400 to-yellow-500', shadow: 'shadow-yellow-500/20', textColor: 'text-slate-900' },
@@ -33,14 +33,14 @@ const About: React.FC = () => {
       ]
     },
     {
-      title: 'Core Web Technologies',
+      title: language === 'ar' ? 'تقنيات الويب الأساسية' : 'Core Web Technologies',
       skills: [
         { name: 'HTML5', icon: 'fab fa-html5', isIcon: true, gradient: 'from-orange-500 to-orange-600', shadow: 'shadow-orange-500/20' },
         { name: 'CSS3', icon: 'fab fa-css3-alt', isIcon: true, gradient: 'from-blue-500 to-blue-600', shadow: 'shadow-blue-500/20' },
       ]
     },
     {
-      title: 'Frameworks',
+      title: t.SKILLS_DATA.skills[1].category,
       skills: [
         { name: 'React.js', icon: 'fab fa-react', isIcon: true, gradient: 'from-rose-400 to-pink-600', shadow: 'shadow-rose-500/20' },
         { name: 'Next.js', icon: 'N', gradient: 'from-slate-800 to-slate-900', shadow: 'shadow-slate-500/20', textColor: 'text-white', border: true },
@@ -50,7 +50,7 @@ const About: React.FC = () => {
       ]
     },
     {
-      title: 'Tools & Technologies',
+      title: t.SKILLS_DATA.skills[2].category,
       skills: [
         { name: 'Git', icon: 'fab fa-git-alt', isIcon: true, gradient: 'from-orange-600 to-red-600', shadow: 'shadow-orange-500/20' },
         { name: 'GitHub', icon: 'fab fa-github', isIcon: true, gradient: 'from-slate-700 to-slate-900', shadow: 'shadow-slate-500/20', border: true },
@@ -60,7 +60,7 @@ const About: React.FC = () => {
       ]
     },
     {
-      title: 'AI Assisted Development',
+      title: t.SKILLS_DATA.skills[3].category,
       skills: [
         { name: 'Claude', icon: 'C', gradient: 'from-amber-200 to-amber-100', shadow: 'shadow-amber-300/20', textColor: 'text-slate-900' },
         { name: 'v0.dev', icon: 'v0', gradient: 'from-slate-900 to-slate-800', shadow: 'shadow-slate-500/20', textColor: 'text-white', border: true },
@@ -75,8 +75,8 @@ const About: React.FC = () => {
     <section id="about" className="py-40 relative">
       <div className="container mx-auto px-6">
         <header className="mb-24">
-          <h2 className="text-5xl sm:text-8xl font-black text-white tracking-tighter mb-6 text-glow">The Core Stack.</h2>
-          <p className="text-slate-500 font-black uppercase tracking-[0.5em] text-xs">High Concurrency Architecture</p>
+          <h2 className="text-5xl sm:text-8xl font-black text-white tracking-tighter mb-6 text-glow">{t.ABOUT.coreStack}</h2>
+          <p className="text-slate-500 font-black uppercase tracking-[0.5em] text-xs">{t.ABOUT.tagline}</p>
         </header>
 
         {/* Bio & Experience Section */}
@@ -85,7 +85,7 @@ const About: React.FC = () => {
           <div className="bento-box p-12 md:col-span-8 flex flex-col justify-center min-h-[400px]">
              <i className="fas fa-code-branch text-rose-300 text-4xl mb-10 transition-colors"></i>
              <p className="text-3xl sm:text-4xl font-medium text-white leading-tight tracking-tight">
-               Frontend Engineer with 3 years of production experience building scalable, high-performance web applications. Expert in modern architecture and performance optimization, with a deep focus on crafting seamless user experiences. I leverage cutting-edge AI tools to streamline development workflows and deliver innovative solutions.
+               {t.ABOUT.bio}
              </p>
           </div>
 
@@ -93,9 +93,9 @@ const About: React.FC = () => {
           <div className="bento-box p-12 md:col-span-4 typescriptreact
 bg-gradient-to-br from-pink-300 to-pink-200 to-amber-100 text-slate-900 flex flex-col justify-between group overflow-hidden relative border-none shadow-[0_40px_80px_-20px_rgba(0,0,0,0.4)]">
              <div className="relative z-10">
-                <h4 className="text-[10px] font-black uppercase tracking-widest mb-4 opacity-70">Experience</h4>
+                <h4 className="text-[10px] font-black uppercase tracking-widest mb-4 opacity-70">{t.ABOUT.experienceTab}</h4>
                 <p className="text-[10rem] font-black leading-none group-hover:scale-110 transition-transform duration-700">3</p>
-                <p className="text-lg font-bold uppercase tracking-widest">Years of Production</p>
+                <p className="text-lg font-bold uppercase tracking-widest">{t.ABOUT.yearsOfProduction}</p>
              </div>
              <i className="fas fa-terminal text-slate-900/10 text-[180px] absolute -bottom-10 -right-10 rotate-12 transition-transform group-hover:rotate-0 duration-700"></i>
           </div>

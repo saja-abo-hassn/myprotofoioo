@@ -25,19 +25,19 @@ export const PROJECTS_DATA: Project[] = [
   {
     id: "restaurant-landing",
     link: "https://restaurantt-landing-page.netlify.app/",
-    technologies: ["React.js", "Tailwind CSS", "Lucide Icons"],
+    technologies: ["HTML5", "CSS3"],
     previewImage: "https://i.postimg.cc/fRCwG0Dy/7fae1cf794acd41a83f6c77d9332efa6.jpg"
   },
   {
     id: "hotel-service",
     link: "https://hotelsurvice.netlify.app/",
-    technologies: ["React.js", "Styled Components", "Axios"],
+    technologies: ["HTML5", "CSS3", "JavaScript"],
     previewImage: "https://i.postimg.cc/9FPgbdYk/99257d29b26c3eeea700c8054fdd42c7.jpg"
   },
   {
     id: "apple-store",
     link: "https://appell-store.netlify.app/",
-    technologies: ["React.js", "Next.js", "Framer Motion"],
+    technologies: ["HTML5", "CSS3", "JavaScript"],
     previewImage: "https://i.postimg.cc/mZJmBd85/iphone-cover-bg.png"
   }
 ];

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { useLocalization } from '../hooks/useLocalization';
 
 const ScrollToTopButton: React.FC = () => {
+  const { t } = useLocalization();
   const [isVisible, setIsVisible] = useState(false);
 
   const toggleVisibility = () => {
@@ -30,8 +32,8 @@ const ScrollToTopButton: React.FC = () => {
       onClick={scrollToTop}
       className={`fixed z-[10001] w-12 h-12 glass-card !rounded-full text-white shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110
         ${isVisible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'}`}
-      aria-label="Go to top"
-      title="Go to top"
+      aria-label={t.SCROLL_TO_TOP.label}
+      title={t.SCROLL_TO_TOP.label}
       style={{ 
         bottom: 'calc(1.5rem + env(safe-area-inset-bottom))',
         left: 'calc(1.5rem + env(safe-area-inset-left))'

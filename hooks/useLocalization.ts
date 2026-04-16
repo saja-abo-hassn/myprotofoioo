@@ -17,14 +17,17 @@ const LocalizationContext = createContext<LocalizationContextType | undefined>(u
 // Determines the initial language synchronously to prevent a layout flicker
 // on browsers with a non-default language preference (e.g., Arabic).
 const getInitialLanguage = (): Language => {
-  // Check for SSR safety, although this app is client-side rendered.
-  if (typeof window !== 'undefined' && navigator.language) {
-    const browserLang = navigator.language;
-    if (browserLang.startsWith('ar')) {
-      return 'ar';
+  if (typeof window !== 'undefined') {
+    const storedLang = localStorage.getItem('portfolio_lang');
+    if (storedLang === 'en' || storedLang === 'ar') {
+      return storedLang as Language;
+    }
+
+    if (navigator.language.startsWith('en')) {
+      return 'en';
     }
   }
-  return 'en';
+  return 'ar';
 };
 
 export const LocalizationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -34,6 +37,7 @@ export const LocalizationProvider: React.FC<{ children: React.ReactNode }> = ({ 
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    localStorage.setItem('portfolio_lang', language);
   }, [language]);
 
   const value = useMemo(() => ({

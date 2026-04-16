@@ -143,19 +143,19 @@ const baseInputStyles = "peer w-full bg-white/5 border border-white/10 rounded-2
                 <>
                   <header className="mb-12">
                     <h3 className="text-2xl font-black text-white mb-2">{t.CONTACT.form.title}</h3>
-                    <p className="text-slate-500 text-sm font-medium">I am available for frontend engineering roles and specialized technical projects.</p>
+                    <p className="text-slate-500 text-sm font-medium">{t.CONTACT.description}</p>
                   </header>
 
                   <form onSubmit={handleSubmit} className="space-y-10">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div className={inputGroupClass}>
                         <i className={`fas fa-user ${iconStyles}`}></i>
-                        <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} className={baseInputStyles} placeholder="Name" required />
+                        <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} className={baseInputStyles} placeholder={t.CONTACT.form.nameLabel} required />
                         <label htmlFor="name" className={labelStyles}>{t.CONTACT.form.nameLabel}</label>
                       </div>
                       <div className={inputGroupClass}>
                         <i className={`fas fa-at ${iconStyles}`}></i>
-                        <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} className={baseInputStyles} placeholder="Email" required />
+                        <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} className={baseInputStyles} placeholder={t.CONTACT.form.emailLabel} required />
                         <label htmlFor="email" className={labelStyles}>{t.CONTACT.form.emailLabel}</label>
                       </div>
                     </div>
@@ -180,7 +180,7 @@ const baseInputStyles = "peer w-full bg-white/5 border border-white/10 rounded-2
 
                     <div className={inputGroupClass}>
                         <i className={`fas fa-message ${iconStyles} !top-6`}></i>
-                        <textarea id="message" name="message" value={formData.message} onChange={handleChange} onKeyDown={handleTextareaKeyDown} rows={5} className={`${baseInputStyles} !pt-5 !h-40`} placeholder="Message" required></textarea>
+                        <textarea id="message" name="message" value={formData.message} onChange={handleChange} onKeyDown={handleTextareaKeyDown} rows={5} className={`${baseInputStyles} !pt-5 !h-40`} placeholder={t.CONTACT.form.messageLabel} required></textarea>
                         <label htmlFor="message" className={`${labelStyles} !top-5`}>{t.CONTACT.form.messageLabel}</label>
                         <p className="mt-4 text-[10px] text-slate-600 font-bold uppercase tracking-widest flex items-center gap-2">
                           <i className="fas fa-keyboard"></i>
@@ -219,14 +219,14 @@ const baseInputStyles = "peer w-full bg-white/5 border border-white/10 rounded-2
             <div className="space-y-4">
               <ContactInfoItem icon="fa-envelope" title={t.CONTACT.email} value="sajatab0@gmail.com" href="mailto:sajatab0@gmail.com" />
               <ContactInfoItem icon="fa-phone" title={t.CONTACT.phone} value="+972 594334334" href="tel:+972594334334" />
-              <ContactInfoItem icon="fa-location-dot" title={t.CONTACT.location} value="Gaza, Palestine" />
+              <ContactInfoItem icon="fa-location-dot" title={t.CONTACT.location} value={t.CONTACT.locationValue} />
             </div>
 
             <div className="bento-box p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
                 <div>
-                   <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40 mb-2">Digital Dossier</h4>
-                   <button onClick={onOpenCvModal} className="text-white font-bold hover:text-rose-300 transition-colors flex items-center gap-2">
-                      <span>View Engineering CV</span>
+                   <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40 mb-2">{t.CONTACT.digitalDossier}</h4>
+                   <button onClick={onOpenCvModal} className="text-white font-bold hover:text-rose-300 transition-colors flex items-center gap-2 text-left">
+                      <span>{t.CONTACT.viewEngineeringCV}</span>
                       <i className="fas fa-file-pdf"></i>
                    </button>
                 </div>

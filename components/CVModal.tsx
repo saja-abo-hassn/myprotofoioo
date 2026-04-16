@@ -50,19 +50,19 @@ const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
               {/* صورتك الشخصية */}
               <img 
                 src="https://i.postimg.cc/ZKxwVvQL/sjy.png"
-                alt="Saja Mohammed Abu Hasan"
+                alt={t.CV_MODAL.title}
                 className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-slate-700 object-cover flex-shrink-0"
               />
               <div className="min-w-0">
-                  <h2 id="cv-title" className="text-base sm:text-xl font-bold text-white truncate">Saja Mohammed Abu Hasan</h2>
-                  <p className="text-slate-400 text-xs sm:text-sm truncate">Front-end Developer</p>
+                  <h2 id="cv-title" className="text-base sm:text-xl font-bold text-white truncate">{t.CV_MODAL.title}</h2>
+                  <p className="text-slate-400 text-xs sm:text-sm truncate">{t.CV_MODAL.role}</p>
               </div>
           </div>
 
           <button
             onClick={onClose}
             className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 flex items-center justify-center rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
-            aria-label="Close CV"
+            aria-label={t.CV_MODAL.close}
           >
             <i className="fas fa-times text-lg sm:text-xl"></i>
           </button>
@@ -76,10 +76,10 @@ const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
                     </div>
                  )}
                  <iframe 
-                    src="https://drive.google.com/file/d/1ewGGjH2hIu2e92PkuAd3CWFfeIfDrYS2/preview"
+                    src="https://drive.google.com/file/d/1GfWlpOF-oE99LkY5KiZTIg1cG3INM5B5/preview"
                     className={`w-full h-full border-0 transition-opacity duration-300 ${isPdfLoading ? 'opacity-0' : 'opacity-100'}`}
-                    title="Saja Abu Hasan CV Preview"
-                    aria-label="Saja Abu Hasan CV Preview"
+                    title={t.CV_MODAL.pdfPreviewTitle}
+                    aria-label={t.CV_MODAL.pdfPreviewTitle}
                     onLoad={() => setIsPdfLoading(false)}
                  ></iframe>
         </main>

@@ -37,8 +37,8 @@ const Projects: React.FC = () => {
     <section id="projects" className="py-40 relative" ref={sectionRef}>
       <div className="container mx-auto px-6">
         <header className="mb-24">
-          <h2 className="text-5xl sm:text-8xl font-black text-white tracking-tighter mb-6 text-glow">Selected Work.</h2>
-          <p className="text-slate-500 font-black uppercase tracking-[0.5em] text-xs">Production-Grade Architecture</p>
+          <h2 className="text-5xl sm:text-8xl font-black text-white tracking-tighter mb-6 text-glow">{t.PROJECTS.title}</h2>
+          <p className="text-slate-500 font-black uppercase tracking-[0.5em] text-xs">{t.PROJECTS.tagline}</p>
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

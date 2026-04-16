@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useLocalization } from '../hooks/useLocalization';
 
 const GRID_SIZE = 20;
 const SNAKE_COLOR = '#0ea5e9'; // sky-500
@@ -6,6 +7,7 @@ const FOOD_COLOR = '#14b8a6'; // teal-500
 const GAME_SPEED = 150; // ms
 
 const OfflineGame: React.FC = () => {
+  const { language, t } = useLocalization();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const canvasContainerRef = useRef<HTMLDivElement>(null);
   const [snake, setSnake] = useState([{ x: 10, y: 10 }]);
@@ -192,13 +194,13 @@ const OfflineGame: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center p-4">
-        <h1 className="text-3xl font-bold text-slate-200">You are offline</h1>
-        <p className="text-slate-400 mt-2 mb-8">But you can still play a game!</p>
+        <h1 className="text-3xl font-bold text-slate-200">{t.OFFLINE_GAME.title}</h1>
+        <p className="text-slate-400 mt-2 mb-8">{t.OFFLINE_GAME.subtitle}</p>
 
         <div className="relative glass-card p-4 sm:p-6 w-full max-w-sm sm:max-w-md mx-auto">
-            <div className="flex justify-between items-center mb-4 text-slate-200 font-mono">
-                <div>SCORE: {score}</div>
-                <div>HIGH: {highScore}</div>
+            <div className={`flex justify-between items-center mb-4 text-slate-200 font-mono ${language === 'ar' ? 'flex-row-reverse' : ''}`}>
+                <div>{t.OFFLINE_GAME.score}: {score}</div>
+                <div>{t.OFFLINE_GAME.highScore}: {highScore}</div>
             </div>
             <div ref={canvasContainerRef} className="relative w-full aspect-square">
               <canvas
@@ -209,12 +211,12 @@ const OfflineGame: React.FC = () => {
               />
               {(!gameStarted || gameOver) && (
                 <div className="absolute inset-0 bg-slate-900/70 backdrop-blur-sm flex flex-col items-center justify-center rounded-md animate-fade-in-up">
-                  {gameOver && <h2 className="text-4xl font-extrabold text-red-500 mb-2">Game Over</h2>}
+                  {gameOver && <h2 className="text-4xl font-extrabold text-red-500 mb-2">{t.OFFLINE_GAME.gameOver}</h2>}
                   <button
                     onClick={gameOver ? resetGame : startGame}
                     className="bg-gradient-to-r from-sky-500 to-teal-600 text-white font-bold py-3 px-8 rounded-full hover:from-sky-600 hover:to-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-500/20"
                   >
-                    {gameOver ? 'Play Again' : 'Start Game'}
+                    {gameOver ? t.OFFLINE_GAME.playAgain : t.OFFLINE_GAME.startGame}
                   </button>
                 </div>
               )}
@@ -223,25 +225,25 @@ const OfflineGame: React.FC = () => {
             <div className="mt-6 sm:hidden">
               <div className="grid grid-cols-3 grid-rows-3 gap-3 w-48 mx-auto">
                   <div className="col-start-2 row-start-1 flex justify-center">
-                      <ControlButton icon="fa-arrow-up" onClick={() => handleDirectionChange({ x: 0, y: -1 })} ariaLabel="Move up" />
+                      <ControlButton icon="fa-arrow-up" onClick={() => handleDirectionChange({ x: 0, y: -1 })} ariaLabel={t.OFFLINE_GAME.moveUp} />
                   </div>
                   <div className="col-start-1 row-start-2 flex justify-center">
-                      <ControlButton icon="fa-arrow-left" onClick={() => handleDirectionChange({ x: -1, y: 0 })} ariaLabel="Move left" />
+                      <ControlButton icon="fa-arrow-left" onClick={() => handleDirectionChange({ x: -1, y: 0 })} ariaLabel={t.OFFLINE_GAME.moveLeft} />
                   </div>
                   <div className="col-start-3 row-start-2 flex justify-center">
-                      <ControlButton icon="fa-arrow-right" onClick={() => handleDirectionChange({ x: 1, y: 0 })} ariaLabel="Move right" />
+                      <ControlButton icon="fa-arrow-right" onClick={() => handleDirectionChange({ x: 1, y: 0 })} ariaLabel={t.OFFLINE_GAME.moveRight} />
                   </div>
                   <div className="col-start-2 row-start-3 flex justify-center">
-                      <ControlButton icon="fa-arrow-down" onClick={() => handleDirectionChange({ x: 0, y: 1 })} ariaLabel="Move down" />
+                      <ControlButton icon="fa-arrow-down" onClick={() => handleDirectionChange({ x: 0, y: 1 })} ariaLabel={t.OFFLINE_GAME.moveDown} />
                   </div>
               </div>
             </div>
 
             <div className="text-slate-500 text-xs mt-4 text-center hidden sm:block">
-                Use <kbd className="font-sans border border-slate-600 rounded px-1.5 py-0.5">Arrow Keys</kbd> to play
+                {t.OFFLINE_GAME.desktopHint}
             </div>
             <div className="text-slate-500 text-xs mt-4 text-center sm:hidden">
-                Use <span className="font-sans">controls or swipe</span> to play
+                {t.OFFLINE_GAME.mobileHint}
             </div>
         </div>
     </div>

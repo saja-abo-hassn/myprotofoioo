@@ -3,7 +3,7 @@ import { useLocalization } from '../hooks/useLocalization';
 import TypingAnimator from './TypingAnimator';
 
 const Hero: React.FC = () => {
-  const { t } = useLocalization();
+  const { language, t } = useLocalization();
 
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -21,35 +21,33 @@ const Hero: React.FC = () => {
         <div className="flex flex-col lg:flex-row items-center justify-between gap-20">
           
           {/* Content */}
-          <div className="flex-1 text-center lg:text-left">
+          <div className="flex-1 text-center lg:text-left flex flex-col items-center lg:items-start">
             <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/5 border border-white/5 backdrop-blur-md mb-10 animate-fade-in-up">
               <span className="relative flex h-2.5 w-2.5">
-<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-300 opacity-75"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-300 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-400 transition-colors"></span>
               </span>
-              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/50">Front-End Engineering</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/50">{t.HERO.engineering}</span>
             </div>
 
             <h1 className="text-6xl sm:text-7xl lg:text-[110px] font-black tracking-tighter leading-[0.85] mb-12">
-              <span className="block text-white/20 text-3xl font-medium tracking-normal mb-8">Front-End Developer</span>
-              <span className="block bg-gradient-to-r from-rose-300 via-pink-200 to-rose-200 bg-clip-text text-transparent transition-all duration-1000">Saja</span>
-              <span className="block text-white">Abu Hasan</span>
+              <span className="block text-white/20 text-3xl font-medium tracking-normal mb-8 lowercase sm:uppercase">{t.HERO.role}</span>
+              <span className="block bg-gradient-to-r from-rose-300 via-pink-200 to-rose-200 bg-clip-text text-transparent transition-all duration-1000">{t.HERO.name.split(' ')[0]}</span>
+              <span className="block text-white">{t.HERO.name.split(' ').slice(1).join(' ')}</span>
             </h1>
 
             <div className="max-w-xl text-xl text-slate-400 font-medium leading-relaxed mb-14 mx-auto lg:mx-0">
-              Front-End Developer and Computer Science student with strong skills in building responsive web
-              interfaces using React.js, Next.js, and modern JavaScript technologies.
+              {t.HERO.title}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
-<button
+              <button
                 onClick={() => scrollToSection('about')}
                 className="inline-flex items-center gap-3 py-5 px-10 text-sm font-bold rounded-xl bg-rose-300 text-slate-900 hover:bg-rose-400 transition-all duration-300 shadow-2xl"
               >
-                <span>Discover Core</span>
-                <i className="fas fa-arrow-right text-xs"></i>
+                <span>{t.HERO.aboutButton}</span>
+                <i className={`fas ${language === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right'} text-xs`}></i>
               </button>
-
             </div>
           </div>
 
@@ -61,7 +59,7 @@ const Hero: React.FC = () => {
               <div className="relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[540px] lg:h-[540px] rounded-[3.5rem] overflow-hidden border border-white/10 ring-8 ring-white/5 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.8)] transition-all duration-1000">
                 <img 
                   src="https://i.postimg.cc/ZKxwVvQL/sjy.png"
-                  alt="Saja Abu Hasan - Front-End Developer" 
+                  alt={`${t.HERO.name} - ${t.HERO.role}`} 
                   className="w-full h-full object-cover transition-all duration-[2s] group-hover:scale-110 grayscale-[0.1] group-hover:grayscale-0"
                   loading="lazy"
                 />
@@ -70,8 +68,8 @@ const Hero: React.FC = () => {
                 
                 <div className="absolute bottom-12 left-12 right-12 flex items-end justify-between">
                    <div className="text-left">
-                      <p className="text-white/30 text-[9px] uppercase tracking-[0.4em] font-black mb-1">Status</p>
-                      <p className="text-white font-black text-lg tracking-tight">FRONTEND_PROD_2026</p>
+                      <p className="text-white/30 text-[9px] uppercase tracking-[0.4em] font-black mb-1">{t.HERO.status}</p>
+                      <p className="text-white font-black text-lg tracking-tight">{t.HERO.statusValue}</p>
                    </div>
                    <div className="w-16 h-16 bg-white/10 backdrop-blur-2xl rounded-2xl flex items-center justify-center border border-white/20 shadow-2xl group-hover:rotate-6 transition-transform">
                       <i className="fas fa-code text-rose-300 transition-colors text-xl"></i>
