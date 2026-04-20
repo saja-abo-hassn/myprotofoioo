@@ -30,10 +30,10 @@ const Hero: React.FC = () => {
               <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/50">{t.HERO.engineering}</span>
             </div>
 
-            <h1 className="text-6xl sm:text-7xl lg:text-[110px] font-black tracking-tighter leading-[0.85] mb-12">
+            <h1 className="text-6xl sm:text-7xl lg:text-[110px] font-black tracking-tighter leading-[0.95] mb-12">
               <span className="block text-white/20 text-3xl font-medium tracking-normal mb-8 lowercase sm:uppercase">{t.HERO.role}</span>
-              <span className="block bg-gradient-to-r from-rose-300 via-pink-200 to-rose-200 bg-clip-text text-transparent transition-all duration-1000">{t.HERO.name.split(' ')[0]}</span>
-              <span className="block text-white">{t.HERO.name.split(' ').slice(1).join(' ')}</span>
+              <span className="block bg-gradient-to-r from-rose-300 via-pink-200 to-rose-200 bg-clip-text text-transparent transition-all duration-1000 py-2 -my-2">{t.HERO.name.split(' ')[0]}</span>
+              <span className="block text-white mt-4">{t.HERO.name.split(' ').slice(1).join(' ')}</span>
             </h1>
 
             <div className="max-w-xl text-xl text-slate-400 font-medium leading-relaxed mb-14 mx-auto lg:mx-0">

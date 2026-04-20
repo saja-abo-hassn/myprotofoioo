@@ -76,7 +76,7 @@ const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
                     </div>
                  )}
                  <iframe 
-                    src="https://drive.google.com/file/d/1GfWlpOF-oE99LkY5KiZTIg1cG3INM5B5/preview"
+                    src="https://drive.google.com/file/d/1lBctuZOdn7HQsN3bWI8ziX_6tKQ_SOcv/preview"
                     className={`w-full h-full border-0 transition-opacity duration-300 ${isPdfLoading ? 'opacity-0' : 'opacity-100'}`}
                     title={t.CV_MODAL.pdfPreviewTitle}
                     aria-label={t.CV_MODAL.pdfPreviewTitle}
@@ -86,7 +86,7 @@ const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
 
         <footer className="flex-shrink-0 p-3 sm:p-4 border-t border-white/10 flex items-center justify-center">
             <a 
-              href="https://drive.google.com/file/d/1ewGGjH2hIu2e92PkuAd3CWFfeIfDrYS2/view?usp=sharing" 
+              href="https://drive.google.com/file/d/1lBctuZOdn7HQsN3bWI8ziX_6tKQ_SOcv/view?usp=sharing" 
               target="_blank" 
               rel="noopener noreferrer"
               download="Saja_Abu_Hasan_CV.pdf"

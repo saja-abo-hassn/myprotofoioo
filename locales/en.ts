@@ -108,7 +108,7 @@ export const EXPERIENCE_DATA: Experience[] = [
     title: "Technical Intern",
     company: "Nasser Hospital",
     description: [
-      "Provided technical support and assisted in maintaining IT infrastructure within a high-pressure healthcare environment.",
+      "Provided technical support and participated in IT initiatives within a high-pressure healthcare environment.",
     ],
   },
 ];
